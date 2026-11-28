@@ -1,7 +1,7 @@
 ---
-title: The RPCortex tool
-window_title: The RPCortex tool: a v2 board in your browser
-description: A browser tool for boards running RPCortex v2: a terminal, the board's files, commands, packages from the repository, firmware and device details, over USB.
+title: RPC Studio
+window_title: RPC Studio: a v2 board from your browser
+description: RPC Studio in the browser, for boards running RPCortex v2: a terminal, the board's files, commands, packages, firmware and device details, over USB or Bluetooth. Also a desktop app.
 nav: tool
 path: tool.html
 scripts: js/tool.js
@@ -9,21 +9,23 @@ scripts: js/tool.js
 <main>
 <section class="wrap page-head">
   <div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>For v2 and later</div>
-  <h1>The browser tool</h1>
-  <p class="lede">Plug in a board running RPCortex v2 and work with it from a web page: a terminal, its files, commands, packages from the repository, new firmware, and what the device is and runs. Nothing to install on the computer.</p>
+  <h1>RPC Studio</h1>
+  <p class="lede">Plug in a board running RPCortex v2 and work with it from a web page: a terminal, its files, commands, packages from the repository, new firmware, and what the device is and runs. Nothing to install on the computer. A Pico W or Pico 2 W can be reached over Bluetooth too, once paired.</p>
 </section>
 <section class="wrap" style="padding-bottom:48px">
-  <!-- The tool itself is rpcortex-studio/web, copied into vela-tool/ by tools/sync-vela-tool.sh.
-       js/tool.js shows .tool-ready once vela-tool/SOURCE.json names a commit, and .tool-pending until then. -->
+  <!-- RPC Studio itself is rpcortex-studio/web, copied into studio/ by tools/sync-studio.sh.
+       js/tool.js shows .tool-ready once studio/SOURCE.json names a commit, and .tool-pending until then. -->
   <div class="tool-launch" id="toolLaunch" data-tool-state="checking">
     <div class="tool-ready">
-      <a class="btn btn-primary" id="toolOpen" data-tool="vela-tool/">Open the tool</a>
+      <p style="display:flex;gap:12px;flex-wrap:wrap;margin:0"><a class="btn btn-primary" id="toolOpen" data-tool="studio/">Open RPC Studio</a>
+      <a class="btn btn-ghost" href="studio/?demo">Try it without a board</a></p>
       <p class="dl-meta" id="toolStamp"></p>
     </div>
-    <div class="tool-pending info"><strong>The tool is not here yet.</strong> Until it is, a v2 board is used from a serial terminal at 115200 baud: <code>pkg install &lt;name&gt;</code> installs a package from the repository, and <code>download</code> turns the board into a USB drive for moving files on and off.</div>
-    <noscript><p class="warn">The tool needs JavaScript, and a browser that can open a serial port.</p></noscript>
+    <div class="tool-pending info"><strong>RPC Studio is not here yet.</strong> Until it is, a v2 board is used from a serial terminal at 115200 baud: <code>pkg install &lt;name&gt;</code> installs a package from the repository, and <code>download</code> turns the board into a USB drive for moving files on and off.</div>
+    <noscript><p class="warn">RPC Studio needs JavaScript, and a browser that can open a serial port.</p></noscript>
   </div>
-  <p class="warn is-hidden" id="noSerial"><strong>This browser cannot open a serial port.</strong> Use Chrome, Edge or Opera on a desktop computer. Firefox and Safari do not support Web Serial.</p>
+  <p class="warn is-hidden" id="noSerial"><strong>This browser cannot open a serial port.</strong> Use Chrome, Edge or Opera on a desktop computer, or the desktop app below. Firefox and Safari do not support Web Serial.</p>
+  <p class="info is-hidden" id="bleOnly"><strong>No serial ports here, but Bluetooth works.</strong> A board this browser has been paired with (over USB, on a computer) can be reached from this browser over Bluetooth.</p>
 
   <div class="sec-head" style="margin-top:36px"><h2>What it does</h2></div>
   <div class="inside tool-what">
@@ -32,26 +34,34 @@ scripts: js/tool.js
     <div><h3>Commands</h3><p>Run a command line and get its output and whether it succeeded.</p></div>
     <div><h3>Packages</h3><p>What is installed against the repository, with updates and installs by name, even on a board with no network.</p></div>
     <div><h3>Firmware</h3><p>The board's version against the latest release and its notes, and the update: over the board's Wi-Fi, through this page, or onto the BOOTSEL drive.</p></div>
-    <div><h3>Device</h3><p>The version and build, the board, and who is logged in.</p></div>
+    <div><h3>Bluetooth</h3><p>Pair a Pico W or Pico 2 W once over the cable, and from then on reach it without one. The connection is encrypted end to end, and only a paired browser can open it.</p></div>
   </div>
 
   <div class="steps" style="margin-top:36px">
     <div class="step"><span class="n"></span><div>
-      <h3>A desktop browser that can open a serial port</h3>
-      <p>Chrome, Edge or Opera. Close PuTTY, <code>screen</code> or anything else holding the port first: only one program can have it.</p>
+      <h3>A browser that can open a serial port</h3>
+      <p>Chrome, Edge or Opera on a desktop computer. Close PuTTY, <code>screen</code> or anything else holding the port first: only one program can have it.</p>
     </div></div>
     <div class="step"><span class="n"></span><div>
       <h3>A board on a release newer than v2.00-beta</h3>
-      <p>The tool talks to the board through link mode, which arrived after v2.00-beta. <code>update check</code> and <code>update install</code> on the board bring it up to date.</p>
+      <p>RPC Studio talks to the board through link mode, which arrived after v2.00-beta. <code>update check</code> and <code>update install</code> on the board bring it up to date. Bluetooth needs a release with the Bluetooth link.</p>
     </div></div>
     <div class="step"><span class="n"></span><div>
       <h3>Logged in on the board</h3>
-      <p>The tool acts as whoever is logged in, with the same permissions, as if each command were typed at the prompt.</p>
+      <p>RPC Studio acts as whoever is logged in, with the same permissions, as if each command were typed at the prompt.</p>
     </div></div>
   </div>
 
-  <div class="sec-head" style="margin-top:36px"><h2>On the computer instead: RPCortex Studio</h2></div>
-  <p>The same connection as a program for Linux, macOS and Windows, for any browser or none. Run on its own, it is a full-screen app for the board: its details and health, files side by side with the computer's, packages, firmware, logs and running tasks, and a terminal. Given a command, it is <code>rpc</code>, for scripts: <code>rpc exec</code>, <code>put</code>, <code>get</code>, <code>backup</code>, <code>flash</code>. While it is attached, a board with no network of its own can use the computer's, so <code>pkg install</code> works on a plain Pico.</p>
+  <div class="sec-head" style="margin-top:36px"><h2>Bluetooth, step by step</h2></div>
+  <div class="steps">
+    <div class="step"><span class="n"></span><div><h3>Pair over the cable</h3><p>Connect with USB, open the Device tab and choose <em>Pair this browser</em>. It asks for the account's password, which goes to the board over the cable only.</p></div></div>
+    <div class="step"><span class="n"></span><div><h3>Switch the link on</h3><p><em>Turn the Bluetooth link on</em> on the same tab, or <code>sudo bt link on</code> at the board's prompt. It stays on across restarts.</p></div></div>
+    <div class="step"><span class="n"></span><div><h3>Connect without the cable</h3><p><em>Connect over Bluetooth</em> on the Connect tab. Files, Run, Packages and Device work over it; the terminal needs the cable.</p></div></div>
+  </div>
+  <p class="dl-meta">Web Bluetooth is in Chrome, Edge and Opera on Windows, macOS, ChromeOS and Android; on Linux it may need switching on at <code>chrome://flags/#enable-web-bluetooth</code>. Firefox and Safari do not have it. A board can be unpaired with <code>bt link revoke</code>.</p>
+
+  <div class="sec-head" style="margin-top:36px"><h2>On the computer: RPCortex Studio</h2></div>
+  <p>The same page as a desktop app for Linux, Windows and macOS, with the computer's own serial ports, in any browser or none. The same download also has <code>rpc</code>, for scripts (<code>rpc exec</code>, <code>put</code>, <code>get</code>, <code>backup</code>, <code>flash</code>), and a full-screen terminal app. While it is attached, a board with no network of its own can use the computer's, so <code>pkg install</code> works on a plain Pico.</p>
   <p style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-ghost" href="https://github.com/dash1101/rpcortex-studio/releases/latest" target="_blank" rel="noopener">Download RPCortex Studio</a> <a class="btn btn-ghost" href="https://github.com/dash1101/rpcortex-studio" target="_blank" rel="noopener">Source and instructions</a></p>
 
   <div class="info" style="margin-top:26px"><strong>Running v1, the MicroPython line?</strong> Its tools are the <a href="{{root}}install.html">web installer</a>, the <a href="{{root}}update.html">updater</a> and the <a href="{{root}}packages.html">package page</a>.</div>

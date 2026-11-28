@@ -125,18 +125,18 @@
         '<li>Drag the <code>.uf2</code> onto it. The board restarts by itself.</li>' +
         '<li>Open a serial terminal at <strong>115200 baud</strong>: PuTTY, <code>screen</code>, anything. The first start asks for a root password once.</li>' +
       '</ol>' +
-      '<p class="dl-meta">Prefer not to drag a file? <a href="flash.html?board=' + esc(board.id) + '">Install from your browser</a> (Chrome, Edge or Opera, optional).</p>' +
+      '<p class="dl-meta">Prefer not to drag a file? <a href="flash?board=' + esc(board.id) + '">Install from your browser</a> (Chrome, Edge or Opera, optional).</p>' +
       '<div class="info"><strong>After the first install</strong> the device updates itself. <code>update check</code> looks for a newer release and ' +
       '<code>update install</code> applies it, checked against a checksum before anything is written, with a copy of the old firmware kept to go back to. ' +
       'You should not need this page again. The raw image, for your own flashing tools, is <a href="' + esc(binUrl) + '">the .bin</a>.</div>' +
-      '<p class="dl-meta">Once it is running, <a href="tool.html">the RPCortex tool</a> works with the board from the browser: a terminal, its files, commands and packages.</p>' +
+      '<p class="dl-meta">Once it is running, <a href="tool">RPC Studio</a> works with the board from the browser: a terminal, its files, commands and packages.</p>' +
       '<p class="warn"><strong>Coming from v1?</strong> v2 replaces the firmware entirely, so installing it removes MicroPython and everything stored under it. Save anything worth keeping first.</p>';
   }
 
   function renderV1() {
     stepResult.classList.remove('is-hidden');
     elResult.innerHTML =
-      '<div><a class="btn btn-primary" href="install.html">Open the web installer</a></div>' +
+      '<div><a class="btn btn-primary" href="install">Open the web installer</a></div>' +
       '<p class="dl-meta">RPCortex ' + esc(v1.display) + ' installs over USB from your browser.</p>' +
       '<ol>' +
         '<li>Flash <a href="https://micropython.org/download/" target="_blank" rel="noopener">MicroPython 1.25+</a> to the board first. RPCortex runs on top of it.</li>' +
@@ -145,7 +145,7 @@
       '</ol>' +
       '<p class="dl-meta">Runs on the Pico 2 W, Pico W, Pico and ESP32-S3.</p>' +
       '<div class="info"><strong>Prefer to do it yourself?</strong> The archive is <a href="' + esc(v1.rpc) + '">' + esc(v1.display) +
-      '.rpc</a>, a ZIP of the filesystem. Want the drag-and-drop install instead? That is <a href="switch.html">v2</a>, which needs no MicroPython underneath.</div>';
+      '.rpc</a>, a ZIP of the filesystem. Want the drag-and-drop install instead? That is <a href="switch">v2</a>, which needs no MicroPython underneath.</div>';
   }
 
   // ---- load ---------------------------------------------------------------------------

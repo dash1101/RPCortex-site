@@ -199,8 +199,8 @@ test/*.test.js     the tests (below); test/harness.js is their few lines of runn
 ## Tests
 
 ```
-for t in tools/web/test/*.test.js; do node "$t"; done      # Node 20 or later
-for t in tools/web/test/*.test.js; do deno run --allow-net=127.0.0.1 "$t"; done
+for t in web/test/*.test.js; do node "$t"; done      # Node 20 or later
+for t in web/test/*.test.js; do deno run --allow-net=127.0.0.1 "$t"; done
 ```
 
 No dependencies and no browser. `os/host/run_all.sh` runs every file here.

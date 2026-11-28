@@ -702,6 +702,16 @@ export async function enterLink(stream, { user, password, timing, onNoise, bridg
   return r;
 }
 
+// A link that is already running when the connection opens: over SSH and over
+// Bluetooth the board starts link mode itself and sends HELLO first. Nothing is
+// sent here, and never 0x03, which on those links ends link mode.
+export async function adoptRemoteLink(stream, { timing, onNoise } = {}) {
+  const t = { ...Timing, ...(timing || {}) };
+  const r = await awaitHello(stream, t, onNoise);
+  if (r.what !== "hello") throw new RpcError("The board did not start link mode over this connection.");
+  return r.link;
+}
+
 async function enterLinkMode(stream, { user, password, timing, onNoise } = {}) {
   const t = { ...Timing, ...(timing || {}) };
   if (stream.discard) stream.discard();
@@ -731,7 +741,7 @@ async function enterLinkMode(stream, { user, password, timing, onNoise } = {}) {
     if (r.what === "old") return { mode: "legacy" };
     if (r.what === "login") await login(stream, user, password, t);
   }
-  throw new RpcError("The device did not answer. Check it is running and that nothing else has the port open.");
+  throw new RpcError("The device did not answer. Check it is running and that nothing else has the port open. A board with firmware v2.0.69x or later shows two ports: choose the console (the first, \"RPCortex Console\"), not \"RPCortex Network\", which only rpc bridge uses.");
 }
 
 // Copy a package to /tmp, `pkg install` it (with sudo where the firmware has
@@ -907,6 +917,12 @@ export class Bridge {
         if (line.length < 200) await say(`FHDR ${id} ${b64encode(enc.encode(line))}`);
       }
     }
+    // Where the answer came from after redirects the browser followed: the
+    // device saw only the URL it asked for, and a browser on it reads relative
+    // links against this one (LINK.md). A browser cannot pass the device's
+    // User-Agent on (it is a forbidden header), so that part is rpc's alone.
+    if (resp.url && resp.url !== url && !/[\r\n]/.test(resp.url) && resp.url.length < 240)
+      await say(`FHDR ${id} ${b64encode(enc.encode("X-RPC-Final-URL: " + resp.url))}`);
     let got = 0;
     if (method === "HEAD" || !resp.body) { await done(null, null, resp.status, 0); return left; }
     const reader = resp.body.getReader();

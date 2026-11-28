@@ -4,7 +4,7 @@
  *
  * v1: downloads .pkg files from the repo and pushes them to a connected
  * device via the _xfer shell command, with no raw REPL and no reboot.
- * v2: installing goes through the RPCortex tool (tool.html), which speaks the
+ * v2: installing goes through the RPCortex tool (the tool page), which speaks the
  * device's link protocol. This page still lists the v2 catalogue, reads what a
  * connected board has installed, and offers each .app as a download.
  */
@@ -338,7 +338,7 @@
   // a checksum and an acknowledgement per chunk; that lives in the RPCortex tool,
   // so this page hands v2 installs to it rather than keeping a second copy. The
   // port this page holds is released when the page is left, so the tool can open it.
-  var TOOL_URL = 'tool.html';
+  var TOOL_URL = 'tool';
 
   /* ── Install from repo URL ─────────────────────────────────────── */
   async function installToDevice(pkg) {

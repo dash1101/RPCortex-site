@@ -1,92 +1,42 @@
-/* RPCortex device tools. One accent, the brand teal; the wordmark carries the
-   boot logo's gradient; everything else stays out of the way of the device's
-   own output. */
+/* RPC Studio, in the browser and the desktop app. Orbit's themes (css/themes.css);
+   the wordmark carries the boot logo's gradient; everything else stays out of
+   the way of the device's own output. */
 
 :root {
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif;
   --mono: ui-monospace, "Cascadia Mono", "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
-
-  --bg: #f2f4f7;
-  --surface: #ffffff;
-  --ink: #18202c;
-  --muted: #586273;
-  --line: #d6dce4;
-  --accent: #0d9488;
-  --accent-ink: #ffffff;
-  --accent-soft: #d5f3ef;
-  --danger: #c2410c;
-  --danger-soft: #fdeadf;
-  --ok: #15803d;
-  --ok-soft: #dcf5e4;
-  --fail: #b91c1c;
-  --warn: #a16207;
-  --warn-soft: #fdf3d3;
-  --p-user: #0e7490;
-  --p-host: #6b7280;
-  --p-path: #2563eb;
-  --mark-1: #0d9488; --mark-2: #2563eb; --mark-3: #7e22ce; --mark-4: #db2777;
-
-  --term-bg: #121821;
-  --term-fg: #dae2ec;
-  --term-sel: #2b3a4f;
-
   --r-control: 6px;
   --r-block: 10px;
 }
 
-/* Dark: by the system's choice unless the page was told light, or by the
-   page's own switch. The same tokens either way. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #11161e;
-    --surface: #18202b;
-    --ink: #e1e7ef;
-    --muted: #8d99ab;
-    --line: #29333f;
-    --accent: #2dd4be;
-    --accent-ink: #052b26;
-    --accent-soft: #123a37;
-    --danger: #fb923c;
-    --danger-soft: #3a2316;
-    --ok: #4ade80;
-    --ok-soft: #12301f;
-    --fail: #f87171;
-    --warn: #fbbf24;
-    --warn-soft: #3a2f12;
-    --p-user: #22d3ee;
-    --p-host: #94a3b8;
-    --p-path: #60a5fa;
-    --mark-1: #2dd4be; --mark-2: #60a5fa; --mark-3: #a855f7; --mark-4: #f472b6;
-    --term-bg: #0d1219;
-    --term-sel: #263547;
-    color-scheme: dark;
-  }
+/* The colours are Orbit's: css/themes.css (written by tools/theme_css.py from
+   rpctool/tui/themes.py, the tokens the terminal and phone apps draw with) sets
+   --bg --raise --line --line-hi --text --muted --legend --accent --accent-ink
+   --ok --warn --down --off --sel for whichever theme <html data-theme> names.
+   This page's own roles are made from those, so every theme works unchanged. */
+:root, [data-theme] {
+  --surface: var(--raise);
+  --ink: var(--text);
+  --accent-soft: color-mix(in srgb, var(--accent) 16%, var(--bg));
+  --danger: var(--down);
+  --danger-soft: color-mix(in srgb, var(--down) 16%, var(--bg));
+  --ok-soft: color-mix(in srgb, var(--ok) 16%, var(--bg));
+  --fail: var(--down);
+  --warn-soft: color-mix(in srgb, var(--warn) 16%, var(--bg));
+  --p-user: var(--accent);
+  --p-host: var(--muted);
+  --p-path: var(--legend);
+  --mark-1: var(--accent); --mark-2: var(--legend); --mark-3: var(--ok); --mark-4: var(--warn);
+  --term-bg: color-mix(in srgb, var(--bg) 82%, black);
+  --term-fg: var(--text);
+  --term-sel: var(--line-hi);
 }
-:root[data-theme="dark"] {
-  --bg: #11161e;
-  --surface: #18202b;
-  --ink: #e1e7ef;
-  --muted: #8d99ab;
-  --line: #29333f;
-  --accent: #2dd4be;
-  --accent-ink: #052b26;
-  --accent-soft: #123a37;
-  --danger: #fb923c;
-  --danger-soft: #3a2316;
-  --ok: #4ade80;
-  --ok-soft: #12301f;
-  --fail: #f87171;
-  --warn: #fbbf24;
-  --warn-soft: #3a2f12;
-  --p-user: #22d3ee;
-  --p-host: #94a3b8;
-  --p-path: #60a5fa;
-  --mark-1: #2dd4be; --mark-2: #60a5fa; --mark-3: #a855f7; --mark-4: #f472b6;
-  --term-bg: #0d1219;
-  --term-sel: #263547;
-  color-scheme: dark;
+/* The one light theme keeps a dark terminal: a console reads as a console. */
+[data-theme="paper"] {
+  --term-bg: #2a2826;
+  --term-fg: #f3f0e8;
+  --term-sel: #6b655e;
 }
-:root[data-theme="light"] { color-scheme: light; }
 
 * { box-sizing: border-box; }
 /* hidden means hidden, whatever display a class gives the element. */
@@ -481,3 +431,30 @@ dialog input { width: 100%; margin-bottom: 1rem; font-family: var(--mono); }
 @media (prefers-reduced-motion: no-preference) {
   .transfers progress { transition: width 0.2s; }
 }
+
+/* --- the desktop app's port chooser (js/tauriserial.js) ------------------- */
+
+.port-picker {
+  border: 1px solid var(--line-hi);
+  border-radius: var(--r-block);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 1.1rem 1.2rem;
+  width: min(32rem, calc(100vw - 2rem));
+}
+.port-picker::backdrop { background: color-mix(in srgb, var(--bg) 70%, transparent); }
+.port-list { display: flex; flex-direction: column; gap: 0.4rem; margin: 0.6rem 0 0.9rem; }
+.port-list button {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.1rem;
+  text-align: left; padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line); border-radius: var(--r-control);
+  background: var(--bg); color: var(--ink); font: inherit; cursor: pointer;
+}
+.port-list button:hover, .port-list button:focus-visible { border-color: var(--accent); }
+.port-list code { color: var(--muted); font-size: 0.82rem; }
+
+/* --- the Bluetooth link: paired boards on the Connect tab --------------------- */
+
+.ble-list { list-style: none; margin: 0.4rem 0 0.8rem; padding: 0; display: flex; flex-direction: column; gap: 0.3rem; }
+.ble-list li { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+.ble-list .link-btn { margin-left: auto; }

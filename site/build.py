@@ -36,7 +36,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
-ASSETS = ("ds", "js", "css", "img", "data", "releases", "vela-tool", "logo.svg", "favicon.svg", "CNAME", ".nojekyll")
+ASSETS = ("ds", "js", "css", "img", "data", "releases", "studio", "vela-tool", "logo.svg", "favicon.svg", "CNAME", ".nojekyll")
 
 
 def load(name):
@@ -89,10 +89,43 @@ def fix_href(href, root):
         return href
     q = re.match(r"^\?v=([^&#]+)(.*)$", tail)
     if path == "docs" and q and q.group(1) in doc_slugs():
-        return "%sdocs/%s.html%s" % (root, doc_slugs()[q.group(1)], q.group(2))
-    if "/" not in path and "." not in path:
-        path += ".html"
-    return root + path + tail
+        return "%sdocs/%s%s" % (root, doc_slugs()[q.group(1)], q.group(2))
+    # Pages are linked without ".html": GitHub Pages serves /tool from tool.html, and
+    # the address people see and share is the short one. The files keep the extension.
+    return root + page_url(path) + tail if page_url(path) or root else "./" + tail
+
+
+# Pages whose short name is also a folder: GitHub Pages answers /releases with the
+# releases/ folder (it holds the v1 update files), not releases.html. These are
+# linked as the folder and written into it as index.html too.
+COLLIDE = {"releases.html": "releases/", "docs.html": "docs/"}
+
+
+def page_url(path):
+    """A page's file name as it is linked: tool.html is "tool", index.html is "",
+    releases.html is "releases/". Leading ../ and ./ are kept."""
+    lead, sp = re.match(r"^(/|(?:\.\./|\./)*)(.*)$", path).groups()
+    if sp in COLLIDE:
+        return lead + COLLIDE[sp]
+    if sp == "index.html" or sp.endswith("/index.html"):
+        return lead + sp[: -len("index.html")]
+    if sp.endswith(".html"):
+        return lead + sp[: -len(".html")]
+    return path
+
+
+def short_links(text):
+    """Every local link to a page, without ".html" (see page_url)."""
+    def one(m):
+        url = m.group(1)
+        if re.match(r"^(https?:|mailto:|tel:|#|data:|javascript:|//)", url):
+            return m.group(0)
+        path, tail = re.match(r"^([^?#]*)(.*)$", url).groups()
+        if not path.endswith(".html"):
+            return m.group(0)
+        short = page_url(path)
+        return 'href="%s%s"' % (short or "./", tail)
+    return re.sub(r'href="([^"]*)"', one, text)
 
 
 def fix_links(body, root):
@@ -166,7 +199,7 @@ class Site:
             scripts += '<script src="%s%s"></script>' % (root, s)
         body = body.replace("<main>", '<main id="main">', 1)
         path = meta.get("path", "")
-        url = self.site["url"] + ("" if path in ("", "index.html") else path)
+        url = self.site["url"] + page_url(path)
         desc = html.escape(meta.get("description", ""), quote=True)
         ttl = html.escape(title, quote=True)
         social = (
@@ -235,7 +268,7 @@ class Site:
             links = re.findall(r'<a href="(#[^"]+)">(.*?)</a>', toc.group(1), re.S) if toc else []
             nav = '<nav class="docs-nav" aria-label="On this page"><div class="tag">On this page</div>%s</nav>' % "".join(
                 '<a href="%s">%s</a>' % (h, t) for h, t in links)
-            pills = "".join('<a class="pill%s" href="%s.html">%s%s</a>' % (
+            pills = "".join('<a class="pill%s" href="%s">%s%s</a>' % (
                 " on" if x["slug"] == d["slug"] else "", x["slug"], x["label"],
                 (' <small>%s</small>' % x["tag"]) if x.get("tag") else "") for x in cfg)
             main = ('<main><section class="wrap page-head"><div class="eyebrow"><span class="stripes" aria-hidden="true">'
@@ -250,11 +283,15 @@ class Site:
         redirect = ('<main><section class="wrap page-head"><h1>Documentation</h1><p class="lede">Choose a version.</p>'
                     '<div class="pills">%s</div></section></main>'
                     '<script>(function(){var m=%s,q=/[?&]v=([^&#]+)/.exec(location.search);'
-                    'var s=q&&m[decodeURIComponent(q[1])];location.replace("docs/"+(s||"%s")+".html"+location.hash);})();</script>'
-                    % ("".join('<a class="pill" href="docs/%s.html">%s</a>' % (d["slug"], d["label"]) for d in cfg),
+                    'var s=q&&m[decodeURIComponent(q[1])];location.replace("docs/"+(s||"%s")+location.hash);})();</script>'
+                    % ("".join('<a class="pill" href="docs/%s">%s</a>' % (d["slug"], d["label"]) for d in cfg),
                        json.dumps(mapping), default))
         write("docs.html", self.page({"title": "Documentation", "description": "RPCortex documentation.", "nav": "docs", "path": "docs.html", "noindex": "1"},
                                      redirect, "./"))
+        # and as docs/index.html, which is what /docs/ is (docs.html's links are one level up)
+        inner = redirect.replace('location.replace("docs/"+', 'location.replace(').replace('href="docs/', 'href="')
+        write("docs/index.html", self.page({"title": "Documentation", "description": "RPCortex documentation.", "nav": "docs", "path": "docs/index.html", "noindex": "1"},
+                                           inner, "../"))
 
 
 def build(out_dir, status=None, releases_base=None):
@@ -262,6 +299,8 @@ def build(out_dir, status=None, releases_base=None):
     written = []
 
     def write(rel, text):
+        if rel.endswith(".html"):
+            text = short_links(text)
         path = os.path.join(out_dir, rel)
         os.makedirs(os.path.dirname(path) or out_dir, exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
@@ -277,13 +316,24 @@ def build(out_dir, status=None, releases_base=None):
         if meta.get("legacy"):
             body = fix_links(body, root)
         write(meta["path"], s.page(meta, body, root))
+        if meta["path"] in COLLIDE:
+            # the same page again as the folder's index, one level down
+            m2 = dict(meta, path=COLLIDE[meta["path"]] + "index.html")
+            with open(os.path.join(pdir, fn), encoding="utf-8") as f:
+                _, body2 = front_matter(f.read())
+            r2 = rel_root(m2["path"], bool(m2.get("absolute")))
+            body2 = s.fill(body2, r2)
+            if m2.get("legacy"):
+                body2 = fix_links(body2, r2)
+            write(m2["path"], s.page(m2, body2, r2))
+            s.noindex.add(m2["path"])
     s.docs_pages(write)
     # the older-releases data the browser reads: one source (site/data), one published copy
     os.makedirs(os.path.join(out_dir, "data"), exist_ok=True)
     shutil.copy(os.path.join(HERE, "data", "legacy.json"), os.path.join(out_dir, "data", "legacy.json"))
     # the files a crawler asks for
     base = s.site["url"]
-    urls = [base + ("" if r == "index.html" else r) for r in written if r not in s.noindex]
+    urls = [base + page_url(r) for r in written if r not in s.noindex]
     with open(os.path.join(out_dir, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n'
                 % "".join("  <url><loc>%s</loc></url>\n" % u for u in sorted(urls)))
@@ -318,6 +368,9 @@ def check(out_dir, written):
             full = os.path.join(out_dir, target)
             if os.path.isdir(full):
                 target = os.path.join(target, "index.html")
+                full = os.path.join(out_dir, target)
+            elif not os.path.exists(full) and os.path.exists(full + ".html"):
+                target += ".html"                    # an extensionless page link, as GitHub Pages serves it
                 full = os.path.join(out_dir, target)
             if not os.path.exists(full):
                 problems.append("%s: %s=%s does not exist" % (p, attr, url))
@@ -363,8 +416,8 @@ def main():
     for f in ds_drift():
         print("  ~ %s differs from the other site's copy (see ds/README.md)" % f)
     written = build(out, a.status, a.releases_base)
-    # the browser tool is copied in by tools/sync-vela-tool.sh, not generated; its links are checked too
-    tool = [p for p in ("vela-tool/index.html",) if os.path.exists(os.path.join(out, p))]
+    # the browser tool is copied in by tools/sync-studio.sh, not generated; its links are checked too
+    tool = [p for p in ("studio/index.html",) if os.path.exists(os.path.join(out, p))]
     problems = check(out, written + tool)
     for p in problems:
         print("  ! " + p)

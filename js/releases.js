@@ -102,7 +102,7 @@
     var r = newest(d);
     if (!el || !r) return;
     el.innerHTML = '<strong>' + esc(longName(r)) + '</strong> is out &middot; <a href="' +
-      ROOT + 'releases.html#' + esc(r.tag) + '">what changed</a>';
+      ROOT + 'releases/#' + esc(r.tag) + '">what changed</a>';
     el.hidden = false;
   }
 

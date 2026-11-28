@@ -1,23 +1,23 @@
 #!/usr/bin/env bash
-# Copy the RPCortex browser tool into this site.
+# Copy RPC Studio, the browser tool, into this site (served at /studio/).
 #
-#   tools/sync-vela-tool.sh [rpcortex-studio checkout]   default: ../rpcortex-studio, beside this repository
+#   tools/sync-studio.sh [rpcortex-studio checkout]   default: ../rpcortex-studio, beside this repository
 #
 # The tool is web/ in the rpcortex-studio repository (it moved there from RPCortex-v2/tools/web
 # so that changing it no longer needs a firmware release): a static Web Serial page. This replaces
-# vela-tool/ with a copy of it, whole, so a file removed there is removed here too, and writes
-# vela-tool/SOURCE.json naming the commit it came from (tool.html shows it). Tests, notes and
-# version-control files are left out. Then rebuild, look at tool.html and vela-tool/, and commit
-# vela-tool/ on its own:
+# studio/ with a copy of it, whole, so a file removed there is removed here too, and writes
+# studio/SOURCE.json naming the commit it came from (tool.html shows it). Tests, notes and
+# version-control files are left out. Then rebuild, look at the tool page and studio/, and commit
+# studio/ on its own:
 #
 #   python3 site/build.py && python3 site/build.py --check
-#   git add vela-tool && git commit -m "Tool: <what changed>"
+#   git add studio && git commit -m "Tool: <what changed>"
 set -euo pipefail
 
 site="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 repo="${1:-$site/../rpcortex-studio}"
 src="$repo/web"
-dest="$site/vela-tool"
+dest="$site/studio"
 
 if [ ! -d "$src" ]; then
   echo "No web/ in $repo. Pass the path of an rpcortex-studio checkout." >&2
@@ -36,7 +36,7 @@ if [ -n "$(git -C "$repo" status --porcelain -- web 2>/dev/null)" ]; then
   echo "Note: web/ has uncommitted changes; the copy includes them and SOURCE.json says so." >&2
 fi
 
-stage="$site/.vela-tool.new"
+stage="$site/.studio.new"
 rm -rf "$stage"
 trap 'rm -rf "$stage"' EXIT
 mkdir -p "$stage"
@@ -47,7 +47,7 @@ mkdir -p "$stage"
 
 cat > "$stage/SOURCE.json" <<JSON
 {
-  "note": "Copied from web/ in the rpcortex-studio repository by tools/sync-vela-tool.sh. Change it there, not here.",
+  "note": "Copied from web/ in the rpcortex-studio repository by tools/sync-studio.sh. Change it there, not here.",
   "commit": "$commit",
   "date": "$date",
   "dirty": $dirty
@@ -59,5 +59,5 @@ mv "$stage" "$dest"
 trap - EXIT
 
 count="$(find "$dest" -type f | wc -l | tr -d ' ')"
-echo "vela-tool/: $count files from ${commit:0:8}${date:+ ($date)}$([ "$dirty" = true ] && echo ', with uncommitted changes')"
-echo "Next: python3 site/build.py && python3 site/build.py --check, look at tool.html, then commit vela-tool/."
+echo "studio/: $count files from ${commit:0:8}${date:+ ($date)}$([ "$dirty" = true ] && echo ', with uncommitted changes')"
+echo "Next: python3 site/build.py && python3 site/build.py --check, look at the tool page, then commit studio/."

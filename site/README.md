@@ -49,7 +49,7 @@ To change which boards show as run on hardware, edit `releases/boards.json` in t
 | The nav, the footer, a one-line notice on every page | `site/data/site.json` (`status.text`; empty hides it) |
 | Releases older than the OS repository's history | `data/legacy.json` |
 | Look and feel | `ds/` (shared with novalabs.app, see `ds/README.md`) and `css/rpc.css` |
-| The browser tool | nothing here: `web/` in the rpcortex-studio repository, then `tools/sync-vela-tool.sh` |
+| RPC Studio, the browser tool | nothing here: `web/` in the rpcortex-studio repository, then `tools/sync-studio.sh` |
 
 ## Carried pages
 
@@ -86,17 +86,17 @@ installer and device details for v2 boards, over Web Serial, speaking the link p
 repository). The tool itself is `web/` in the rpcortex-studio repository. It is copied, not written, here:
 
 ```
-tools/sync-vela-tool.sh                 # from ../RPCortex-v2, beside this repository
-tools/sync-vela-tool.sh path/to/RPCortex-v2
+tools/sync-studio.sh                    # from ../rpcortex-studio, beside this repository
+tools/sync-studio.sh path/to/rpcortex-studio
 python3 site/build.py && python3 site/build.py --check
-git add vela-tool && git commit -m "Tool: <what changed>"
+git add studio && git commit -m "Tool: <what changed>"
 ```
 
-The script replaces `vela-tool/` whole (tests, notes and version-control files left out) and writes
-`vela-tool/SOURCE.json` with the commit it came from. Nothing in `vela-tool/` is edited by hand. `js/tool.js`
+The script replaces `studio/` whole (tests, notes and version-control files left out) and writes
+`studio/SOURCE.json` with the commit it came from. Nothing in `studio/` is edited by hand. `js/tool.js`
 reads that file: while it names no commit (the placeholder) the page says the tool is not here yet and what
-to use instead; once it does, the page links to `vela-tool/` and shows the commit. `--check` also checks the
-links in `vela-tool/index.html`.
+to use instead; once it does, the page links to `studio/` and shows the commit. `--check` also checks the
+links in `studio/index.html`.
 
 For v2, installing a package goes through the tool: the v2 cards on the Packages page link to it. The v1
 installer, updater and package installs are unchanged.
