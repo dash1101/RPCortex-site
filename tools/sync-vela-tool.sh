@@ -31,9 +31,9 @@ fi
 commit="$(git -C "$repo" rev-parse HEAD 2>/dev/null || echo unknown)"
 date="$(git -C "$repo" log -1 --format=%cs 2>/dev/null || echo "")"
 dirty=false
-if [ -n "$(git -C "$repo" status --porcelain -- tools/web 2>/dev/null)" ]; then
+if [ -n "$(git -C "$repo" status --porcelain -- web 2>/dev/null)" ]; then
   dirty=true
-  echo "Note: tools/web has uncommitted changes; the copy includes them and SOURCE.json says so." >&2
+  echo "Note: web/ has uncommitted changes; the copy includes them and SOURCE.json says so." >&2
 fi
 
 stage="$site/.vela-tool.new"
@@ -47,7 +47,7 @@ mkdir -p "$stage"
 
 cat > "$stage/SOURCE.json" <<JSON
 {
-  "note": "Copied from tools/web in the RPCortex repository by tools/sync-vela-tool.sh. Change it there, not here.",
+  "note": "Copied from web/ in the rpcortex-studio repository by tools/sync-vela-tool.sh. Change it there, not here.",
   "commit": "$commit",
   "date": "$date",
   "dirty": $dirty

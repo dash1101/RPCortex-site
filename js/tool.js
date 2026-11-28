@@ -1,6 +1,6 @@
 /* The tool page (tool.html).
    ------------------------------------------------------------------------
-   The tool itself is tools/web in the RPCortex (v2) repository, copied into
+   The tool itself is web/ in the rpcortex-studio repository, copied into
    vela-tool/ by tools/sync-vela-tool.sh. This page does not embed it: Web
    Serial in a frame needs the frame to be allowed the port, and a page of its
    own is simpler. It links to it once vela-tool/SOURCE.json names the commit

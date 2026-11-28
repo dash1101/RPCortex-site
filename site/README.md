@@ -49,7 +49,7 @@ To change which boards show as run on hardware, edit `releases/boards.json` in t
 | The nav, the footer, a one-line notice on every page | `site/data/site.json` (`status.text`; empty hides it) |
 | Releases older than the OS repository's history | `data/legacy.json` |
 | Look and feel | `ds/` (shared with novalabs.app, see `ds/README.md`) and `css/rpc.css` |
-| The browser tool | nothing here: `tools/web` in the OS repository, then `tools/sync-vela-tool.sh` |
+| The browser tool | nothing here: `web/` in the rpcortex-studio repository, then `tools/sync-vela-tool.sh` |
 
 ## Carried pages
 
@@ -83,7 +83,7 @@ DEVICE-UNCONFIRMED notes at the top of `js/picoboot.js` for what is most likely 
 
 `tool.html` is the page for the RPCortex tool: a terminal, a file manager, a command runner, a package
 installer and device details for v2 boards, over Web Serial, speaking the link protocol (`LINK.md` in the OS
-repository). The tool itself is `tools/web` in the OS repository. It is copied, not written, here:
+repository). The tool itself is `web/` in the rpcortex-studio repository. It is copied, not written, here:
 
 ```
 tools/sync-vela-tool.sh                 # from ../RPCortex-v2, beside this repository
