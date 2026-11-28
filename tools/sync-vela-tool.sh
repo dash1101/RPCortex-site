@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Copy the RPCortex browser tool into this site.
 #
-#   tools/sync-vela-tool.sh [RPCortex checkout]      default: ../RPCortex-v2, beside this repository
+#   tools/sync-vela-tool.sh [rpcortex-studio checkout]   default: ../rpcortex-studio, beside this repository
 #
-# The tool is tools/web in the RPCortex (v2) repository: a static Web Serial page. This replaces
+# The tool is web/ in the rpcortex-studio repository (it moved there from RPCortex-v2/tools/web
+# so that changing it no longer needs a firmware release): a static Web Serial page. This replaces
 # vela-tool/ with a copy of it, whole, so a file removed there is removed here too, and writes
 # vela-tool/SOURCE.json naming the commit it came from (tool.html shows it). Tests, notes and
 # version-control files are left out. Then rebuild, look at tool.html and vela-tool/, and commit
@@ -14,12 +15,12 @@
 set -euo pipefail
 
 site="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-repo="${1:-$site/../RPCortex-v2}"
-src="$repo/tools/web"
+repo="${1:-$site/../rpcortex-studio}"
+src="$repo/web"
 dest="$site/vela-tool"
 
 if [ ! -d "$src" ]; then
-  echo "No tools/web in $repo. Pass the path of an RPCortex (v2) checkout." >&2
+  echo "No web/ in $repo. Pass the path of an rpcortex-studio checkout." >&2
   exit 1
 fi
 if [ ! -f "$src/index.html" ]; then
