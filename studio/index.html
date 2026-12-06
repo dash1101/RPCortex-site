@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="css/themes.css">
 <link rel="stylesheet" href="css/style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2314b8a6'/%3E%3Cpath d='M4 5l3 3-3 3M8 11h4' stroke='white' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
 </head>
 <body data-mode="off">
 <header class="top">
@@ -28,7 +28,8 @@
 
 <div class="frame">
   <nav class="tabs" role="tablist" aria-label="Sections">
-    <button role="tab" id="tab-connect" data-pane="connect" aria-selected="true">Connect</button>
+    <button role="tab" id="tab-home" data-pane="home" aria-selected="true">Home</button>
+    <button role="tab" id="tab-connect" data-pane="connect">Connect</button>
     <button role="tab" id="tab-terminal" data-pane="terminal">Terminal</button>
     <button role="tab" id="tab-files" data-pane="files" data-link>Files</button>
     <button role="tab" id="tab-run" data-pane="run" data-link>Run</button>
@@ -38,8 +39,18 @@
   </nav>
 
   <main>
+    <!-- Home: the board at a glance, and a launcher (js/home.js) -->
+    <section class="pane" id="pane-home" role="tabpanel" aria-labelledby="tab-home">
+      <div class="pane-error" id="home-error" role="alert" hidden></div>
+      <div class="home-device" id="home-device"></div>
+      <h2 class="home-h">Studio</h2>
+      <div class="tiles" id="home-tools"></div>
+      <h2 class="home-h">On the board</h2>
+      <div class="tiles" id="home-apps"></div>
+    </section>
+
     <!-- Connect -->
-    <section class="pane" id="pane-connect" role="tabpanel" aria-labelledby="tab-connect">
+    <section class="pane" id="pane-connect" role="tabpanel" aria-labelledby="tab-connect" hidden>
       <h1>Connect</h1>
       <div class="notice" id="unsupported" hidden>
         <p><strong id="unsupported-why">This browser cannot open serial ports.</strong> The page talks to the device through Web Serial, which Chrome and Edge on a desktop computer offer, and only on a secure page (https, or http://localhost). Firefox and Safari do not have it, and neither does any phone or tablet browser.</p>
@@ -54,21 +65,19 @@
       </div>
       <p class="hint" id="connect-status">Plug the board in with a data cable, then choose it. It is listed as RPCortex, or as a Pico.</p>
 
-      <div class="block" id="ble-block" hidden>
+      <div class="block" id="nocable-block">
         <h2>Without a cable</h2>
-        <p class="hint" id="ble-hint">A Pico W or Pico 2 W with the Bluetooth link on (<code>sudo bt link on</code>) can be reached over Bluetooth, once this browser has been paired with it over the cable (the Device tab). The connection is encrypted end to end and only a paired browser can open it.</p>
-        <ul class="ble-list" id="ble-list"></ul>
-        <div class="row"><button id="btn-ble">Connect over Bluetooth</button></div>
-      </div>
-
-      <details class="block" id="login-box">
-        <summary>If the device asks for a login</summary>
-        <p class="hint">Used only when the device is at its login prompt. The password is typed into the device and kept nowhere else.</p>
-        <div class="fields">
-          <label>Account <input id="login-user" autocomplete="username" spellcheck="false" placeholder="root"></label>
-          <label>Password <input id="login-pass" type="password" autocomplete="current-password"></label>
+        <div id="wifi-part" hidden>
+          <p class="hint">A Pico W or Pico 2 W on the same Wi-Fi as this computer can be reached over SSH, once this computer has been paired with it over the cable (the Device tab). The board is known by its SSH host key, kept at pairing, and anything else at that address is turned away before a byte is sent.</p>
+          <ul class="ble-list wifi-list" id="wifi-list"></ul>
         </div>
-      </details>
+        <p class="hint" id="wifi-browser" hidden>Wi-Fi needs RPC Studio for the desktop or the phone app: a browser cannot open an SSH connection.</p>
+        <div id="ble-block" hidden>
+          <p class="hint" id="ble-hint">A Pico W or Pico 2 W with the Bluetooth link on (<code>sudo bt link on</code>) can be reached over Bluetooth, once this browser has been paired with it over the cable (the Device tab). The connection is encrypted end to end and only a paired browser can open it.</p>
+          <ul class="ble-list" id="ble-list"></ul>
+          <div class="row"><button id="btn-ble">Connect over Bluetooth</button></div>
+        </div>
+      </div>
 
       <div class="block">
         <h2>Two ways of talking to the device</h2>
@@ -268,6 +277,14 @@
           <button id="btn-ble-on" hidden>Turn the Bluetooth link on</button>
         </div>
       </div>
+      <div class="block" id="wifi-pair-block" hidden>
+        <h2>Wi-Fi</h2>
+        <p class="hint" id="wifi-pair-status">Pair this computer once, here over the cable, and it reaches this board over Wi-Fi from then on: the board takes this computer's SSH key for the signed-in account, and the app keeps the board's address and its SSH host key. The board needs to be on Wi-Fi, with its SSH server on (pairing turns it on, with sudo).</p>
+        <div class="row">
+          <button id="btn-wifi-pair">Pair this computer for Wi-Fi</button>
+          <button class="danger" id="btn-wifi-forget" hidden>Forget</button>
+        </div>
+      </div>
     </section>
   </main>
 </div>
@@ -282,6 +299,23 @@
     <div class="row end">
       <button value="cancel" formnovalidate>Cancel</button>
       <button value="ok" class="primary" id="ask-ok">OK</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="login" aria-labelledby="login-title">
+  <form method="dialog" id="login-form">
+    <h2 id="login-title">Log in to the board</h2>
+    <p class="hint" id="login-why">The board is at its login prompt. Without an account Studio logs in as <strong>guest</strong>, which needs no password and cannot use sudo.</p>
+    <p class="login-error" id="login-error" role="alert" hidden></p>
+    <div class="fields">
+      <label>Account <input id="login-user" autocomplete="username" spellcheck="false" autocapitalize="off" placeholder="guest"></label>
+      <label>Password <input id="login-pass" type="password" autocomplete="current-password" placeholder="none for guest"></label>
+    </div>
+    <p class="hint">The password is typed into the board and kept only while this page is open.</p>
+    <div class="row end">
+      <button value="guest" formnovalidate id="login-guest">Continue as guest</button>
+      <button value="ok" class="primary" id="login-ok">Log in</button>
     </div>
   </form>
 </dialog>

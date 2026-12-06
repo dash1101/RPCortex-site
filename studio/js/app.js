@@ -9,16 +9,18 @@ import { SerialLine, RPI_VID, resetToBootsel, webSerialSupported } from "./seria
 import { tauriPresent, tauriSerial } from "./tauriserial.js";
 import { BleLine, BLE_SERVICE } from "./bleline.js";
 import { saveCred, listCreds, forgetCred } from "./blestore.js";
+import { SshLine, wifiSupported, wifiBoards, wifiRemember, wifiForget, wifiKey, wifiCapable, pairWifi, unpairWifi, parseFingerprint } from "./wifi.js";
 import { importSecret, hexToBytes } from "./blechan.js";
 import { createTerminal } from "./terminal.js";
 import { firmwarePane } from "./updates.js";
+import { homePane } from "./home.js";
 
 const $ = (s) => document.querySelector(s);
 const enc = new TextEncoder();
 const LINK_PANES = new Set(["files", "run", "packages", "device"]);
 // Panes with an error line of their own (`<pane>-error`), where a failure is
 // shown beside what it was about rather than in a toast.
-const ERROR_PANES = new Set(["files", "run", "packages", "firmware", "device"]);
+const ERROR_PANES = new Set(["home", "files", "run", "packages", "firmware", "device"]);
 const SYSTEM_DIRS = new Set(["/os", "/os/pkg", "/etc", "/home", "/tmp", "/usb"]);
 const DEMO = new URLSearchParams(location.search).has("demo");
 
@@ -29,13 +31,20 @@ const S = {
   mode: "off",        // off | terminal | switching | link | legacy
   link: null,
   term: null,
-  pane: "connect",
+  pane: "home",
   cwd: "/",
   runAbort: null,
   fw: null,           // the Firmware pane (updates.js)
   pk: null,           // the Packages pane (pkgs.js)
+  home: null,         // the Home pane (home.js)
+  cred: null,         // {user, password} the board last accepted, kept while the page is open
   tb: null,           // the network bridge on this port (link.js TermBridge)
+  remote: null,       // "ble" or "wifi" when there is no cable: link mode only
+  wifiFp: null,       // the cabled board's SSH host key, read for "paired already"
+  lastWifi: null,     // the board last reached over Wi-Fi, for Reconnect
 };
+
+const REMOTE_NAME = { ble: "Bluetooth", wifi: "Wi-Fi" };
 
 // --- small helpers ----------------------------------------------------------------
 
@@ -129,9 +138,10 @@ function setMode(m) {
   document.body.dataset.mode = m;
   $("#conn-mode").textContent = MODE_TEXT[m];
   const on = m !== "off";
+  if (!on) $("#wifi-pair-block").hidden = true;
   $("#btn-disconnect").disabled = !on;
-  $("#btn-bootsel").disabled = !on || !!S.ble;
-  $("#btn-ctrlc").disabled = !on || !!S.ble;
+  $("#btn-bootsel").disabled = !on || !!S.remote;
+  $("#btn-ctrlc").disabled = !on || !!S.remote;
   renderPrompt();
 }
 
@@ -149,6 +159,7 @@ function renderPrompt() {
 function portName() {
   const i = S.line ? S.line.info() : {};
   if (i.ble) return i.name + " (Bluetooth)";
+  if (i.ssh) return i.name + " (Wi-Fi)";
   return i.usbVendorId === RPI_VID ? (i.usbProductId === 0x0011 ? "RPCortex" : "Pico") : "serial port";
 }
 
@@ -177,10 +188,10 @@ function switchTo(target) {
 
 async function doSwitch(target) {
   if (!S.line) throw new RpcError("Not connected. Choose a device on the Connect tab.");
-  // Over Bluetooth the board runs link mode and nothing else.
-  if (S.ble) {
+  // Over Bluetooth and Wi-Fi the board runs link mode and nothing else.
+  if (S.remote) {
     if (target === "link" && S.link) return S.link;
-    throw new RpcError("Over Bluetooth there is no terminal: the board runs link mode only. Run takes commands.");
+    throw new RpcError(`Over ${REMOTE_NAME[S.remote]} there is no terminal: the board runs link mode only. Run takes commands.`);
   }
   if (target === "link") {
     if (S.mode === "link" && S.link && !S.link.dropped) return S.link;
@@ -191,11 +202,7 @@ async function doSwitch(target) {
     S.line.setSink(null);
     S.line.discard();
     try {
-      const user = $("#login-user").value.trim() || undefined;
-      const r = await enterLink(S.line, {
-        user, onNoise: noise, bridge: S.tb ? S.tb.bridge : undefined,
-        password: async () => $("#login-pass").value || (await ask({ title: `Password for ${user}`, input: "", ok: "Log in", secret: true })),
-      });
+      const r = await enterLink(S.line, { credentials, onNoise: noise, bridge: S.tb ? S.tb.bridge : undefined });
       if (r.mode === "legacy") {
         S.line.setSink(termWrite);
         setMode("legacy");
@@ -229,7 +236,7 @@ function adoptLink(link) {
   S.link = link;
   // sudo (firmware with link protocol 2): installing a package or changing
   // /os or /etc asks for the account's password once, and again if wrong.
-  S.link.sudoPassword = (who, wrong) => ask({
+  S.link.sudoPassword = (who, wrong) => (!wrong && S.cred && S.cred.user === who && S.cred.password) ? Promise.resolve(S.cred.password) : ask({
     title: wrong ? `Wrong password. Password for ${who}` : `Password for ${who}`,
     body: "This needs sudo on the device. It counts for a few minutes." +
           (DEMO ? " (The demo device's password is demo.)" : ""),
@@ -243,6 +250,54 @@ function adoptLink(link) {
 }
 
 const needLink = () => switchTo("link");
+
+// The board is at its login prompt: ask for an account, in a popup. Closing it,
+// or leaving the account empty, logs in as guest (no password, no sudo).
+// `why` is what went wrong with the last try, shown above the fields.
+function askLogin(why) {
+  const d = $("#login");
+  const user = $("#login-user"), pass = $("#login-pass"), err = $("#login-error");
+  err.hidden = !why;
+  err.textContent = why || "";
+  user.value = (S.cred && S.cred.user !== "guest" && S.cred.user) || user.value || "";
+  pass.value = "";
+  return new Promise((resolve) => {
+    const enter = (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); d.close("ok"); } };
+    user.addEventListener("keydown", enter);
+    pass.addEventListener("keydown", enter);
+    d.addEventListener("close", () => {
+      user.removeEventListener("keydown", enter);
+      pass.removeEventListener("keydown", enter);
+      const name = user.value.trim(), pw = pass.value;
+      pass.value = "";
+      resolve(d.returnValue === "ok" && name ? { user: name, password: pw } : { user: "guest", password: "" });
+    }, { once: true });
+    d.returnValue = "";
+    d.showModal();
+    user.focus();
+    user.select();
+  });
+}
+
+// For enterLink: the account the board accepted before (after a restart it asks
+// for a login again), else the popup; after a refusal, always the popup.
+async function credentials(why) {
+  if (S.cred && !why) return S.cred;
+  S.cred = await askLogin(why);
+  return S.cred;
+}
+
+// Home's "Change account": back to the board's login prompt, then the popup.
+async function changeAccount() {
+  if (!S.line || S.remote) throw new RpcError(`Changing account needs the cable: over ${REMOTE_NAME[S.remote] || "this connection"} the board keeps the account it was paired as.`);
+  await switchTo("terminal");
+  const bytes = new TextEncoder().encode("logout\r");
+  await (S.tb ? S.tb.key(bytes) : S.line.write(bytes));
+  await sleep(600);
+  S.cred = null;
+  if (S.pane === "home") await showPane("home");
+  else await needLink();
+}
 
 // --- connecting ------------------------------------------------------------------
 
@@ -262,6 +317,7 @@ async function openPort(port) {
   line.onLost = lost;
   try { await line.open(); } catch (e) { throw openError(e); }
   S.port = port;
+  S.lastWifi = null;
   S.line = line;
   // The network bridge (LINK.md protocol 3): a board with no network of its
   // own can fetch through this page. The offer is two control bytes that any
@@ -272,7 +328,18 @@ async function openPort(port) {
   S.tb.offer().catch(() => {});
   $("#btn-reconnect").hidden = true;
   $("#connect-status").textContent = `Connected to ${portName()}.`;
-  if (LINK_PANES.has(S.pane)) await showPane(S.pane);
+  // Connected from the Connect pane (or Home's button): the board's home screen next.
+  if (S.pane === "connect" || S.pane === "home") await showPane("home");
+  else if (LINK_PANES.has(S.pane)) await showPane(S.pane);
+}
+
+// Open the Terminal and type a command into it, for Home's app tiles: the apps are
+// full-screen and interactive, so they belong in the terminal, not in Run.
+async function runInTerminal(cmd) {
+  await showPane("terminal");
+  if (!S.line || S.mode !== "terminal") throw new RpcError("The Terminal is not ready.");
+  const bytes = new TextEncoder().encode(cmd + "\r");
+  await (S.tb ? S.tb.key(bytes) : S.line.write(bytes));
 }
 
 async function choosePort() {
@@ -296,9 +363,11 @@ async function disconnect() {
   if (S.runAbort) S.runAbort.abort();
   try { if (S.mode === "link" && S.link) await S.link.bye(); } catch (e) { /* closing anyway */ }
   stopKeepalive();
-  S.ble = false;
+  S.remote = null;
+  S.wifiFp = null;
   S.line = null;
   S.link = null;
+  S.cred = null;      // the next board may have other accounts
   await line.close();
   setMode("off");
   $("#connect-status").textContent = "Disconnected. The device is back at its own prompt.";
@@ -308,16 +377,25 @@ async function disconnect() {
 
 function lost() {
   stopKeepalive();
-  S.ble = false;
+  const was = S.remote;
+  S.remote = null;
+  S.wifiFp = null;
   S.line = null;
   S.link = null;
   setMode("off");
-  $("#btn-reconnect").hidden = false;
+  // Reconnect reopens the cable, or the Wi-Fi board; Bluetooth needs the browser's chooser.
+  $("#btn-reconnect").hidden = was === "ble";
   if (S.fw) S.fw.refresh();
   if (S.pk) S.pk.render();
   // A firmware update drops the port on purpose; the Firmware tab says so.
   if (S.fw && S.fw.expectingRestart()) {
     $("#connect-status").textContent = "The device is restarting with its new firmware.";
+    return;
+  }
+  if (was === "wifi") {
+    $("#connect-status").textContent = "The Wi-Fi connection to the board ended: it restarted, or one of the two left the network.";
+    toast("The Wi-Fi connection ended. When the board is back, choose Reconnect on the Connect tab.");
+    renderWifi();
     return;
   }
   $("#connect-status").textContent = "The device disconnected: it restarted, or the cable came out.";
@@ -395,6 +473,10 @@ async function bootselNow() {
 }
 
 async function reconnect() {
+  if (!S.port && S.lastWifi) {
+    try { await connectWifi(S.lastWifi); } catch (e) { $("#connect-status").textContent = explain(e); fail(e); }
+    return;
+  }
   try {
     const ports = await S.serial.getPorts();
     const want = S.port && S.port.getInfo ? S.port.getInfo() : {};
@@ -432,6 +514,7 @@ async function showPane(name) {
   for (const p of document.querySelectorAll(".pane")) p.hidden = p.id !== "pane-" + name;
   clearError(name);
   try {
+    if (name === "home") { await S.home.show(); return; }
     // These two show the release and the index with no device at all.
     if (name === "firmware" && !S.line) { await S.fw.show(); return; }
     if (name === "packages" && !S.line) { await S.pk.show(); return; }
@@ -690,9 +773,11 @@ function renderFacts() {
   const rows = [["Firmware", h.os ? `${h.os} (build ${h.build})` : null], ["Board", h.board],
     ["Packages", S.link ? linkArch(h) : null], ["Account", h.user], ["Folder", h.cwd], ["Link protocol", h.proto]];
   for (const [k, v] of rows) if (v) dl.append(el("dt", {}, k), el("dd", {}, v));
-  if (S.ble) dl.append(el("dt", {}, "Connection"), el("dd", {}, "Bluetooth, encrypted (LINK.md)"));
+  if (S.remote === "ble") dl.append(el("dt", {}, "Connection"), el("dd", {}, "Bluetooth, encrypted (LINK.md)"));
+  if (S.remote === "wifi") dl.append(el("dt", {}, "Connection"), el("dd", {}, `Wi-Fi, SSH to ${S.line.board.host}, host key pinned`));
   renderPrompt();
   renderPair();
+  renderWifiPair().catch(() => {});
 }
 
 async function deviceCommand(cmd) {
@@ -715,12 +800,12 @@ async function reboot() {
 
 // --- Bluetooth (LINK.md "Over Bluetooth") ---------------------------------------------
 
-// The board ends a Bluetooth session after 90 s with no request; a PING when the
-// line has been quiet for 30 keeps it.
+// The board ends a Bluetooth or SSH session after 90 s with no request; a PING
+// when the line has been quiet for 30 keeps it.
 function startKeepalive(line) {
   stopKeepalive();
   S.keep = setInterval(() => {
-    if (S.ble && S.link && !S.link.busy && Date.now() - line.lastWrite > 30000) S.link.ping().catch(() => {});
+    if (S.remote && S.link && !S.link.busy && Date.now() - line.lastWrite > 30000) S.link.ping().catch(() => {});
   }, 5000);
 }
 function stopKeepalive() { if (S.keep) clearInterval(S.keep); S.keep = null; }
@@ -764,23 +849,24 @@ async function connectBle() {
   line.onLost = lost;
   S.port = null;
   S.line = line;
-  S.ble = true;
+  S.remote = "ble";
   S.tb = null;
   try {
     adoptLink(await adoptRemoteLink(line, { onNoise: noise }));
   } catch (e) {
-    S.line = null; S.ble = false; await line.close(); setMode("off"); throw e;
+    S.line = null; S.remote = null; await line.close(); setMode("off"); throw e;
   }
   startKeepalive(line);
   $("#btn-reconnect").hidden = true;
   $("#connect-status").textContent = `Connected to ${device.name || "the board"} over Bluetooth, as ${S.link.hello.user}.`;
-  if (S.pane !== "connect" && LINK_PANES.has(S.pane)) await showPane(S.pane);
+  if (S.pane === "connect" || S.pane === "home") await showPane("home");
+  else if (LINK_PANES.has(S.pane)) await showPane(S.pane);
 }
 
 function renderPair() {
   const block = $("#ble-pair-block");
   const h = S.link ? S.link.hello : null;
-  block.hidden = !(S.bluetooth && h && h.ble === "1" && !S.ble);
+  block.hidden = !(S.bluetooth && h && h.ble === "1" && !S.remote);
 }
 
 async function pairBle() {
@@ -806,6 +892,121 @@ async function bleOn() {
   const r = await S.link.exec("sudo bt link on");
   $("#device-out").textContent = r.text;
   if (r.rc === 0) $("#btn-ble-on").hidden = true;
+}
+
+// --- Wi-Fi (LINK.md "Over SSH"), in the desktop app ---------------------------------
+
+// Connect: the boards this computer is paired with, or, in a browser, why not.
+async function renderWifi() {
+  const part = $("#wifi-part"), note = $("#wifi-browser");
+  if (!wifiSupported()) { part.hidden = true; note.hidden = false; return; }
+  note.hidden = true;
+  part.hidden = false;
+  const boards = await wifiBoards();
+  const list = $("#wifi-list");
+  list.textContent = "";
+  if (!boards.length) list.append(el("li", { class: "empty" }, "No board is paired yet. Connect one over the cable, then pair it on the Device tab."));
+  for (const b of boards) {
+    const where = `${b.user}@${b.host}` + (b.port !== 22 ? `:${b.port}` : "");
+    list.append(el("li", {}, el("span", {}, b.name), el("span", { class: "hint" }, where),
+      el("button", { class: "primary wifi-go", onclick: () => connectWifi(b).catch((e) => {
+        $("#connect-status").textContent = explain(e);
+        fail(e);
+      }) }, "Connect over Wi-Fi"),
+      el("button", { class: "link-btn", onclick: () => changeAddress(b).catch(fail) }, "Change address"),
+      el("button", { class: "link-btn", onclick: () => forgetWifi(b).catch(fail) }, "Forget")));
+  }
+}
+
+async function connectWifi(b) {
+  // One host tool at a time, across the cable and SSH: the cable lets go first.
+  if (S.line) await disconnect();
+  $("#connect-status").textContent = `Connecting to ${b.name} over Wi-Fi (${b.host})...`;
+  const line = new SshLine(b);
+  await line.open();
+  S.port = null;
+  S.lastWifi = b;
+  S.line = line;
+  S.remote = "wifi";
+  S.tb = null;
+  try {
+    // The key signs in as the paired account: no login to ask for. A board that
+    // ends the session here (one host tool at a time) says why, through the error.
+    adoptLink(await adoptRemoteLink(line, { onNoise: noise }));
+  } catch (e) {
+    S.line = null; S.remote = null; await line.close(); setMode("off"); throw e;
+  }
+  line.onLost = lost;
+  if (line.closed) { lost(); return; }
+  startKeepalive(line);
+  $("#btn-reconnect").hidden = true;
+  $("#connect-status").textContent = `Connected to ${b.name} over Wi-Fi, as ${S.link.hello.user}.`;
+  if (S.pane === "connect" || S.pane === "home") await showPane("home");
+  else if (LINK_PANES.has(S.pane)) await showPane(S.pane);
+}
+
+async function changeAddress(b) {
+  const host = await ask({ title: `Address of ${b.name}`, input: b.host, ok: "Save",
+    body: "Where the board is on this network: 'wifi status' on it shows the address. Pairing again over the cable updates it too." });
+  if (!host || host === b.host) return;
+  await wifiRemember({ ...b, host });
+  await renderWifi();
+}
+
+// The cabled board this is: same SSH host key and same account.
+function cabledIs(b) {
+  return !!(S.link && !S.remote && S.wifiFp && S.wifiFp === b.fingerprint && S.link.hello.user === b.user);
+}
+
+async function forgetWifi(b) {
+  const here = cabledIs(b);
+  const yes = await ask({ title: `Forget ${b.name}?`, danger: true, ok: "Forget",
+    body: here ? "This computer's key comes off the board, and it is no longer reachable over Wi-Fi until it is paired again."
+      : "To connect over Wi-Fi again it has to be paired again over the cable. Its copy of this computer's key stays on the board until it is removed there (~/.ssh/authorized_keys), or until Forget is chosen with the board on the cable." });
+  if (!yes) return;
+  if (here) await unpairWifi(S.link, await wifiKey());
+  await wifiForget(b);
+  await renderWifi();
+  await renderWifiPair();
+  toast(here ? `Forgotten, and this computer's key is off ${b.name}.` : `Forgotten here. ${b.name} keeps this computer's key until it is removed there.`);
+}
+
+// Device: pair the cabled board, or say it is paired. Reads the board's SSH host key
+// once per connection, while the Device tab is open, to know which board it is.
+async function renderWifiPair() {
+  const block = $("#wifi-pair-block");
+  const h = S.link ? S.link.hello : null;
+  if (!wifiSupported() || !h || S.remote || S.mode !== "link") { block.hidden = true; return; }
+  block.hidden = false;
+  const btn = $("#btn-wifi-pair"), forget = $("#btn-wifi-forget"), st = $("#wifi-pair-status");
+  const can = wifiCapable(h);
+  btn.disabled = !can.ok;
+  forget.hidden = true;
+  if (!can.ok) { st.textContent = can.why; return; }
+  if (S.wifiFp === null && S.pane === "device") {
+    S.wifiFp = "";
+    try { S.wifiFp = parseFingerprint((await S.link.exec("ssh server fingerprint")).text) || ""; } catch (e) { S.wifiFp = ""; }
+  }
+  const known = S.wifiFp ? (await wifiBoards()).find((b) => cabledIs(b)) : null;
+  if (known) {
+    st.textContent = `Paired: ${known.user}@${known.host}. It is on the Connect tab under Without a cable. Pair again if its address changed.`;
+    btn.textContent = "Pair again";
+    forget.hidden = false;
+    forget.onclick = () => forgetWifi(known).catch((e) => showError("device", e));
+  } else {
+    btn.textContent = "Pair this computer for Wi-Fi";
+  }
+}
+
+async function pairWifiNow() {
+  const link = await needLink();
+  const st = $("#wifi-pair-status");
+  const b = await pairWifi(link, await wifiKey(), { say: (t) => { st.textContent = t; } });
+  await wifiRemember(b);
+  S.wifiFp = b.fingerprint;
+  await renderWifi();
+  await renderWifiPair();
+  st.textContent = `Paired with ${b.name} at ${b.host}, as ${b.user}. Connect over Wi-Fi on the Connect tab, with the cable or without it.`;
 }
 
 // --- start ------------------------------------------------------------------------
@@ -857,6 +1058,10 @@ async function start() {
   };
   S.fw = firmwarePane(ctx);
   S.pk = packagesPane(ctx);
+  S.home = homePane(Object.assign({}, ctx, {
+    showPane, runInTerminal, changeAccount,
+    toastError: (e) => toast(explain(e), true),
+  }));
 
   for (const b of document.querySelectorAll(".tabs button")) {
     b.tabIndex = b.getAttribute("aria-selected") === "true" ? 0 : -1;
@@ -873,6 +1078,8 @@ async function start() {
   $("#btn-ble-pair").addEventListener("click", () => pairBle().catch((e) => showError("device", e)));
   $("#btn-ble-on").addEventListener("click", () => bleOn().catch((e) => showError("device", e)));
   renderBle();
+  $("#btn-wifi-pair").addEventListener("click", () => pairWifiNow().catch((e) => showError("device", e)));
+  renderWifi();
   $("#btn-reconnect").addEventListener("click", reconnect);
   $("#btn-disconnect").addEventListener("click", () => disconnect().catch(fail));
   $("#btn-bootsel").addEventListener("click", () => bootsel().catch(fail));
@@ -921,6 +1128,7 @@ async function start() {
   if (term.kind === "plain") $("#term-note").textContent = `A plain terminal is in use: xterm.js could not be loaded (${term.reason}).`;
   S.term = term;
   if (pending.length) { for (const b of pending) term.write(b); pending.length = 0; }
+  await showPane(S.pane);          // Home, drawn with or without a board
 }
 
 start().catch(fail);
