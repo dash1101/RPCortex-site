@@ -34,7 +34,9 @@
     var el = $('boardCards');
     el.innerHTML = '';
     var want = (/[?&]board=([\w]+)/.exec(location.search) || [])[1];
-    (data.boards || FALLBACK).forEach(function (b) {
+    // Only the boards with an RP2040/RP2350 boot ROM: that is what this page speaks.
+    // An ESP32 board is written with RPC Studio or esptool (see the Get page).
+    (data.boards || FALLBACK).filter(function (b) { return /^RP/.test(b.chip || 'RP'); }).forEach(function (b) {
       var ran = b.status === 'verified';
       var c = document.createElement('button');
       c.type = 'button'; c.className = 'get-card'; c.setAttribute('aria-pressed', 'false');
