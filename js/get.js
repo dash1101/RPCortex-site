@@ -109,6 +109,7 @@
   // ---- step 3 ---------------------------------------------------------------------
   function renderV2() {
     stepResult.classList.remove('is-hidden');
+    if (/^ESP/.test(board.chip || '')) return renderEsp();
     var uf2 = asset(v2, board.id, 'uf2');
     var bin = asset(v2, board.id, 'bin');
     var url = uf2 ? uf2.url : RAW + 'rpcortex-v2-' + board.id + '.uf2';
@@ -130,6 +131,31 @@
       '<code>update install</code> applies it, checked against a checksum before anything is written, with a copy of the old firmware kept to go back to. ' +
       'You should not need this page again. The raw image, for your own flashing tools, is <a href="' + esc(binUrl) + '">the .bin</a>.</div>' +
       '<p class="dl-meta">Once it is running, <a href="tool">RPC Studio</a> works with the board from the browser: a terminal, its files, commands and packages.</p>' +
+      '<p class="warn"><strong>Coming from v1?</strong> v2 replaces the firmware entirely, so installing it removes MicroPython and everything stored under it. Save anything worth keeping first.</p>';
+  }
+
+  // An ESP32 board has no BOOTSEL drive: the whole image (bootloader, partition
+  // table and app) is written at offset 0 from a computer, by RPC Studio or esptool.
+  function renderEsp() {
+    var img = asset(v2, board.id, 'factory');
+    var url = img ? img.url : RAW + 'rpcortex-v2-' + board.id + '.factory.bin';
+    var fname = img ? img.file : 'rpcortex-v2-' + board.id + '.factory.bin';
+    var meta = img ? '<p class="dl-meta">' + esc(fname) + ' &middot; ' + kb(img.size) + ' &middot; SHA-256 ' + esc(img.sha256) + '</p>' : '';
+    var untested = board.status === 'verified' ? '' :
+      '<p class="warn"><strong>This board has not been booted yet.</strong> The image builds and passes its checks, ' +
+      'but no one has run it on this hardware.</p>';
+    elResult.innerHTML =
+      '<div><a class="btn btn-primary" href="' + esc(url) + '">Download for ' + esc(board.name) + '</a></div>' + meta + untested +
+      '<ol>' +
+        '<li>Plug the board into USB, on either of its ports.</li>' +
+        '<li>Write the image with <a href="tool">RPC Studio</a>: <code>rpc flash ' + esc(fname) + '</code>, which saves a copy of what was on the board first. ' +
+          'Or with esptool: <code>esptool --chip esp32s3 --after watchdog-reset write-flash 0 ' + esc(fname) + '</code>.</li>' +
+        '<li>Open a serial terminal at <strong>115200 baud</strong>: PuTTY, <code>screen</code>, anything. The first start asks for a root password once.</li>' +
+      '</ol>' +
+      '<div class="info"><strong>After the first install</strong> the device updates itself. <code>update check</code> looks for a newer release and ' +
+      '<code>update install</code> applies it, checked against a checksum before anything is written. New firmware starts on trial ' +
+      'and the board goes back to the old one by itself if it does not start.</div>' +
+      '<p class="dl-meta">Packages on the ESP32-S3 are WebAssembly ones for now, and Bluetooth, microSD and the network bridge are not in the port yet.</p>' +
       '<p class="warn"><strong>Coming from v1?</strong> v2 replaces the firmware entirely, so installing it removes MicroPython and everything stored under it. Save anything worth keeping first.</p>';
   }
 
