@@ -128,7 +128,7 @@
       '</ol>' +
       '<p class="dl-meta">Prefer not to drag a file? <a href="flash?board=' + esc(board.id) + '">Install from your browser</a> (Chrome, Edge or Opera, optional).</p>' +
       '<div class="info"><strong>After the first install</strong> the device updates itself. <code>update check</code> looks for a newer release and ' +
-      '<code>update install</code> applies it, checked against a checksum before anything is written, with a copy of the old firmware kept to go back to. ' +
+      '<code>sudo update install</code> applies it, checked against a checksum before anything is written, with a copy of the old firmware kept to go back to. ' +
       'You should not need this page again. The raw image, for your own flashing tools, is <a href="' + esc(binUrl) + '">the .bin</a>.</div>' +
       '<p class="dl-meta">Once it is running, <a href="tool">RPC Studio</a> works with the board from the browser: a terminal, its files, commands and packages.</p>' +
       '<p class="warn"><strong>Coming from v1?</strong> v2 replaces the firmware entirely, so installing it removes MicroPython and everything stored under it. Save anything worth keeping first.</p>';
@@ -153,7 +153,7 @@
         '<li>Open a serial terminal at <strong>115200 baud</strong>: PuTTY, <code>screen</code>, anything. The first start asks for a root password once.</li>' +
       '</ol>' +
       '<div class="info"><strong>After the first install</strong> the device updates itself. <code>update check</code> looks for a newer release and ' +
-      '<code>update install</code> applies it, checked against a checksum before anything is written. New firmware starts on trial ' +
+      '<code>sudo update install</code> applies it, checked against a checksum before anything is written. New firmware starts on trial ' +
       'and the board goes back to the old one by itself if it does not start.</div>' +
       '<p class="dl-meta">Packages on the ESP32-S3 are WebAssembly ones for now, and Bluetooth, microSD and the network bridge are not in the port yet.</p>' +
       '<p class="warn"><strong>Coming from v1?</strong> v2 replaces the firmware entirely, so installing it removes MicroPython and everything stored under it. Save anything worth keeping first.</p>';
