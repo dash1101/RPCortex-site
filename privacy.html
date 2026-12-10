@@ -37,7 +37,7 @@
 <h2 id="network">Network features</h2>
 <p>These reach the internet only when you use them. In each case the device connects to the service directly.</p>
 <ul>
-<li><strong>Over-the-air updates</strong> (<code>update check</code>, <code>update install</code>) download a version manifest and a firmware image from GitHub (<code>raw.githubusercontent.com</code>). The request carries what any web request does, including a user agent of <code>RPCortex/2.0</code>. Images are checked against a SHA-256 before anything is written.</li>
+<li><strong>Over-the-air updates</strong> (<code>update check</code>, <code>sudo update install</code>) download a version manifest and a firmware image from GitHub (<code>raw.githubusercontent.com</code>). The request carries what any web request does, including a user agent of <code>RPCortex/2.0</code>. Images are checked against a SHA-256 before anything is written.</li>
 <li><strong>The package manager</strong> (<code>pkg</code>) downloads the package index and packages from GitHub, each checked against its SHA-256.</li>
 <li><strong>Time sync</strong> (<code>ntp sync</code>) contacts an NTP server, <code>pool.ntp.org</code> by default.</li>
 <li><strong>Web search</strong> (the optional <code>websearch</code> package) sends your query to DuckDuckGo and Wikipedia.</li>
