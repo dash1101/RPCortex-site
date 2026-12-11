@@ -1,21 +1,23 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>RPCortex v2 documentation | RPCortex</title><meta name="description" content="Vela II, the native C++ rewrite, in beta. Full reference for the shell, commands, packages and hardware."><meta name="theme-color" content="#090f1d"><link rel="canonical" href="https://rpc.novalabs.app/docs/v2"><meta property="og:site_name" content="RPCortex"><meta property="og:type" content="website"><meta property="og:title" content="RPCortex v2 documentation | RPCortex"><meta property="og:description" content="Vela II, the native C++ rewrite, in beta. Full reference for the shell, commands, packages and hardware."><meta property="og:url" content="https://rpc.novalabs.app/docs/v2"><meta property="og:image" content="https://rpc.novalabs.app/img/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="releases-base" content="https://raw.githubusercontent.com/dash1101/RPCortex/main/releases/"><link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="preload" as="font" type="font/woff2" crossorigin href="../ds/fonts/BricolageGrotesque-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="../ds/fonts/InstrumentSans-latin.woff2"><link rel="stylesheet" href="../ds/ds.css"><link rel="stylesheet" href="../css/rpc.css"><link rel="stylesheet" href="../css/legacy.css"></head><body><a class="skip" href="#main">Skip to content</a><div class="statusbar" id="relbar" data-tone="ok" hidden></div><header class="nav"><div class="wrap nav-in"><a class="brand" href="../"><img class="wordmark" src="../img/rpcortex-wordmark-sm.png" alt="RPCortex"></a><button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button><nav id="menu" class="menu" aria-label="Main"><a href="../get">Get</a><a href="../docs/v2" aria-current="page">Docs</a><a href="../packages">Packages</a><a href="../tool">Tool</a><a href="../releases/">Releases</a><a class="ext" href="https://novalabs.app" target="_blank" rel="noopener">NovaLabs &#8599;</a></nav></div></header><main id="main"><section class="wrap page-head"><div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>Documentation</div><h1>RPCortex v2 documentation</h1><p class="lede">Vela II, the native C++ rewrite, in beta. Full reference for the shell, commands, packages and hardware.</p><div class="pills" role="navigation" aria-label="Documentation version"><a class="pill on" href="v2">v2 Vela II <small>beta</small></a><a class="pill" href="v1">v1 Vela <small>stable</small></a><a class="pill" href="v0.9.1">v0.9.1 Pulsar</a><a class="pill" href="v0.8.1">v0.8.1 Nebula</a></div></section><div class="wrap docs"><nav class="docs-nav" aria-label="On this page"><div class="tag">On this page</div><a href="#getting-started">Getting Started</a><a href="#boards">Which Boards Work</a><a href="#boot-sequence">Boot Sequence</a><a href="#the-shell">The Shell</a><a href="#shell-syntax">Shell Syntax</a><a href="#filesystem">Filesystem</a><a href="#text-commands">Text Processing</a><a href="#system-commands">System Commands</a><a href="#users">Users &amp; Sessions</a><a href="#registry">Registry &amp; Settings</a><a href="#multitasking">Tasks &amp; Multitasking</a><a href="#automation">Automation</a><a href="#scripting">Scripting (.rps)</a><a href="#networking">Networking</a><a href="#web-tools">Web Tools</a><a href="#bluetooth">Bluetooth</a><a href="#usb-drive">USB Drive</a><a href="#package-manager">Packages</a><a href="#sandbox">The Sandbox</a><a href="#writing-packages">Writing Packages</a><a href="#editor">The Editor</a><a href="#os-updates">Updates</a><a href="#diagnostics">Diagnostics</a><a href="#recovery">Recovery</a><a href="#moving-from-v1">Moving from v1</a><a href="#known-limitations">Known Limitations</a></nav><article class="docs-body prose legacy-prose">
 
-      <div class="warn-box">
-        <strong>v2.00 is a beta pre-release.</strong> It boots, joins a network, runs packages
-          and updates itself, and it is still changing week to week. It is written
-          <code>v2.00-beta (build N)</code>: the build number is what moves between pre-releases,
-          and anything here can change before v2.00 is called finished. For the settled system,
-        <a href="?v=v1.0.0">v1.0 &ldquo;Vela&rdquo;</a> is the stable MicroPython release and is
-        documented separately.
+      <div class="note-box">
+        <strong>Vela II is in release candidate.</strong> It runs on the Pico, Pico W, Pico 2,
+        Pico 2 W and the ESP32-S3, updates itself over the air, and the stable release is
+        planned for the end of December 2026. A version is written
+        <code>v2.0.1131-rc2</code>: the last number is the build, and the label says how
+        finished it is. Where this page and the board disagree, the board is right, and
+        <code>help</code> on the board is always current. For the MicroPython system,
+        <a href="?v=v1.0.0">v1.0 &ldquo;Vela&rdquo;</a> is documented separately.
       </div>
 
       <!-- GETTING STARTED -->
       <h2 id="getting-started">Getting Started</h2>
       <p><strong>What you need:</strong></p>
       <ul>
-        <li>A <strong>Raspberry Pi Pico 2</strong> or <strong>Pico 2 W</strong>: read
-            <a href="#boards">Which Boards Work</a> before reaching for an older Pico</li>
+        <li>A <strong>Raspberry Pi Pico 2 W</strong>, which is the one to start with, or a
+Pico, Pico W, Pico 2 or <strong>ESP32-S3</strong>: read
+<a href="#boards">Which Boards Work</a> to see what each one gives you</li>
         <li>A serial terminal at <strong>115200 baud</strong>: PuTTY on Windows,
             <code>minicom</code> or <code>screen</code> on Linux and macOS</li>
       </ul>
@@ -26,11 +28,16 @@
       <h3>Installation</h3>
       <ol>
         <li>Hold <strong>BOOTSEL</strong> and plug the board into USB. It appears as a drive
-            named <strong>RP2350</strong>.</li>
+            named <strong>RP2350</strong> (<strong>RPI-RP2</strong> on a Pico or Pico W).</li>
         <li>Drag the <code>.uf2</code> for your board onto it. Pick it from the
             <a href="../get">Get</a> page.</li>
         <li>The board reboots by itself. Open a serial terminal at 115200 baud.</li>
-      </ol>
+</ol>
+<p>An <strong>ESP32-S3</strong> has no drive to copy onto. Write the
+<code>.factory.bin</code> from the release at offset 0 with RPC Studio
+(<code>rpc flash</code>, which saves a backup of the board's flash first) or with
+<code>esptool</code>. Either of its two USB ports works as the console. The first start asks
+for a root password, the owner's name, a device name, Wi-Fi and the time zone.</p>
       <div class="note-box">
         <strong>After the first install you should not need that page again.</strong> The
         device updates itself over the network: see <a href="#os-updates">Updates</a>.
@@ -39,19 +46,23 @@
       <h3>First boot</h3>
       <p>A short setup runs once, the first time the device starts:</p>
       <ol>
-        <li>You choose the <code>root</code> password</li>
-        <li>A <code>guest</code> account is created, which accepts any password</li>
-        <li>On boards with a radio, you are offered a WiFi connection</li>
-      </ol>
+<li>You choose the <code>root</code> password</li>
+<li>You give the owner's name and the device's name</li>
+<li>On boards with a radio, you are offered a Wi-Fi connection</li>
+<li>You set the time zone, as an offset from UTC in whole hours</li>
+</ol>
+<p>A <code>guest</code> account is created too. It has no password and cannot use <code>sudo</code>.
+Everything can be changed later.</p>
       <p>After that you land at the shell prompt. The setup does not run again unless the
          device is factory reset.</p>
 
       <div class="codeblock">
         <div class="codeblock-label">serial: 115200 baud</div>
         <pre><code>root@vela:/&gt; ver
-RPCortex v2.00-beta (build 483)  &mdash;  Vela II
-Commit: bf33812c  (dev)  [C++ native]
+RPCortex v2.0.1131-rc2 (build 1131)  &mdash;  Vela II
+Commit: 1a2b3c4d  [C++ native]
 GCC 14.2.1   Platform: pico2_w (RP2350)
+Features: wifi bluetooth btclassic btaudio ssh tunnel sd peripherals tabs
 
 root@vela:/&gt; help
   Type 'help &lt;category&gt;' for details, or 'help all' for every command.</code></pre>
@@ -62,34 +73,44 @@ root@vela:/&gt; help
 
       <!-- BOARDS -->
       <h2 id="boards">Which Boards Work</h2>
-      <p>v2 builds for four boards. All four have a filesystem; what separates them is the
-         package sandbox, and that is worth being blunt about.</p>
+<p>Five boards run it. All have a filesystem and a shell; what separates them is the
+radio, the memory, and whether packages run in a sandbox.</p>
 
-      <table>
-        <thead>
-          <tr><th>Board</th><th>Chip</th><th>Firmware</th><th>Filesystem</th><th>Sandbox</th><th>Status</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Pico 2 W</td><td>RP2350</td><td>855 KB</td><td>1.75 MB</td><td>Yes</td><td>Primary target; the board every result here came from</td></tr>
-          <tr><td>Pico 2</td><td>RP2350</td><td>352 KB</td><td>2.75 MB</td><td>Yes</td><td>Built, not yet booted (no radio)</td></tr>
-          <tr><td>Pico W</td><td>RP2040</td><td>805 KB</td><td>384 KB</td><td>No</td><td>Built, not yet booted</td></tr>
-          <tr><td>Pico</td><td>RP2040</td><td>297 KB</td><td>1.25 MB</td><td>No</td><td>Built, not yet booted</td></tr>
-        </tbody>
-      </table>
+<table>
+<thead>
+<tr><th>Board</th><th>Chip</th><th>RAM</th><th>Flash</th><th>Filesystem</th><th>Radio</th><th>Packages</th></tr>
+</thead>
+<tbody>
+<tr><td>Pico 2 W (recommended)</td><td>RP2350</td><td>520 KB</td><td>4 MB</td><td>1792 KB</td><td>Wi-Fi, Bluetooth</td><td>Sandboxed</td></tr>
+<tr><td>Pico 2</td><td>RP2350</td><td>520 KB</td><td>4 MB</td><td>2816 KB</td><td>none</td><td>Sandboxed</td></tr>
+<tr><td>Pico W</td><td>RP2040</td><td>264 KB</td><td>2 MB</td><td>384 KB</td><td>Wi-Fi, Bluetooth</td><td>Run with the OS's privileges</td></tr>
+<tr><td>Pico</td><td>RP2040</td><td>264 KB</td><td>2 MB</td><td>1280 KB</td><td>none</td><td>Run with the OS's privileges</td></tr>
+<tr><td>ESP32-S3 (N16R8)</td><td>ESP32-S3</td><td>512 KB + 8 MB PSRAM</td><td>16 MB</td><td>8 MB</td><td>Wi-Fi</td><td>WebAssembly only</td></tr>
+</tbody>
+</table>
 
-      <div class="warn-box">
-        <strong>Only the Pico 2 W has been booted.</strong> The other three images build, both image
-        checks pass on them, and the flash layout was verified by reading the constant back out of
-        the compiled firmware, but no Pico, Pico W or Pico 2 has run one, and every hardware
-        number quoted in these docs came off a Pico 2 W. That is what a pre-release means.
-        <br><br>
-        <strong>What an RP2040 board does not get is the package sandbox.</strong> ARMv6-M
-        protection regions are power-of-two sized and aligned to their own size, so the five a
-        package needs cost more RAM than those parts have. Wireless, Bluetooth, TLS and
-        over-the-air updates are all still in.
-      </div>
+<p>The Pico 2 W has had the most testing. A board with no radio, a Pico or a Pico 2,
+can still reach the network through the computer it is plugged into, with RPC Studio or
+<code>rpc bridge</code>.</p>
 
-      <h3>What RP2350 adds</h3>
+<div class="note-box">
+<strong>What the RP2040 boards do not get is the package sandbox.</strong> ARMv6-M protection
+regions are power-of-two sized and aligned to their own size, so the five a package needs
+cost more RAM than those parts have. A bad package can stop the whole board there. The Pico W
+is also the tightest of the five: HTTPS alone needs about 45 KB of its RAM, so some features
+need a custom or variant image (see <a href="#features">Features</a>).
+</div>
+
+<div class="note-box">
+<strong>The ESP32-S3</strong> runs the shell, files, accounts, Wi-Fi, HTTPS, SSH, WebAssembly
+apps, tabs and swap, and updates itself over the air with a rollback. Bluetooth, the microSD
+card, native packages, the USB drive and keyboard, <code>pulse</code>, <code>power</code> and
+the network bridge are not there yet, and their commands say so. See
+<a href="#known-limitations">Known Limitations</a>. The full table of what each board has is in the
+<a href="https://github.com/dash1101/RPCortex#what-each-board-has" target="_blank" rel="noopener">README</a>.
+</div>
+
+<h3>What RP2350 adds</h3>
       <ul>
         <li><strong>A memory protection unit with regions to spare.</strong> That is what lets
             a package run unprivileged with its code, data, stack and heap each described
@@ -275,6 +296,7 @@ rm "my notes.txt"       # a name with spaces</code></pre>
           <tr><td>sleep &lt;secs&gt;</td><td>Pause</td></tr>
           <tr><td>clear</td><td>Clear the screen</td></tr>
           <tr><td>reboot</td><td>Restart</td></tr>
+          <tr><td>sreboot</td><td>Soft reset</td></tr>
           <tr><td>bootloader</td><td>Restart into USB flashing mode</td></tr>
         </tbody>
       </table>
@@ -503,6 +525,8 @@ echo hello $name</code></pre>
           <tr><td>nslookup &lt;host&gt;</td><td>Resolve a name</td></tr>
           <tr><td>ntp [sync|show|server]</td><td>Set the clock from a time server</td></tr>
           <tr><td>radio</td><td>Lock every radio off, or release it</td></tr>
+<tr><td>network [off|on]</td><td>One switch for every network: Wi-Fi, Bluetooth, SSH and the computer's connection over USB. <code>sudo network off</code> holds across restarts; only the board's own USB console can turn it back on</td></tr>
+<tr><td>lanscan</td><td>Find the devices on the local network, with their addresses and whether SSH is open</td></tr>
         </tbody>
       </table>
       <div class="note-box">
@@ -569,6 +593,117 @@ bg httpd --root /web     # keep it running in the background</code></pre>
       <p>Bluetooth and WiFi share one radio on the Pico W family, so heavy use of both at once
          costs throughput on each.</p>
 
+      <!-- SSH -->
+      <h2 id="ssh">SSH</h2>
+      <p>The board can be logged into over the network, and can log into other machines. The
+         server is off until it is turned on.</p>
+      <div class="codeblock">
+        <div class="codeblock-label">shell</div>
+        <pre><code>sudo ssh server on        # start the server (port 22)
+ssh server status         # is it on, and where
+ssh server fingerprint    # to check on first connect
+ssh root@&lt;device&gt;         # from a computer on the same network
+ssh user@host [command]   # from the board to another machine
+ssh keygen | pubkey       # this board's own key
+sudo ssh server rekey     # a new host key</code></pre>
+      </div>
+      <p>Logins use a password or an Ed25519 key. Failed logins are rate limited, so a
+         guessing attack slows to a crawl, and a session ends when the client goes away.
+         <code>tabs</code> works inside a login, and RPC Studio on a phone can use one as its
+         link. On a Pico or Pico 2, which have no radio, <code>rpc gateway</code> on the
+         computer gives the same thing through the USB cable. The details are in
+         <a href="https://github.com/dash1101/RPCortex/blob/main/SSH.md" target="_blank" rel="noopener">SSH.md</a>.</p>
+      <p><strong>Tailnet.</strong> <code>sudo pkg install tailnet</code> puts a Pico 2 W on a Tailscale
+         or Headscale network, with a 100.x address and SSH from anywhere on it. It needs about
+         124 KB, so it is the Pico 2 W only, and <code>startup add tailnet up</code> brings it up at boot.</p>
+
+      <!-- TABS -->
+      <h2 id="tabs">Tabs</h2>
+      <p><code>tabs</code> puts several shells in one terminal, the USB console or an SSH login,
+         each with its own screen. A bar at the bottom shows the tabs and the time, CPU, memory,
+         free space and disk activity.</p>
+      <table>
+        <thead><tr><th>Keys</th><th>Does</th></tr></thead>
+        <tbody>
+          <tr><td>Ctrl+B c</td><td>Open a tab</td></tr>
+          <tr><td>Ctrl+B x</td><td>Close the tab</td></tr>
+          <tr><td>Alt+1 to 9, or Ctrl+B n and p</td><td>Switch tabs</td></tr>
+          <tr><td>Ctrl+B [ , or the mouse wheel</td><td>Scroll back through the tab's history</td></tr>
+          <tr><td>Ctrl+B d</td><td>Leave</td></tr>
+          <tr><td>Ctrl+B ?</td><td>List every key</td></tr>
+        </tbody>
+      </table>
+      <p>A background tab's screen is compressed and, when memory is short, paged out to flash (see
+         <a href="#swap">Swap</a>) and brought back when you switch to it. Many terminals keep
+         Shift+PgUp for their own scrollback and never send it, which is why the wheel and
+         Ctrl+B [ are there.</p>
+
+      <!-- FEATURES -->
+      <h2 id="features">Features</h2>
+      <p>What is built into the firmware differs by board, because the RP2040 boards have little room.
+         <code>features</code> lists every feature, whether it is in, and what it costs in flash and RAM
+         on this board.</p>
+      <div class="codeblock">
+        <div class="codeblock-label">shell</div>
+        <pre><code>features                       # each feature, in or out, and its cost
+features available             # the release's images for this board
+sudo features add btclassic    # at the next restart
+sudo features remove btclassic
+sudo features cancel</code></pre>
+      </div>
+      <p>A feature is either a package, which installs and removes at once, or part of the firmware,
+         which means another image. <code>add</code> and <code>remove</code> find the published image with
+         that set, download it, check it and install it at the next restart. Files and settings stay.
+         Images are named for how they differ: <code>nobt</code> has no Bluetooth, <code>btc</code> has
+         Bluetooth Classic, <code>nobta</code> has no audio player, <code>nosd</code> has no microSD driver,
+         <code>noperiph</code> has no add-on drivers, and <code>drv</code> has the display and drivers.
+         On the ESP32-S3 the command lists the costs but does not switch images; one standard image is
+         published. <code>docs/FEATURES.md</code> in the
+         <a href="https://github.com/dash1101/RPCortex" target="_blank" rel="noopener">repository</a>
+         has the design and the numbers.</p>
+
+      <!-- SWAP -->
+      <h2 id="swap">Swap</h2>
+      <p>Memory that does not fit in RAM can be kept on the flash or a microSD card. It is not
+         a replacement for RAM: without a memory management unit, stacks, package code and network buffers
+         are used at fixed addresses and cannot be moved out and back. It pages out only what nothing
+         points into, which is the background tabs of <code>tabs</code> and an idle full-screen app's last
+         frame.</p>
+      <div class="codeblock">
+        <div class="codeblock-label">shell</div>
+        <pre><code>swap                       # where it is, its size, how much is in use
+swap auto                  # what was paged out automatically, and why not
+sudo swap auto on|off      # automatic paging (on unless turned off)
+sudo swap on [path] [KB]   # a swap file: /swap and 256 KB unless given
+sudo swap off
+swap test [KB]             # write a block through it and read it back</code></pre>
+      </div>
+
+      <!-- DRIVERS -->
+      <h2 id="drivers">Displays, drivers and add-on hardware</h2>
+      <p>A <em>driver</em> is a package that serves a class of device: display, sensor, input, radio or
+         storage. Programs reach it through the firmware without knowing which part is behind it.
+         <code>driver</code> lists, installs and chooses them, and <code>driver scan i2c &lt;sda&gt; &lt;scl&gt;</code>
+         reads a bus and suggests drivers for what it finds. <code>display</code> shows the active display
+         driver (<code>oled</code> covers SSD1306, SSD1309 and SH1106 panels) and can put the console on it.</p>
+      <p>A microSD card on SPI appears under <code>/sd</code> on the four Picos: <code>sd status</code> says what is
+         in the slot, <code>sd mount</code> looks for a card, <code>sd unmount</code> lets go of it before it is pulled out,
+         and <code>sd pins</code> shows or changes the wiring.</p>
+      <p>The Pico 2 and Pico 2 W have commands for add-on boards. They talk to the part directly, and each
+         says what it needs wired where.</p>
+      <table>
+        <thead><tr><th>Command</th><th>Does</th></tr></thead>
+        <tbody>
+          <tr><td>nfc</td><td>Read an NFC card's identifier</td></tr>
+          <tr><td>ibutton</td><td>Read a 1-Wire iButton key</td></tr>
+          <tr><td>subghz</td><td>Receive and transmit sub-GHz remote signals</td></tr>
+          <tr><td>lora</td><td>Send and receive LoRa packets</td></tr>
+          <tr><td>hid, badusb, usbmode</td><td>Make the board a USB keyboard that types text, keys or a payload file into the computer it is plugged into</td></tr>
+        </tbody>
+      </table>
+      <p>The keyboard is present but idle at boot, and it is exclusive with the USB drive, so the
+         console is never dropped. Nova D1, a package suite for a small handheld, is built on all of this.</p>
+
       <!-- USB DRIVE -->
       <h2 id="usb-drive">USB Drive</h2>
       <p><code>download</code> makes the board appear on your computer as a small removable
@@ -596,13 +731,20 @@ download report.txt      # or just these files</code></pre>
       <!-- PACKAGES -->
       <h2 id="package-manager">Packages</h2>
       <p>A package is a compiled <code>.app</code> file: real machine code, loaded and
-         relocated at runtime. Not a script.</p>
+         relocated at runtime. Not a script. WebAssembly apps (<code>.wasm</code>) run on every board but the
+         Pico W, and are the only packages the ESP32-S3 runs.</p>
       <table>
         <thead><tr><th>Command</th><th>Does</th></tr></thead>
         <tbody>
-          <tr><td>pkg install &lt;file&gt;</td><td>Validate and install</td></tr>
+          <tr><td>pkg update</td><td>Refresh the package list from the repository</td></tr>
+          <tr><td>pkg search [text]</td><td>What is available</td></tr>
+          <tr><td>pkg info &lt;name&gt;</td><td>Details, what it needs, and whether it verifies</td></tr>
+          <tr><td>pkg install &lt;name&gt;</td><td>Install from the repository</td></tr>
+          <tr><td>pkg install &lt;file&gt;</td><td>Install a file already on the board (.app, .wasm)</td></tr>
+          <tr><td>pkg upgrade</td><td>Update everything that has a newer version</td></tr>
           <tr><td>pkg remove &lt;name&gt;</td><td>Remove</td></tr>
           <tr><td>pkg list</td><td>Installed packages</td></tr>
+          <tr><td>pkg repo [add | remove]</td><td>Which repositories to use</td></tr>
           <tr><td>apps</td><td>Packages resident in RAM right now</td></tr>
           <tr><td>run &lt;file.app&gt; [arg]</td><td>Load and run without installing</td></tr>
           <tr><td>unload &lt;name&gt;</td><td>Unload a resident package</td></tr>
@@ -610,9 +752,22 @@ download report.txt      # or just these files</code></pre>
           <tr><td>stock &lt;name&gt;</td><td>Restore a package built into the firmware</td></tr>
         </tbody>
       </table>
-      <p>Installing puts the file in <code>/apps</code> and loads it. A package registers its
-         commands when it loads, which is why <code>help all</code> shows them and
-         <code>help</code> by category does not.</p>
+      <p>Installing puts the file in <code>/apps</code>. Most packages are loaded only while their command runs
+         and go back to being a file afterwards, so a long list costs no memory. A package registers its commands
+         when it loads, which is why <code>help all</code> shows them and <code>help</code> by category does not.
+         One package can hold builds for several kinds of board; only the one for this board's processor is
+         downloaded. Every download is checked against a SHA-256 in the repository's list.</p>
+      <p><strong>What a package needs.</strong> A package can say the oldest RPCortex it runs on and the firmware
+         features it cannot work without, and the board checks that, and the package API it was built for,
+         <em>before</em> downloading anything. <code>pkg install</code> says what is missing and how to get it
+         (<code>update check</code>, or <code>sudo features add</code>), <code>pkg upgrade</code> leaves a version the
+         firmware cannot run where it is, and <code>pkg search</code> and <code>pkg info</code> show the requirement.
+         A package copied onto the board by hand is checked by the loader, which now names both API versions when
+         they do not match.</p>
+      <p>Some commands of the OS are packages too, kept out of the firmware to save room:
+         <code>update system</code> lists them (<code>top</code>, <code>fetch</code>, <code>settings</code>), and
+         each release publishes them. <code>gzip</code> is a package that adds <code>gzip</code>, <code>gunzip</code>,
+         <code>zcat</code> and <code>tar czf</code>, <code>xzf</code> and <code>tzf</code>, in the standard formats.</p>
       <p><code>pkgdisable</code> is the escape hatch for a package that misbehaves at boot: it
          stays installed but is not loaded, so there is no need to remove and reinstall it to
          test a theory.</p>
@@ -724,19 +879,35 @@ update install --force    # reinstall the current version
 update from-file &lt;path&gt;   # apply an image already on the device
 update rollback           # what is saved to go back to</code></pre>
       </div>
-      <p>An update downloads the new image to the filesystem, copies it into a staging slot,
-         and only then writes it over the running firmware. Source and destination are the same
-         flash chip, so the staging step is what makes it safe: by the time the firmware region
-         is erased, the new image is somewhere the erase does not touch.</p>
+      <p>How it lands depends on the board:</p>
+      <ul>
+        <li><strong>Pico 2 and Pico 2 W</strong> keep the firmware in two partitions. The update is
+            written into the idle one while the board runs, the old one is kept, and a firmware that never
+            finishes starting is switched back by itself. Nothing short of a power cut at the wrong
+            moment can leave the board without a working copy, and even that is covered by the
+            <a href="#recovery">recovery ladder</a>.</li>
+        <li><strong>Pico</strong> downloads the image to the filesystem, copies it into a staging slot, and only
+            then writes it over the running firmware, so an interrupted download is harmless. On a Pico
+            the image comes through the computer it is plugged into.</li>
+        <li><strong>Pico W</strong>: its filesystem is smaller than its firmware, so it cannot hold an image. It is
+            updated by flashing the new <code>.uf2</code>, which keeps its files.</li>
+        <li><strong>ESP32-S3</strong> updates over the air and rolls back through its bootloader.</li>
+      </ul>
+      <p>Every update is checked against a signed release list. <code>update channel</code> says which list
+         the board follows: <code>stable</code> carries finished milestones only, and <code>rolling</code> carries
+         every build, release candidates included. A board on a release candidate follows <code>rolling</code>
+         until you change it with <code>sudo update channel stable</code>. <code>update install --variant &lt;name&gt;</code>
+         installs another image for the same board, which is how <a href="#features">Features</a> switch.</p>
       <div class="warn-box">
-        Do not power the board off during the final write. The staging slot means an
-        interrupted <em>download</em> is harmless, but an interrupted <em>write</em> needs a
+        Do not power a Pico off during the final write. The staging slot means an
+        interrupted <em>download</em> is harmless, but an interrupted <em>write</em> on that board needs a
         BOOTSEL reflash.
       </div>
 
       <h3>Rollback</h3>
-      <p>An update saves the version it replaces before it writes anything, so there is
-         something to go back to.</p>
+<p>An update keeps the version it replaces, so there is something to go back to. On a Pico 2 or
+Pico 2 W that is the other firmware partition, and <code>update rollback --now</code> switches back to it
+and reboots. On the other boards it is a saved copy, described below, and the Pico W keeps none.</p>
       <div class="codeblock">
         <div class="codeblock-label">shell</div>
         <pre><code>update rollback           # what is saved, and how big it is
@@ -744,7 +915,7 @@ update rollback --now     # write it back and reboot
 update rollback --save    # save what is running now
 update rollback --forget  # delete it and free the space</code></pre>
       </div>
-      <p>The copy is a plain file, read straight out of the running firmware's own flash and
+      <p>On a Pico, the copy is a plain file, read straight out of the running firmware's own flash and
          hashed on the way out. Restoring it stages it back into the update slot and applies it
          exactly as an update does: same verification, same reboot. Files, settings and
          accounts are untouched; only the firmware changes.</p>
@@ -788,7 +959,12 @@ update rollback --forget  # delete it and free the space</code></pre>
         </tbody>
       </table>
 
-      <h3>After a crash</h3>
+      <p>Three more for the curious: <code>iostat</code> shows how busy the flash and the SD card were over
+         the last second, <code>tips</code> offers recommended actions for this board (and <code>tips dismiss</code>
+         keeps one quiet), and <code>memfrag &lt;KB&gt;</code> breaks the free memory into holes on purpose, to show
+         what the OS does when memory is free but not in one piece.</p>
+
+<h3>After a crash</h3>
       <p>The next boot leads with what happened:</p>
       <div class="codeblock">
         <div class="codeblock-label">boot</div>
@@ -893,25 +1069,32 @@ update rollback --forget  # delete it and free the space</code></pre>
 
       <!-- LIMITATIONS -->
       <h2 id="known-limitations">Known Limitations</h2>
-      <p>The honest list, as of v2.0.0.</p>
+      <p>The honest list, for the release candidate. The release notes carry the full one.</p>
       <ul>
-        <li><strong>The RP2040 images have not been booted.</strong> They build and both image
-            checks pass, but no Pico or Pico W has run one. See
-            <a href="#boards">Which Boards Work</a>.</li>
-        <li><strong>The package catalogue is small.</strong> v1's twenty packages have not all
-            been ported. That work is the main thing between v2 and parity.</li>
-        <li><strong>No ESP32 port.</strong> v1 runs there; v2 does not, yet. The core is
-            portable, the context switch, storage and network layers are not.</li>
-        <li><strong>SD cards are built but unproven.</strong> The driver, a read-only FAT
-            reader and the <code>sd</code> command are in the RP2350 images. Everything above
-            the wire is host-tested; none of it has been run with a card in the slot.</li>
-        <li><strong><code>help</code> by category does not list every command.</strong> The
-            categories cover the common set; <code>help all</code> is the complete list.</li>
-        <li><strong>Cooperative scheduling.</strong> A task that never yields cannot be killed
-            from the shell. The timer backstop covers packages, not firmware.</li>
-        <li><strong>Beta.</strong> Things move. If something here does not match the
-            device, the device is right, and it is worth
-            <a href="https://github.com/dash1101/RPCortex/issues" target="_blank" rel="noopener">saying so</a>.</li>
+        <li><strong>The ESP32-S3 is the newest port.</strong> Only WebAssembly packages install on it. It has no
+            Bluetooth yet, no microSD, no USB drive or keyboard, no network bridge, no clock control or
+            <code>power</code>, and every task runs on one core. Its commands say when they are not there yet.</li>
+        <li><strong>The Pico W is tight.</strong> With an SSH session open, 28 KB of memory is left in
+            one piece, so a large package does not load beside it, and WebAssembly apps do not run on it. The image
+            without Bluetooth has 14 KB more.</li>
+        <li><strong>Nova D1 and the tailnet node together fill a Pico 2 W.</strong> Both run, but with about 47 KB
+            free there is not always room for a third package that starts a task, for <code>update check</code>, or
+            for another SSH login. Stopping Nova D1 frees enough.</li>
+        <li><strong>SSH logins can fail under load.</strong> Under a login every few minutes for eight hours,
+            a few were reset and, on the Pico W and Pico 2 W, some were refused. The board never reset, and the next
+            login worked.</li>
+        <li><strong>Pipes pass a limited amount.</strong> At most 16 KB between commands on the Pico 2 and Pico 2 W,
+            and from 2 to about 7 KB on the Pico and Pico W; the output says when it was cut.</li>
+        <li><strong>Swap does not stretch memory without limit.</strong> It pages out only what nothing points into.</li>
+        <li><strong><code>help</code> on the Pico and Pico W has no long pages.</strong> The detail was left out to
+            keep room in the firmware; the short forms are all there.</li>
+        <li><strong>Cooperative scheduling.</strong> A task that never yields is asked to stop after 3 seconds and
+            ended after 6, which costs that command and not the board, but firmware that never yields still needs
+            a reset.</li>
+        <li><strong>Moved to v2.1:</strong> the display on a real panel (with Nova D1), the tailnet node's MagicDNS,
+            exit nodes and subnet routes, and native packages on the ESP32-S3.</li>
       </ul>
+      <p>If something here does not match the device, the device is right, and it is worth
+         <a href="https://github.com/dash1101/RPCortex/issues" target="_blank" rel="noopener">saying so</a>.</p>
 
     </article></div></main><footer class="foot"><div class="wrap foot-in"><a class="brand" href="../"><img src="../logo.svg" alt="RPCortex"></a><div class="foot-links"><a href="https://novalabs.app" target="_blank" rel="noopener">NovaLabs</a><a href="https://github.com/dash1101/RPCortex" target="_blank" rel="noopener">GitHub</a><a href="https://discord.gg/hcEWwSNDBa" target="_blank" rel="noopener">Discord</a><a href="../roadmap">Roadmap</a><a href="https://github.com/dash1101/RPCortex/issues" target="_blank" rel="noopener">Issues</a><a href="../privacy">Privacy</a></div><small>Built by dash1101 &middot; &copy; 2026 &middot; all rights reserved</small></div></footer><script src="../ds/ds.js"></script><script src="../js/releases.js"></script><script src="../js/spy.js"></script></body></html>
