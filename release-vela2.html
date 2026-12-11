@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Vela II Release Notes | RPCortex</title><meta name="description" content="What&#x27;s new in RPCortex v2 &amp;quot;Vela II&amp;quot;, the native C++ rewrite."><meta name="theme-color" content="#090f1d"><link rel="canonical" href="https://rpc.novalabs.app/release-vela2"><meta property="og:site_name" content="RPCortex"><meta property="og:type" content="website"><meta property="og:title" content="Vela II Release Notes | RPCortex"><meta property="og:description" content="What&#x27;s new in RPCortex v2 &amp;quot;Vela II&amp;quot;, the native C++ rewrite."><meta property="og:url" content="https://rpc.novalabs.app/release-vela2"><meta property="og:image" content="https://rpc.novalabs.app/img/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="releases-base" content="https://raw.githubusercontent.com/dash1101/RPCortex/main/releases/"><link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="preload" as="font" type="font/woff2" crossorigin href="./ds/fonts/BricolageGrotesque-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="./ds/fonts/InstrumentSans-latin.woff2"><link rel="stylesheet" href="./ds/ds.css"><link rel="stylesheet" href="./css/rpc.css"><link rel="stylesheet" href="./css/legacy.css"></head><body><a class="skip" href="#main">Skip to content</a><div class="statusbar" id="relbar" data-tone="ok" hidden></div><header class="nav"><div class="wrap nav-in"><a class="brand" href="./"><img class="wordmark" src="./img/rpcortex-wordmark-sm.png" alt="RPCortex"></a><button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button><nav id="menu" class="menu" aria-label="Main"><a href="./get">Get</a><a href="./docs/v2">Docs</a><a href="./packages">Packages</a><a href="./tool">Tool</a><a href="./releases/" aria-current="page">Releases</a><a class="ext" href="https://novalabs.app" target="_blank" rel="noopener">NovaLabs &#8599;</a></nav></div></header><main id="main">
-<section class="wrap page-head"><div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>Release notes</div><h1>Vela II Release Notes</h1><p class="lede">v2.00-beta &nbsp;&bull;&nbsp; Codenamed <strong>Vela&nbsp;II</strong> &nbsp;&bull;&nbsp; The C++ rewrite &nbsp;&bull;&nbsp; <strong>Beta pre-release</strong>; v1.0 &ldquo;Vela&rdquo; is still the stable one</p></section>
+<section class="wrap page-head"><div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>Release notes</div><h1>Vela II Release Notes</h1><p class="lede">Codenamed <strong>Vela&nbsp;II</strong> &nbsp;&bull;&nbsp; The C++ rewrite &nbsp;&bull;&nbsp; <strong>Release candidate</strong>; the stable release is planned for the end of December 2026, and v1.0 &ldquo;Vela&rdquo; is the stable one until then</p></section>
 <div class="wrap docs"><nav class="docs-nav" aria-label="On this page"><div class="tag">On this page</div><a href="#headline">The headline</a><a href="#sandbox">The package sandbox</a><a href="#new">New in v2</a><a href="#matches">What matches v1</a><a href="#hardware">Boards</a><a href="#installing">Installing</a><a href="#upgrading">Upgrading from v1</a><a href="#limitations">Known limitations</a></nav><article class="docs-body prose legacy-prose"><p>The rewrite. RPCortex was MicroPython for four versions; this one is C++, and almost
          everything underneath is different even though the shell is deliberately familiar.</p>
 
@@ -81,16 +81,14 @@
           <tr><td>Pico 2 W</td><td>855 KB</td><td>1.75 MB</td><td>yes</td></tr>
           <tr><td>Pico 2</td><td>352 KB</td><td>2.75 MB</td><td>yes</td></tr>
           <tr><td>Pico W</td><td>805 KB</td><td>384 KB</td><td>no</td></tr>
-          <tr><td>Pico</td><td>297 KB</td><td>1.25 MB</td><td>no</td></tr>
+          \1\n<tr><td>ESP32-S3 (N16R8)</td><td>1.5 MB</td><td>8 MB</td><td>no (WebAssembly packages only)</td></tr>
         </tbody>
       </table>
-      <div class="warn-box">
-        <strong>The RP2040 images have not been booted.</strong> They build, both image checks
-        pass on them, and the flash layout was verified by reading the constant back out of the
-        compiled firmware, but no Pico or Pico W has run one. Every hardware result quoted
-        here is from a Pico 2 W. That is what pre-release means, and it is the first thing worth
-        confirming if you have one of those boards.
-      </div>
+      <div class="note-box">
+<strong>All five boards have been booted.</strong> The Pico 2 W has had the most testing, and each of the
+others runs the release tests on a real board before a release is cut. The sizes in the table are for the
+first beta; the Get page shows the current ones.
+</div>
 
       <p><strong>The RP2040 boards are back.</strong> v1.0 had to drop them because the
          multitasking build did not fit in 264 KB of RAM; without an interpreter it does. They
@@ -127,21 +125,20 @@
         <li><strong>Fewer packages than v1.</strong> Porting the rest is the main distance left to
             parity: the <a href="./packages">Packages</a> page lists what is in the v2 index
             today.</li>
-        <li><strong>SD cards are built but unproven.</strong> The card driver, a read-only FAT
-            reader and the <code>sd</code> command are in the RP2350 images, and <code>/sd</code>
-            goes through the same storage calls flash does. Everything above the wire is
-            host-tested; none of it has been run with a card in the slot.</li>
-        <li><strong>No ESP32-S3 yet.</strong> v1 runs there and continues to. The portable core
-            moves unchanged, but the context switch, storage and network layers do not.</li>
-        <li><strong>Cooperative scheduling.</strong> A task that never yields cannot be killed from
-            the shell. There is a timer backstop for packages, not for firmware.</li>
-        <li><strong>Bluetooth is uneven.</strong> An LE scan is confirmed on a Pico 2 W. Classic
-            inquiry, <code>bt advertise</code> and playing audio to a speaker are all written and
-            host-tested, but none has been confirmed against a real device yet.</li>
+        <li><strong>SD cards are on the four Picos.</strong> A card on SPI mounts at <code>/sd</code>; the ESP32-S3 has
+no card support yet.</li>
+        <li><strong>The ESP32-S3 is new.</strong> It runs the shell, Wi-Fi, HTTPS, SSH, tabs, swap and
+WebAssembly packages, and updates over the air. Bluetooth, microSD, native packages, the USB drive and
+keyboard, and the network bridge are not there yet; each command says so.</li>
+        <li><strong>Cooperative scheduling.</strong> A task that stops yielding is asked to stop after 3 seconds and
+ended after 6, which costs that command and not the board. Firmware that never yields still needs a reset.</li>
+        <li><strong>Bluetooth varies by board.</strong> LE works on the Pico W and Pico 2 W, Classic and audio to a
+speaker on the Pico 2 W, and the ESP32-S3 has none yet. The <a href="./docs/v2#known-limitations">manual</a>
+has the full list, and the release notes on GitHub say what each build changed.</li>
       </ul>
 
       <p style="margin-top: 48px; color: var(--text-muted); font-size: 0.82rem;">
-        RPCortex Vela II: v2.00-beta &nbsp;&bull;&nbsp; by
+        RPCortex Vela II &nbsp;&bull;&nbsp; by
         <a href="https://github.com/dash1101" target="_blank">dash1101</a>. Issues and PRs welcome.
         Earlier releases: <a href="./release-vela">v1.0 Vela</a> &middot;
         <a href="./release">v0.9.1 Pulsar</a>.
