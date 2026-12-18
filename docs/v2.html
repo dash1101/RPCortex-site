@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>RPCortex v2 documentation | RPCortex</title><meta name="description" content="Vela II, the native C++ rewrite, in beta. Full reference for the shell, commands, packages and hardware."><meta name="theme-color" content="#090f1d"><link rel="canonical" href="https://rpc.novalabs.app/docs/v2"><meta property="og:site_name" content="RPCortex"><meta property="og:type" content="website"><meta property="og:title" content="RPCortex v2 documentation | RPCortex"><meta property="og:description" content="Vela II, the native C++ rewrite, in beta. Full reference for the shell, commands, packages and hardware."><meta property="og:url" content="https://rpc.novalabs.app/docs/v2"><meta property="og:image" content="https://rpc.novalabs.app/img/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="releases-base" content="https://raw.githubusercontent.com/dash1101/RPCortex/main/releases/"><link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="preload" as="font" type="font/woff2" crossorigin href="../ds/fonts/BricolageGrotesque-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="../ds/fonts/InstrumentSans-latin.woff2"><link rel="stylesheet" href="../ds/ds.css"><link rel="stylesheet" href="../css/rpc.css"><link rel="stylesheet" href="../css/legacy.css"></head><body><a class="skip" href="#main">Skip to content</a><div class="statusbar" id="relbar" data-tone="ok" hidden></div><header class="nav"><div class="wrap nav-in"><a class="brand" href="../"><img class="wordmark" src="../img/rpcortex-wordmark-sm.png" alt="RPCortex"></a><button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button><nav id="menu" class="menu" aria-label="Main"><a href="../get">Get</a><a href="../docs/v2" aria-current="page">Docs</a><a href="../packages">Packages</a><a href="../tool">Tool</a><a href="../releases/">Releases</a><a class="ext" href="https://novalabs.app" target="_blank" rel="noopener">NovaLabs &#8599;</a></nav></div></header><main id="main"><section class="wrap page-head"><div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>Documentation</div><h1>RPCortex v2 documentation</h1><p class="lede">Vela II, the native C++ rewrite, in beta. Full reference for the shell, commands, packages and hardware.</p><div class="pills" role="navigation" aria-label="Documentation version"><a class="pill on" href="v2">v2 Vela II <small>beta</small></a><a class="pill" href="v1">v1 Vela <small>stable</small></a><a class="pill" href="v0.9.1">v0.9.1 Pulsar</a><a class="pill" href="v0.8.1">v0.8.1 Nebula</a></div></section><div class="wrap docs"><nav class="docs-nav" aria-label="On this page"><div class="tag">On this page</div><a href="#getting-started">Getting Started</a><a href="#boards">Which Boards Work</a><a href="#boot-sequence">Boot Sequence</a><a href="#the-shell">The Shell</a><a href="#shell-syntax">Shell Syntax</a><a href="#filesystem">Filesystem</a><a href="#text-commands">Text Processing</a><a href="#system-commands">System Commands</a><a href="#users">Users &amp; Sessions</a><a href="#registry">Registry &amp; Settings</a><a href="#multitasking">Tasks &amp; Multitasking</a><a href="#automation">Automation</a><a href="#scripting">Scripting (.rps)</a><a href="#networking">Networking</a><a href="#web-tools">Web Tools</a><a href="#bluetooth">Bluetooth</a><a href="#usb-drive">USB Drive</a><a href="#package-manager">Packages</a><a href="#sandbox">The Sandbox</a><a href="#writing-packages">Writing Packages</a><a href="#editor">The Editor</a><a href="#os-updates">Updates</a><a href="#diagnostics">Diagnostics</a><a href="#recovery">Recovery</a><a href="#moving-from-v1">Moving from v1</a><a href="#known-limitations">Known Limitations</a></nav><article class="docs-body prose legacy-prose">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>RPCortex v2 documentation | RPCortex</title><meta name="description" content="Vela II, the native C++ rewrite, in release candidate. Full reference for the shell, commands, packages and hardware."><meta name="theme-color" content="#090f1d"><link rel="canonical" href="https://rpc.novalabs.app/docs/v2"><meta property="og:site_name" content="RPCortex"><meta property="og:type" content="website"><meta property="og:title" content="RPCortex v2 documentation | RPCortex"><meta property="og:description" content="Vela II, the native C++ rewrite, in release candidate. Full reference for the shell, commands, packages and hardware."><meta property="og:url" content="https://rpc.novalabs.app/docs/v2"><meta property="og:image" content="https://rpc.novalabs.app/img/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="releases-base" content="https://raw.githubusercontent.com/dash1101/RPCortex/main/releases/"><link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="preload" as="font" type="font/woff2" crossorigin href="../ds/fonts/BricolageGrotesque-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="../ds/fonts/InstrumentSans-latin.woff2"><link rel="stylesheet" href="../ds/ds.css"><link rel="stylesheet" href="../css/rpc.css"><link rel="stylesheet" href="../css/legacy.css"></head><body><a class="skip" href="#main">Skip to content</a><div class="statusbar" id="relbar" data-tone="ok" hidden></div><header class="nav"><div class="wrap nav-in"><a class="brand" href="../"><img class="wordmark" src="../img/rpcortex-wordmark-sm.png" alt="RPCortex"></a><button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button><nav id="menu" class="menu" aria-label="Main"><a href="../get">Get</a><a href="../docs/v2" aria-current="page">Docs</a><a href="../packages">Packages</a><a href="../tool">Tool</a><a href="../releases/">Releases</a><a class="ext" href="https://novalabs.app" target="_blank" rel="noopener">NovaLabs &#8599;</a></nav></div></header><main id="main"><section class="wrap page-head"><div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>Documentation</div><h1>RPCortex v2 documentation</h1><p class="lede">Vela II, the native C++ rewrite, in release candidate. Full reference for the shell, commands, packages and hardware.</p><div class="pills" role="navigation" aria-label="Documentation version"><a class="pill on" href="v2">v2 Vela II <small>rc</small></a><a class="pill" href="v1">v1 Vela <small>stable</small></a><a class="pill" href="v0.9.1">v0.9.1 Pulsar</a><a class="pill" href="v0.8.1">v0.8.1 Nebula</a></div></section><div class="wrap docs"><nav class="docs-nav" aria-label="On this page"><div class="tag">On this page</div><a href="#getting-started">Getting Started</a><a href="#boards">Which Boards Work</a><a href="#boot-sequence">Boot Sequence</a><a href="#the-shell">The Shell</a><a href="#shell-syntax">Shell Syntax</a><a href="#filesystem">Filesystem</a><a href="#text-commands">Text Processing</a><a href="#system-commands">System Commands</a><a href="#users">Users &amp; Sessions</a><a href="#registry">Registry &amp; Settings</a><a href="#multitasking">Tasks &amp; Multitasking</a><a href="#automation">Automation</a><a href="#scripting">Scripting (.rps)</a><a href="#networking">Networking</a><a href="#web-tools">Web Tools</a><a href="#bluetooth">Bluetooth</a><a href="#ssh">SSH</a><a href="#tabs">Tabs</a><a href="#features">Features</a><a href="#swap">Swap</a><a href="#drivers">Displays and Drivers</a><a href="#usb-drive">USB Drive</a><a href="#package-manager">Packages</a><a href="#sandbox">The Sandbox</a><a href="#writing-packages">Writing Packages</a><a href="#editor">The Editor</a><a href="#os-updates">Updates</a><a href="#diagnostics">Diagnostics</a><a href="#recovery">Recovery</a><a href="#moving-from-v1">Moving from v1</a><a href="#known-limitations">Known Limitations</a></nav><article class="docs-body prose legacy-prose">
 
       <div class="note-box">
         <strong>Vela II is in release candidate.</strong> It runs on the Pico, Pico W, Pico 2,
         Pico 2 W and the ESP32-S3, updates itself over the air, and the stable release is
         planned for the end of December 2026. A version is written
-        <code>v2.0.1131-rc2</code>: the last number is the build, and the label says how
+        <code>v2.0.1134-rc2</code>: the last number is the build, and the label says how
         finished it is. Where this page and the board disagree, the board is right, and
         <code>help</code> on the board is always current. For the MicroPython system,
         <a href="?v=v1.0.0">v1.0 &ldquo;Vela&rdquo;</a> is documented separately.
@@ -59,8 +59,8 @@ Everything can be changed later.</p>
       <div class="codeblock">
         <div class="codeblock-label">serial: 115200 baud</div>
         <pre><code>root@vela:/&gt; ver
-RPCortex v2.0.1131-rc2 (build 1131)  &mdash;  Vela II
-Commit: 1a2b3c4d  [C++ native]
+RPCortex v2.0.1134-rc2  (Vela II)
+Commit: 276ae7d6  (dev)  [C++ native]
 GCC 14.2.1   Platform: pico2_w (RP2350)
 Features: wifi bluetooth btclassic btaudio ssh tunnel sd peripherals tabs
 
@@ -562,9 +562,9 @@ echo hello $name</code></pre>
         <thead><tr><th>Package</th><th>Does</th></tr></thead>
         <tbody>
           <tr><td>httpd</td><td>Serve the filesystem, or a site directory, over HTTP</td></tr>
-          <tr><td>websearch</td><td><code>search</code> and <code>wiki</code> from the shell</td></tr>
+          <tr><td>comet</td><td>The web from the shell as text: <code>comet &lt;address&gt;</code>, <code>comet search</code>, <code>comet wiki</code>, <code>comet ask</code></td></tr>
           <tr><td>speedtest</td><td>Measure the connection</td></tr>
-          <tr><td>dht</td><td>Read a DHT11 or DHT22 temperature and humidity sensor</td></tr>
+          <tr><td>tailnet</td><td>Join a Tailscale or Headscale network (Pico 2 W)</td></tr>
         </tbody>
       </table>
 
@@ -842,9 +842,10 @@ int app_main(int arg) {
         underneath. The SDK builds that for you; it matters only in that an ABI call is not
         free, so a tight loop calling one is worth restructuring.
       </div>
-      <p>Four packages ship with source as examples: <code>httpd</code>,
-         <code>websearch</code>, <code>speedtest</code> and <code>dht</code>. They are ordinary
-         packages with no privileges yours does not have.</p>
+      <p>The source of every package in the repository is in the OS repository
+         (<code>os/apps</code>, and <code>wasm-sdk</code> for the WebAssembly examples), and
+         <code>greet</code> and <code>tuidemo</code> are written to be read as examples. They are ordinary packages with
+         no privileges yours does not have.</p>
 
       <!-- EDITOR -->
       <h2 id="editor">The Editor</h2>
@@ -1050,9 +1051,9 @@ update rollback --forget  # delete it and free the space</code></pre>
         <tbody>
           <tr><td>Written in</td><td>MicroPython</td><td>C++</td></tr>
           <tr><td>Ships as</td><td>Files on top of a runtime</td><td>One firmware image</td></tr>
-          <tr><td>Packages</td><td>Python source, <code>.pkg</code></td><td>Compiled <code>.app</code></td></tr>
+          <tr><td>Packages</td><td>Python source, <code>.pkg</code></td><td>Compiled <code>.app</code>, or WebAssembly <code>.wasm</code></td></tr>
           <tr><td>Package isolation</td><td>None</td><td>Unprivileged, hardware-enforced</td></tr>
-          <tr><td>Boards</td><td>RP2040, RP2350, ESP32-S3</td><td>RP2350 and RP2040 (no ESP32 yet)</td></tr>
+          <tr><td>Boards</td><td>RP2040, RP2350, ESP32-S3</td><td>RP2350, RP2040 and ESP32-S3</td></tr>
           <tr><td>Scripts</td><td><code>.rps</code></td><td><code>.rps</code>, same language</td></tr>
         </tbody>
       </table>
@@ -1091,8 +1092,9 @@ update rollback --forget  # delete it and free the space</code></pre>
         <li><strong>Cooperative scheduling.</strong> A task that never yields is asked to stop after 3 seconds and
             ended after 6, which costs that command and not the board, but firmware that never yields still needs
             a reset.</li>
-        <li><strong>Moved to v2.1:</strong> the display on a real panel (with Nova D1), the tailnet node's MagicDNS,
-            exit nodes and subnet routes, and native packages on the ESP32-S3.</li>
+        <li><strong>Moved to v2.1:</strong> the display on a real panel (with Nova D1), the tailnet node's
+            exit nodes and subnet routes, and native packages on the ESP32-S3. MagicDNS is in tailnet 0.3 and
+            needs the firmware after v2.0.1134-rc2.</li>
       </ul>
       <p>If something here does not match the device, the device is right, and it is worth
          <a href="https://github.com/dash1101/RPCortex/issues" target="_blank" rel="noopener">saying so</a>.</p>

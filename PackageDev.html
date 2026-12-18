@@ -172,13 +172,13 @@ fw_shell_run("ntp sync", NULL, 0);   // for its effect, output ignored</code></p
         <div class="codeblock-label">repo-v2/index.json</div>
         <pre><code>{
   "name": "greet",
-  "ver": "1.0",
+  "ver": "1.1",
   "desc": "Worked example package - registers a 'greet' shell command",
   "kind": "app",
   "author": "your-name",
-  "abi": "1.16",
+  "abi": "1.31",
   "arch": "armv6m",
-  "size": 1732,
+  "size": 1076,
   "sha256": "...",
   "url": "https://raw.githubusercontent.com/dash1101/RPCortex-repo/main/repo-v2/packages/greet.app"
 }</code></pre>
@@ -187,7 +187,9 @@ fw_shell_run("ntp sync", NULL, 0);   // for its effect, output ignored</code></p
          hash disagrees, and that presents as a corrupt download rather than as a wrong manifest.</p>
       <p><code>arch</code> is <code>armv6m</code> for a package built to run on every board:
          ARMv6-M code runs on RP2350 too, and the SDK builds packages that way by default, so one
-         file serves all four.</p>
+         file serves all four Picos. A package can carry more builds beside it (<code>builds</code> in the
+         index lists them): a faster one for the RP2350, and a WebAssembly one, which is the only kind the
+         ESP32-S3 runs. <code>tools/pkgbuild.py</code> in the OS repository makes all of them from one source.</p>
 
       <h2 id="v1">Coming from v1</h2>
       <p>A v1 package is Python source in a ZIP renamed <code>.pkg</code>. There is no Python in

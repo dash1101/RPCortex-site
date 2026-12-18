@@ -9,7 +9,7 @@
       <h3>No interpreter</h3>
       <p>At 230&nbsp;MHz (the clock v1's score was taken at) a Pico 2&nbsp;W scores
          about <strong>1.05 million</strong> on RPCMark against a v1 device's 5,000 to 6,000:
-         roughly <strong>190&times;</strong>. That is not a projection: <code>bench</code>
+         roughly <strong>190&times;</strong>. That is not a projection: <code>rpcmark</code>
          runs the same workload as <code>tools/bench.py</code> does on v1, same iteration counts,
          so the two numbers are the same measurement taken twice. At the 150&nbsp;MHz v2 starts
          at it scores about 700,000; the score follows the clock almost exactly.</p>
@@ -123,9 +123,9 @@ first beta; the Get page shows the current ones.
 
       <h2 id="limitations">Known limitations</h2>
       <ul>
-        <li><strong>Fewer packages than v1.</strong> Porting the rest is the main distance left to
-            parity: the <a href="./packages">Packages</a> page lists what is in the v2 index
-            today.</li>
+        <li><strong>A few v1 packages have no v2 version.</strong> The desktop, the IDE and
+            <code>mkpkg</code> have not been rewritten; the <a href="./packages">Packages</a> page lists
+            what is in the v2 index today.</li>
         <li><strong>SD cards are built for the four Picos, and not yet confirmed with a real card.</strong> A card
 on SPI mounts at <code>/sd</code>; the ESP32-S3 has no card support yet.</li>
         <li><strong>The ESP32-S3 is new.</strong> It runs the shell, Wi-Fi, HTTPS, SSH, tabs, swap and

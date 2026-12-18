@@ -4,9 +4,9 @@
     "version": "v2.0.0",
     "source": "v2.0.0.html",
     "label": "v2 Vela II",
-    "tag": "beta",
+    "tag": "rc",
     "title": "RPCortex v2 documentation",
-    "hero": "Vela II, the native C++ rewrite, in beta. Full reference for the shell, commands, packages and hardware.",
+    "hero": "Vela II, the native C++ rewrite, in release candidate. Full reference for the shell, commands, packages and hardware.",
     "default": true
   },
   {

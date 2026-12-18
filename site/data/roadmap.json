@@ -245,7 +245,7 @@
     },
     {
       "ver": "v2 Vela II",
-      "status": "Pre-release · Beta",
+      "status": "Release candidate",
       "tone": "active",
       "blocks": [
         {
@@ -259,6 +259,10 @@
         {
           "type": "items",
           "items": [
+            {
+              "html": "<strong>Five boards</strong>: the Pico, Pico&nbsp;W, Pico&nbsp;2, Pico&nbsp;2&nbsp;W and ESP32-S3 all run it, and each passes the release tests on a real board before a release is cut",
+              "done": true
+            },
             {
               "html": "<strong>Runtime package loader</strong>: compiled apps are loaded, relocated and run at runtime, then unloaded cleanly. This was the go/no-go for keeping a package system without an interpreter, and it went",
               "done": true
@@ -304,7 +308,7 @@
               "done": true
             },
             {
-              "html": "<strong>Bluetooth</strong>: an LE scan, confirmed on a Pico&nbsp;2&nbsp;W. Classic and audio are written and host-tested, still to be met by a real device",
+              "html": "<strong>Bluetooth</strong>: LE scans and the Bluetooth link to RPC Studio on the Pico&nbsp;W and Pico&nbsp;2&nbsp;W, and Classic scans on the Pico&nbsp;2&nbsp;W",
               "done": true
             },
             {
@@ -338,6 +342,18 @@
             {
               "html": "<strong>Faster and lighter</strong>: the Wi-Fi chip&rsquo;s firmware is stored compressed (76&nbsp;KB back on every W board), downloads run three times faster, and network commands share the radio instead of queueing behind each other",
               "done": true
+            },
+            {
+              "html": "<strong>WebAssembly apps</strong>: one <code>.wasm</code> file that runs on every board but the Pico&nbsp;W, and the way packages run on the ESP32-S3",
+              "done": true
+            },
+            {
+              "html": "<strong>Tabs and a tailnet</strong>: several shells in one terminal or SSH login, and the <code>tailnet</code> package puts a Pico&nbsp;2&nbsp;W on a Tailscale or Headscale network",
+              "done": true
+            },
+            {
+              "html": "<strong>Signed releases</strong>: a board checks the release list&rsquo;s signature before it updates, and can follow every release or only finished ones (<code>update channel</code>)",
+              "done": true
             }
           ]
         },
@@ -349,19 +365,23 @@
           "type": "items",
           "items": [
             {
-              "html": "<strong>The Pico&nbsp;1 and 1&nbsp;W, on a real board.</strong> Without an interpreter, 264&nbsp;KB stopped being the wall it was, and the images build and pass their checks. Nobody has booted one yet",
+              "html": "<strong>The stable v2.0.</strong> One more release candidate, then the first release with no label, planned for the end of December 2026. It is the first release on the stable channel",
               "done": false
             },
             {
-              "html": "<strong>The rest of v1&rsquo;s packages</strong>: the v2 index is still the shorter of the two, and the gap is what a user notices",
+              "html": "<strong>SD cards, on a real card</strong>: the driver and the <code>sd</code> command are in the Pico images; what is left is running them against a card in a slot",
               "done": false
             },
             {
-              "html": "<strong>SD cards, on a real card</strong>: the driver, the read-only FAT reader and the <code>sd</code> command are written and host-tested; what is left is running them against a card in a slot",
+              "html": "<strong>Bluetooth audio, on a real speaker</strong>: <code>btaudio</code> and the <code>tunes</code> player are built; playing to a real speaker has not been confirmed yet",
               "done": false
             },
             {
-              "html": "<strong>ESP32-S3 and the other ESP32 parts, as v2.1</strong>: the portable core moves unchanged; the context switch, storage and network layers are the work",
+              "html": "<strong>More packages</strong>: the v2 index now lists more than v1&rsquo;s, though a few v1 ones (the desktop and the IDE) have no v2 version yet",
+              "done": false
+            },
+            {
+              "html": "<strong>v2.1</strong>, the next step after v2.0, with a name of its own. Nova D1 work moves there, with the display on a real panel, native packages on the ESP32-S3, and the tailnet node&rsquo;s exit nodes and subnet routes",
               "done": false
             },
             {
@@ -372,7 +392,7 @@
         },
         {
           "type": "note",
-          "html": "v1.0 keeps working and stays installable, and remains the answer on an ESP32 until the port lands: nothing is being taken away. Direction, not a contract; priorities shift with what people actually want."
+          "html": "v1.0 keeps working and stays installable: nothing is being taken away, and on an ESP32-S3 it is still the release with native packages. Direction, not a contract; priorities shift with what people actually want."
         }
       ]
     },
@@ -391,7 +411,7 @@
         },
         {
           "type": "p",
-          "html": "<strong>v2:</strong> <code>httpd</code> &middot; <code>websearch</code> &middot; <code>speedtest</code> &middot; <code>dht</code> &middot; <code>gpio</code> &middot; <code>i2cscan</code> &middot; <code>ws2812</code> &middot; <code>calc</code> &middot; <code>tuidemo</code> &middot; <code>greet</code> &middot; <code>novad1</code>, plus <code>bench</code>, <code>probe</code>, <code>stress</code> and <code>havoc</code> for measuring and breaking things. Browse and one-click install them on the <a href=\"packages\">Packages</a> page, which detects which OS your device runs."
+          "html": "<strong>v2:</strong> <code>httpd</code> &middot; <code>comet</code> &middot; <code>speedtest</code> &middot; <code>tailnet</code> &middot; <code>hwkit</code> &middot; <code>sysmon</code> &middot; <code>htop</code> &middot; <code>fileexp</code> &middot; <code>backup</code> &middot; <code>gzip</code> &middot; <code>calc</code> &middot; <code>oled</code> &middot; <code>tunes</code> &middot; <code>novad1</code> &middot; <code>wasm</code>. <code>comet</code> reads web pages and searches from the shell, and <code>hwkit</code> holds <code>gpio</code>, <code>i2cscan</code>, <code>ws2812</code> and <code>dht</code>. Examples to read: <code>greet</code>, <code>tuidemo</code>, <code>hello</code> and <code>hello-rs</code>. For measuring and breaking things: <code>rpcmark</code>, <code>selftest</code>, <code>probe</code>, <code>stress</code> and <code>havoc</code>. Browse them on the <a href=\"packages\">Packages</a> page, which detects which OS your device runs."
         },
         {
           "type": "label",
