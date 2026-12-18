@@ -9,14 +9,14 @@ scripts: js/home.js
 <main>
 <section class="wrap hero" id="home">
   <div>
-    <div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span><span data-rel="display">v2.00-beta</span>&nbsp;&middot; C++ &middot; RP2040 &amp; RP2350</div>
+    <div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span><span data-rel="display">v2.00-beta</span>&nbsp;&middot; C++ &middot; RP2040, RP2350 &amp; ESP32-S3</div>
     <h1>An operating system for microcontrollers.</h1>
-    <p class="lede">RPCortex gives a Raspberry Pi Pico a shell, a filesystem, accounts, Wi-Fi, a package manager and over-the-air updates. On the RP2350 boards a package runs in a sandbox, so a bad one costs a command and not the board.</p>
+    <p class="lede">RPCortex gives a Raspberry Pi Pico or an ESP32-S3 a shell, a filesystem, accounts, Wi-Fi, a package manager and over-the-air updates. On the RP2350 boards a package runs in a sandbox, so a bad one costs a command and not the board.</p>
     <div class="actions">
       <a class="btn btn-primary" href="{{root}}get.html">Get RPCortex</a>
       <a class="btn btn-ghost" href="{{root}}docs/v2.html">Read the docs</a>
     </div>
-    <p class="progress-note" style="margin-top:22px">v1.0 &ldquo;Vela&rdquo; is the stable release: the MicroPython build, and the one to install if you want something finished. v2 is a beta, worth running on a spare board and not on anything you depend on. <a href="{{root}}switch.html">Why it moved to C++</a></p>
+    <p class="progress-note" style="margin-top:22px">v1.0 &ldquo;Vela&rdquo; is the stable release for now: the MicroPython build. v2, the C++ line, is in release candidate, with its stable release planned for the end of December. It is worth running on a spare board today, and not yet on anything you depend on. <a href="{{root}}switch.html">Why it moved to C++</a></p>
   </div>
   <div class="term" role="img" aria-label="A terminal session on a Pico 2 W: the version command, then the task list showing six tasks across both cores">
     <div class="term-bar"><i></i><i></i><i></i><span style="margin-left:8px">pico2_w &middot; 115200 baud</span></div>
@@ -93,7 +93,7 @@ logdump       <span class="m"># survives a reboot</span></pre></div>
 
 <section class="wrap sec" id="boards">
   <div class="sec-head"><div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>Boards</div><h2>Supported boards</h2>
-    <p>Every result on this page came from a Pico 2 W. The other three build and pass the image checks and have not been booted yet. They have no package sandbox on RP2040: the protection regions cost more RAM than those boards have. v1 remains the answer on an ESP32-S3 until the port lands.</p></div>
+    <p>The status column says which release each board has run on real hardware. The RP2040 boards have no package sandbox: the protection regions cost more RAM than those boards have. The ESP32-S3 runs WebAssembly packages only for now, and v1 remains the one with native packages there.</p></div>
   <div class="tbl-wrap"><table class="tbl">
     <thead><tr><th>Board</th><th>Firmware</th><th>Filesystem</th><th>Package sandbox</th><th>Status</th></tr></thead>
     <tbody id="boardRows">
@@ -101,6 +101,7 @@ logdump       <span class="m"># survives a reboot</span></pre></div>
       <tr data-board="pico2"><td>Pico 2</td><td data-size>352 KB</td><td>2.75 MB</td><td>yes</td><td data-status>Not booted yet</td></tr>
       <tr data-board="pico_w"><td>Pico W</td><td data-size>806 KB</td><td>384 KB</td><td>no</td><td data-status>Not booted yet</td></tr>
       <tr data-board="pico"><td>Pico</td><td data-size>297 KB</td><td>1.25 MB</td><td>no</td><td data-status>Not booted yet</td></tr>
+      <tr data-board="esp32s3"><td>ESP32-S3</td><td data-size>1.5 MB</td><td>8 MB</td><td>no</td><td data-status>Not booted yet</td></tr>
     </tbody></table></div>
 </section>
 

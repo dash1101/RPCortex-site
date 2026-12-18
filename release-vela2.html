@@ -81,12 +81,13 @@
           <tr><td>Pico 2 W</td><td>855 KB</td><td>1.75 MB</td><td>yes</td></tr>
           <tr><td>Pico 2</td><td>352 KB</td><td>2.75 MB</td><td>yes</td></tr>
           <tr><td>Pico W</td><td>805 KB</td><td>384 KB</td><td>no</td></tr>
-          \1\n<tr><td>ESP32-S3 (N16R8)</td><td>1.5 MB</td><td>8 MB</td><td>no (WebAssembly packages only)</td></tr>
+          <tr><td>Pico</td><td>297 KB</td><td>1.25 MB</td><td>no</td></tr>
+          <tr><td>ESP32-S3 (N16R8)</td><td>1.5 MB</td><td>8 MB</td><td>no (WebAssembly packages only)</td></tr>
         </tbody>
       </table>
       <div class="note-box">
 <strong>All five boards have been booted.</strong> The Pico 2 W has had the most testing, and each of the
-others runs the release tests on a real board before a release is cut. The sizes in the table are for the
+others runs the release tests on a real board before a release is cut. The Pico sizes in the table are from the
 first beta; the Get page shows the current ones.
 </div>
 
@@ -125,15 +126,16 @@ first beta; the Get page shows the current ones.
         <li><strong>Fewer packages than v1.</strong> Porting the rest is the main distance left to
             parity: the <a href="./packages">Packages</a> page lists what is in the v2 index
             today.</li>
-        <li><strong>SD cards are on the four Picos.</strong> A card on SPI mounts at <code>/sd</code>; the ESP32-S3 has
-no card support yet.</li>
+        <li><strong>SD cards are built for the four Picos, and not yet confirmed with a real card.</strong> A card
+on SPI mounts at <code>/sd</code>; the ESP32-S3 has no card support yet.</li>
         <li><strong>The ESP32-S3 is new.</strong> It runs the shell, Wi-Fi, HTTPS, SSH, tabs, swap and
 WebAssembly packages, and updates over the air. Bluetooth, microSD, native packages, the USB drive and
 keyboard, and the network bridge are not there yet; each command says so.</li>
         <li><strong>Cooperative scheduling.</strong> A task that stops yielding is asked to stop after 3 seconds and
 ended after 6, which costs that command and not the board. Firmware that never yields still needs a reset.</li>
-        <li><strong>Bluetooth varies by board.</strong> LE works on the Pico W and Pico 2 W, Classic and audio to a
-speaker on the Pico 2 W, and the ESP32-S3 has none yet. The <a href="./docs/v2#known-limitations">manual</a>
+        <li><strong>Bluetooth varies by board.</strong> LE works on the Pico W and Pico 2 W, and a Classic scan
+finds devices by name. Playing audio to a speaker is built and has not yet been confirmed with a real
+speaker. The ESP32-S3 has no Bluetooth yet. The <a href="./docs/v2#known-limitations">manual</a>
 has the full list, and the release notes on GitHub say what each build changed.</li>
       </ul>
 
