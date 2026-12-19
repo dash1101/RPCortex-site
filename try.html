@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Try RPCortex in your browser</title><meta name="description" content="RPCortex v2, the real C++ shell compiled to WebAssembly and running in this page. Log in, look around the filesystem, edit a file, run a script. Nothing to install and no board needed."><meta name="theme-color" content="#090f1d"><link rel="canonical" href="https://rpc.novalabs.app/try"><meta property="og:site_name" content="RPCortex"><meta property="og:type" content="website"><meta property="og:title" content="Try RPCortex in your browser"><meta property="og:description" content="RPCortex v2, the real C++ shell compiled to WebAssembly and running in this page. Log in, look around the filesystem, edit a file, run a script. Nothing to install and no board needed."><meta property="og:url" content="https://rpc.novalabs.app/try"><meta property="og:image" content="https://rpc.novalabs.app/img/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="releases-base" content="https://raw.githubusercontent.com/dash1101/RPCortex/main/releases/"><link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="preload" as="font" type="font/woff2" crossorigin href="./ds/fonts/BricolageGrotesque-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="./ds/fonts/InstrumentSans-latin.woff2"><link rel="stylesheet" href="./ds/ds.css"><link rel="stylesheet" href="./css/rpc.css"></head><body><a class="skip" href="#main">Skip to content</a><div class="statusbar" id="relbar" data-tone="ok" hidden></div><header class="nav"><div class="wrap nav-in"><a class="brand" href="./"><img class="wordmark" src="./img/rpcortex-wordmark-sm.png" alt="RPCortex"></a><button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button><nav id="menu" class="menu" aria-label="Main"><a href="./get">Get</a><a href="./docs/v2">Docs</a><a href="./try" aria-current="page">Try it</a><a href="./packages">Packages</a><a href="./tool">Tool</a><a href="./releases/">Releases</a><a class="ext" href="https://novalabs.app" target="_blank" rel="noopener">NovaLabs &#8599;</a></nav></div></header><main id="main">
+<link rel="stylesheet" href="./css/sim.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/xterm/6.0.0/xterm.min.css" integrity="sha512-xos4zaD4xiLA4Y3REtnCRqZx2icS1XdZdLBjXUmgqhflDB7tUtnOwKNMHuVIxnBnDUsbuJhlMIuV+exytqZYTA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<section class="wrap page-head">
+  <div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>Vela II &middot; in your browser</div>
+  <h1>Try RPCortex</h1>
+  <p class="lede">This is RPCortex itself: the same C++ a Pico runs, compiled to WebAssembly and booted in this tab. You&rsquo;re logged in as <code>demo</code>. Type <code>help</code> and have a look around. Nothing you do here leaves your browser.</p>
+</section>
+
+<section class="wrap sim">
+  <div class="sim-frame" id="simFrame" data-state="loading">
+    <div class="sim-bar">
+      <i></i><i></i><i></i>
+      <span class="sim-where">browser &middot; demo@vela</span>
+      <span class="sim-state" id="simStatus" aria-live="polite">loading</span>
+      <button type="button" class="sim-again" id="simAgain" title="Boot it again from a fresh flash chip">Start again</button>
+    </div>
+    <div class="sim-term" id="simTerm"></div>
+    <div class="sim-keys" id="simKeys" role="toolbar" aria-label="Keys a phone keyboard does not have">
+      <button type="button" data-key="tab">Tab</button>
+      <button type="button" data-key="ctrlc">Ctrl+C</button>
+      <button type="button" data-key="esc">Esc</button>
+      <button type="button" data-key="up" aria-label="Up arrow">&uarr;</button>
+      <button type="button" data-key="down" aria-label="Down arrow">&darr;</button>
+      <button type="button" data-key="left" aria-label="Left arrow">&larr;</button>
+      <button type="button" data-key="right" aria-label="Right arrow">&rarr;</button>
+      <button type="button" data-key="ctrls">Ctrl+S</button>
+      <button type="button" data-key="ctrlx">Ctrl+X</button>
+      <button type="button" data-key="pipe">|</button>
+      <button type="button" data-key="slash">/</button>
+      <button type="button" data-key="dash">-</button>
+    </div>
+  </div>
+  <div class="sim-meta">
+    <p class="dl-meta">Built from <span id="simStamp">RPCortex v2</span></p>
+  </div>
+  <p class="warn sim-note is-hidden" id="simErr" role="alert"></p>
+  <div class="warn sim-note is-hidden" id="simNoJspi"><strong>This browser can&rsquo;t run it yet.</strong> The OS waits for keys and switches between its tasks the way it does on a board, and a web page can only do that with a WebAssembly feature called JSPI. Recent Chrome and Edge have it, on a computer or on Android. It doesn&rsquo;t run on an iPhone or iPad yet, in any browser, since they all use Safari&rsquo;s engine underneath. Other browsers will work once they add it.</div>
+  <noscript><p class="warn sim-note">The simulator needs JavaScript.</p></noscript>
+
+  <div class="sim-try" id="simTry" aria-label="Commands to try">
+    <button type="button" data-cmd="help">help</button>
+    <button type="button" data-cmd="cat ~/welcome.txt">cat ~/welcome.txt</button>
+    <button type="button" data-cmd="cd ~ &amp;&amp; ls -l">cd ~ &amp;&amp; ls -l</button>
+    <button type="button" data-cmd="fetch">fetch</button>
+    <button type="button" data-cmd="htop">htop</button>
+    <button type="button" data-cmd="edit ~/notes/todo.txt">edit ~/notes/todo.txt</button>
+    <button type="button" data-cmd="~/scripts/hello.rps">~/scripts/hello.rps</button>
+    <button type="button" data-cmd="calc 0x2A + 7">calc 0x2A + 7</button>
+    <button type="button" data-cmd="wifi scan">wifi scan</button>
+    <button type="button" data-cmd="reboot">reboot</button>
+  </div>
+  <p class="dl-meta" style="margin-top:10px">Each one types itself into the terminal. In the editor, Ctrl+S saves and Ctrl+X exits; in htop, q quits.</p>
+
+  <div class="sec-head" style="margin-top:44px"><h2>What&rsquo;s real, and what isn&rsquo;t</h2>
+    <p>I wanted this to be the OS and not a recording of it, so it runs the real shell. The parts that need hardware are stood in for, and they say so when you reach them.</p></div>
+  <div class="inside sim-real">
+    <div><h3>The same as on a board</h3>
+      <ul>
+        <li>The shell and every command in it, built from the same source as a Pico&rsquo;s firmware.</li>
+        <li>The scheduler. Each task has its own stack and the switches between them are real; <code>ps</code> and <code>htop</code> show them.</li>
+        <li>The filesystem: littlefs, on a pretend 2&nbsp;MB flash chip.</li>
+        <li>Accounts, <code>sudo</code>, the registry, scripts, pipes and redirects.</li>
+        <li>The editor and the full-screen apps: <code>edit</code>, <code>htop</code>, <code>sysmon</code>, <code>files</code>, <code>tuidemo</code>.</li>
+        <li><code>reboot</code>: the OS starts again from the top and your files are still there.</li>
+      </ul></div>
+    <div><h3>Different from a board</h3>
+      <ul>
+        <li>No hardware. Wi-Fi, Bluetooth, USB, the pins and updates tell you they need a real board.</li>
+        <li>No network, so <code>pkg install</code>, <code>wget</code> and <code>ping</code> have nowhere to go. A few packages are built in instead: <code>calc</code>, <code>greet</code>, <code>htop</code>, <code>sysmon</code>, <code>tuidemo</code> and <code>files</code>.</li>
+        <li>One core. The 150&nbsp;MHz it reports is a stand-in; the real speed is your computer&rsquo;s.</li>
+        <li>About 420&nbsp;KB of memory for programs, set when the simulator is built.</li>
+        <li>Each task runs on a bigger stack than a board gives it, because the C library underneath needs 8&nbsp;KB of stack for every <code>printf</code> here. That&rsquo;s why the stack column in <code>ps</code> reads close to zero.</li>
+        <li>The clock and time zone come from your computer.</li>
+        <li>Nothing is kept after you close or reload the tab.</li>
+        <li>You start logged in as <code>demo</code>. Its password, for <code>sudo</code>, is <code>demo</code>. There&rsquo;s a <code>guest</code> account too.</li>
+      </ul></div>
+  </div>
+
+  <div class="actions" style="margin-top:36px">
+    <a class="btn btn-primary" href="./get">Put it on a real board</a>
+    <a class="btn btn-ghost" href="./docs/v2">Read the docs</a>
+  </div>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xterm/6.0.0/xterm.js" integrity="sha512-uizNIcrofW9tvPxCDN2zy3RKGesFPi8nwV0SEE480G+qUpyDaWEI9ia9lnwTitiU1DbW4wLQcA/vFrVzjgVkdw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</main>
+<footer class="foot"><div class="wrap foot-in"><a class="brand" href="./"><img src="./logo.svg" alt="RPCortex"></a><div class="foot-links"><a href="https://novalabs.app" target="_blank" rel="noopener">NovaLabs</a><a href="https://github.com/dash1101/RPCortex" target="_blank" rel="noopener">GitHub</a><a href="https://discord.gg/hcEWwSNDBa" target="_blank" rel="noopener">Discord</a><a href="./roadmap">Roadmap</a><a href="https://github.com/dash1101/RPCortex/issues" target="_blank" rel="noopener">Issues</a><a href="./privacy">Privacy</a></div><small>Built by dash1101 &middot; &copy; 2026 &middot; all rights reserved</small></div></footer><script src="./ds/ds.js"></script><script src="./js/releases.js"></script><script src="./js/vela-sim.js"></script></body></html>

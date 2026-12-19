@@ -10,6 +10,7 @@
   <url><loc>https://rpc.novalabs.app/flash</loc></url>
   <url><loc>https://rpc.novalabs.app/get</loc></url>
   <url><loc>https://rpc.novalabs.app/install</loc></url>
+  <url><loc>https://rpc.novalabs.app/nova-d2</loc></url>
   <url><loc>https://rpc.novalabs.app/packages</loc></url>
   <url><loc>https://rpc.novalabs.app/privacy</loc></url>
   <url><loc>https://rpc.novalabs.app/release</loc></url>
@@ -19,5 +20,6 @@
   <url><loc>https://rpc.novalabs.app/roadmap</loc></url>
   <url><loc>https://rpc.novalabs.app/switch</loc></url>
   <url><loc>https://rpc.novalabs.app/tool</loc></url>
+  <url><loc>https://rpc.novalabs.app/try</loc></url>
   <url><loc>https://rpc.novalabs.app/update</loc></url>
 </urlset>

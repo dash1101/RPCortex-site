@@ -20,6 +20,11 @@
       "key": "docs"
     },
     {
+      "label": "Try it",
+      "href": "try.html",
+      "key": "try"
+    },
+    {
       "label": "Packages",
       "href": "packages.html",
       "key": "packages"

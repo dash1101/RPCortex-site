@@ -36,7 +36,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
-ASSETS = ("ds", "js", "css", "img", "data", "releases", "studio", "vela-tool", "logo.svg", "favicon.svg", "CNAME", ".nojekyll")
+ASSETS = ("ds", "js", "css", "img", "data", "releases", "studio", "vela-tool", "sim", "logo.svg", "favicon.svg", "CNAME", ".nojekyll")
 
 
 def load(name):

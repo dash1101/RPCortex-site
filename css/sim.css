@@ -1,0 +1,42 @@
+/* the Try it page: RPCortex itself in a terminal (js/vela-sim.js). Uses the site's tokens only. */
+.sim { padding-bottom: 48px; }
+.sim-frame { background: var(--ink-0); border: 1px solid var(--line-hi); border-radius: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.55); overflow: hidden; max-width: 920px; }
+.sim-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--line); font: 500 12px/1 var(--mono); color: var(--faint); min-width: 0; }
+.sim-bar > i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-hi); flex: none; }
+.sim-bar .sim-where { margin-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.sim-bar .sim-state { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.sim-state::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
+.sim-frame[data-state="running"] .sim-state::before { background: var(--ok); }
+.sim-frame[data-state="stopped"] .sim-state::before { background: #f87171; }
+.sim-again { font: 500 12px/1 var(--mono); color: var(--dim); background: rgba(255,255,255,.03); border: 1px solid var(--line-hi); border-radius: 8px; padding: 0 10px; min-height: 30px; cursor: pointer; flex: none; }
+.sim-again:hover { color: var(--text); border-color: var(--accent); }
+/* the terminal's own box: xterm fills it, and js/vela-sim.js picks the columns and rows that fit */
+.sim-term { height: min(600px, 68vh); min-height: 320px; padding: 10px 6px 6px 12px; background: #07080a; overflow: hidden; }
+.sim-term.is-empty { height: 120px; min-height: 0; }
+.sim-term .xterm { height: 100%; }
+.sim-term .xterm-viewport { background: #07080a !important; }
+
+/* the keys a phone keyboard does not have; shown where the pointer is a finger */
+.sim-keys { display: none; gap: 6px; padding: 8px 10px; border-top: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.sim-keys::-webkit-scrollbar { display: none; }
+.sim-keys button { flex: none; min-width: 44px; min-height: 40px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line-hi); background: var(--ink-3); color: var(--text); font: 500 13px/1 var(--mono); cursor: pointer; touch-action: manipulation; }
+.sim-keys button:active { border-color: var(--accent); }
+@media (pointer: coarse), (max-width: 760px) { .sim-keys { display: flex; } }
+
+.sim-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; max-width: 920px; }
+.sim-note { margin-top: 16px; }
+
+/* commands to try: each one types itself into the terminal */
+.sim-try { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; max-width: 920px; }
+.sim-try button { font: 500 13px/1 var(--mono); color: var(--dim); background: rgba(255,255,255,.03); border: 1px solid var(--line-hi); border-radius: 999px; padding: 0 14px; min-height: 38px; cursor: pointer; }
+.sim-try button:hover { color: var(--text); border-color: var(--accent); }
+.sim-try button:disabled { opacity: .5; cursor: default; }
+
+.sim-real { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.sim-real ul { margin: 6px 0 0; padding-left: 1.2em; color: var(--dim); display: grid; gap: 6px; font-size: .93rem; }
+
+/* a phone: the terminal runs edge to edge, for every column it can get */
+@media (max-width: 560px) {
+  .sim-frame { margin-inline: -16px; border-radius: 0; border-left: 0; border-right: 0; }
+  .sim-term { padding: 8px 2px 4px 6px; height: min(520px, 62vh); }
+}
