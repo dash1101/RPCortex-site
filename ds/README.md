@@ -28,6 +28,11 @@ A site changes its own look only through its own small stylesheet loaded after `
 
 - Dark only. The brand is the night sky.
 - One accent per site. Colour that means status (done, partial, next) is separate from it.
-- Glass (blur) on the nav bar only. Everything else is solid.
+- Glass (blur) on the nav bar in `ds.css`. A site may add frosted cards in its own stylesheet
+  (novalabs.app does, in `nova.css`), kept opaque enough that text never loses contrast, with a
+  solid fallback where `backdrop-filter` is missing.
 - The sky is gradients on `body::before` and `::after`, never extra elements, and it is still under reduced motion.
+- The page colour is set on `html` only. A background on `body` paints over the sky (it sits at
+  z-index -1), so the stars would show only below the end of the page.
+- `body` is a full-height column and `main` grows, so the footer sits at the bottom of a short page.
 - A claim on a page is a number read off real hardware, or it says it has not been.
