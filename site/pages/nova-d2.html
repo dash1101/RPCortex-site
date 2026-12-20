@@ -12,7 +12,7 @@ scripts: js/novad2.js
   <div class="nd-hero-copy">
     <div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>Hardware &middot; Concept</div>
     <h1>Nova D2</h1>
-    <p class="lede">A handheld multi-radio tool I&rsquo;m designing to run RPCortex. One board with Wi-Fi on 2.4 and 5&nbsp;GHz, Bluetooth, two sub-GHz radios, LoRa, NFC, 125&nbsp;kHz, infrared, iButton and GPS, behind a 2.4-inch colour screen, with a switch that cuts every radio in hardware.</p>
+    <p class="lede">A pocket multi-radio tool built around RPCortex. One board with Wi-Fi on 2.4 and 5&nbsp;GHz, Bluetooth, two sub-GHz radios, LoRa, NFC, 125&nbsp;kHz, infrared, iButton and GPS, behind a 2.4-inch colour screen, with a switch that cuts every radio in hardware.</p>
     <div class="nd-tags"><span class="nd-tag nd-tag-warn"><i></i>Concept</span><span class="nd-tag"><i></i>In development</span><span class="nd-tag"><i></i>Not for sale</span></div>
     <div class="actions">
       <a class="btn btn-primary" href="#tour">See it come together</a>
@@ -33,11 +33,11 @@ scripts: js/novad2.js
 
 <section class="wrap sec nd-glance" id="glance">
   <div class="sec-head"><div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>At a glance</div><h2>A pocket full of radios, running RPCortex</h2>
-    <p>The D2 is the hardware I wished the Nova D1 kit could be: everything on one purpose-made board in a proper case. It&rsquo;s built on the RP2350 family RPCortex already runs on, so the shell, packages, Wi-Fi and updates come with it. It will ship as an RPCortex image built for the D2, or as RPCortex with a D2 package on top.</p></div>
+    <p>The D2 takes the Nova D1 from a kit of modules to one purpose-built board in a proper case. It&rsquo;s built on the RP2350 family RPCortex already runs on, so the shell, packages, Wi-Fi and updates come with it. It will ship as an RPCortex image built for the D2, or as RPCortex with a D2 package on top.</p></div>
   <div class="facts4">
     <div class="fact"><b>RP2350B</b><span>Two cores, 8 MB PSRAM</span><p>The chip RPCortex runs on, in the 48-pin package, with 16&nbsp;MB of flash.</p></div>
     <div class="fact"><b>2.4&Prime; IPS</b><span>Colour, 320 &times; 240</span><p>A colour panel that reads well from any angle, with a dimmable backlight.</p></div>
-    <div class="fact"><b>2,000 mAh</b><span>USB-C, estimated 20 h</span><p>About 20 hours in the menus at a comfortable brightness, by my estimate from datasheet figures. Not measured yet.</p></div>
+    <div class="fact"><b>2,000 mAh</b><span>USB-C, estimated 20 h</span><p>About 20 hours in the menus at a comfortable brightness, estimated from datasheet figures. Not measured yet.</p></div>
     <div class="fact"><b>One switch</b><span>Every radio, off</span><p>A slide switch cuts power to all the radios in hardware, whatever the software is doing.</p></div>
   </div>
 </section>
@@ -75,7 +75,7 @@ scripts: js/novad2.js
     <div class="nd-chapters">
       <article class="nd-ch" id="nd-00" data-step="0" data-s="home" data-title="The whole thing">
         <div class="nd-card"><div class="tag">00 &middot; Overview</div><h2>One board, every radio, a colour screen</h2>
-          <p>This is the Nova D2 as I&rsquo;m drawing it today: the screen on the left, a D-pad on the right, and two folding antennas on top. Keep scrolling and I&rsquo;ll go through it one spec at a time.</p>
+          <p>This is the Nova D2 as designed today: the screen on the left, a D-pad on the right, and two folding antennas on top. Scroll on to go through it one spec at a time.</p>
           <p class="nd-aside">Where each part sits inside is an illustration. The board layout is the next step.</p></div>
       </article>
 
@@ -112,7 +112,7 @@ scripts: js/novad2.js
 
       <article class="nd-ch" id="nd-07" data-step="7" data-k="nfc lf" data-s="nfc" data-xray data-title="NFC and 125 kHz">
         <div class="nd-card"><div class="tag">07 &middot; Cards and fobs</div><p class="nd-big">NFC + 125&nbsp;kHz</p><p class="nd-sub">ST25R3916 at 13.56&nbsp;MHz &middot; 125&nbsp;kHz read and emulate</p>
-          <p>An ST25R3916, the same NFC chip as the Flipper Zero, reads and emulates cards and tags, ISO&nbsp;15693 ones included, with a flat antenna inside the back of the case. Beside it, a 125&nbsp;kHz front end reads the older access fobs and can emulate one. How far it reads is one of the things only a built board can tell me.</p></div>
+          <p>An ST25R3916, the same NFC chip as the Flipper Zero, reads and emulates cards and tags, ISO&nbsp;15693 ones included, with a flat antenna inside the back of the case. Beside it, a 125&nbsp;kHz front end reads the older access fobs and can emulate one. Read range will be measured on the first built boards.</p></div>
       </article>
 
       <article class="nd-ch" id="nd-08" data-step="8" data-k="gps" data-s="gps" data-title="GPS">
