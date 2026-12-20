@@ -32,6 +32,10 @@
     <div class="fact"><b>2.4&Prime; IPS</b><span>Colour, 320 &times; 240</span><p>A colour panel that reads well from any angle, with a dimmable backlight.</p></div>
     <div class="fact"><b>2,000 mAh</b><span>USB-C, estimated 20 h</span><p>About 20 hours in the menus at a comfortable brightness, estimated from datasheet figures. Not measured yet.</p></div>
     <div class="fact"><b>One switch</b><span>Every radio, off</span><p>A slide switch cuts power to all the radios in hardware, whatever the software is doing.</p></div>
+    <div class="fact"><b>Flipper files</b><span>Sub-GHz, IR, NFC and BadUSB</span><p>The goal is for the D2 to open Flipper Zero&rsquo;s .sub, .ir and .nfc files and its BadUSB scripts as they are.</p></div>
+    <div class="fact"><b>App store</b><span>RPCortex packages</span><p>Apps come from the RPCortex package repository, installed on the device itself or from RPCortex Studio.</p></div>
+    <div class="fact"><b>Messaging</b><span>LoRa, Wi-Fi, Bluetooth</span><p>Planned: encrypted private chats and groups over LoRa, open public rooms, and push-to-talk voice.</p></div>
+    <div class="fact"><b>Audio</b><span>Mic and speaker, planned</span><p>An on-device speaker and microphone for push-to-talk voice are planned. They aren&rsquo;t on the first board design.</p></div>
   </div>
 </section>
 
@@ -151,11 +155,11 @@
     <div class="tbl-wrap"><table class="tbl">
       <tbody>
         <tr><td>Status</td><td>Concept, in development. The schematic is drawn and checked; the board layout is in progress. Not for sale.</td></tr>
-        <tr><td>Target price</td><td>$169, for a first production run of 500. An estimate, not a final price.</td></tr>
+        <tr><td>Target price</td><td>$159, for a first production run of 500. An estimate, not a final price.</td></tr>
         <tr><td>Processor</td><td>RP2350B, two Cortex-M33 cores at 150&nbsp;MHz</td></tr>
         <tr><td>Memory</td><td>520&nbsp;KB SRAM on the chip, 8&nbsp;MB PSRAM, 16&nbsp;MB flash</td></tr>
         <tr><td>Screen</td><td>2.4-inch IPS colour, 240 &times; 320, used in landscape, dimmable backlight, plugs in so it can be replaced</td></tr>
-        <tr><td>Wi-Fi and Bluetooth</td><td>RM2 module, the Pico 2 W&rsquo;s radio: 2.4&nbsp;GHz Wi-Fi and Bluetooth</td></tr>
+        <tr><td>Wi-Fi and Bluetooth</td><td>RM2 module (CYW43439, the same radio as the Pico 2 W): 2.4&nbsp;GHz Wi-Fi and Bluetooth</td></tr>
         <tr><td>5&nbsp;GHz Wi-Fi</td><td>ESP32-C5 co-processor: scans 2.4 and 5&nbsp;GHz and captures packets to .pcap, with its own power switch</td></tr>
         <tr><td>Sub-GHz</td><td>Two CC1101 radios, one for 315/433&nbsp;MHz and one for 868/915&nbsp;MHz, sharing one SMA antenna</td></tr>
         <tr><td>LoRa</td><td>SX1276, 433 and 868/915&nbsp;MHz, on its own SMA antenna</td></tr>
@@ -170,6 +174,9 @@
         <tr><td>Controls</td><td>D-pad with OK, Home, Back, and a power button on the side</td></tr>
         <tr><td>Feedback</td><td>RGB status light, vibration motor, buzzer</td></tr>
         <tr><td>Audio</td><td>Planned: a small speaker and microphone for push-to-talk voice</td></tr>
+        <tr><td>Flipper Zero files</td><td>Goal: reads Flipper&rsquo;s .sub, .ir and .nfc files and BadUSB scripts</td></tr>
+        <tr><td>Apps</td><td>From the RPCortex package repository, installed on the device or from RPCortex Studio</td></tr>
+        <tr><td>Messaging</td><td>Planned: encrypted private chats and groups over LoRa, open public rooms, push-to-talk voice</td></tr>
         <tr><td>Storage</td><td>microSD</td></tr>
         <tr><td>Size</td><td>Board about 115 &times; 50&nbsp;mm, case about 118 &times; 54 &times; 25&nbsp;mm, not final</td></tr>
         <tr><td>Software</td><td>RPCortex, as an image built for the D2 or with a D2 package</td></tr>

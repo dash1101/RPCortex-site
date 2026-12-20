@@ -12,6 +12,16 @@
 .nd-hero-art img { display: block; width: 100%; height: auto; }
 .nd-hero-art figcaption { font: 400 12px/1.5 var(--mono); color: var(--faint); text-align: center; margin-top: 6px; }
 @media (max-width: 900px) { .nd-hero { grid-template-columns: minmax(0, 1fr); } .nd-hero-art { order: -1; margin-inline: -8px; } }
+/* ---- at a glance: eight facts in rows of four (ds.css borders assume a single row) ---- */
+.nd-glance .facts4 .fact:nth-child(4n) { border-right: 0; }
+.nd-glance .facts4 .fact:nth-child(-n+4) { border-bottom: 1px solid var(--line); }
+@media (max-width: 900px) {
+  .nd-glance .facts4 .fact:nth-child(4n) { border-right: 0; }
+  .nd-glance .facts4 .fact:nth-child(2n+1) { border-right: 1px solid var(--line); }
+  .nd-glance .facts4 .fact:nth-child(2n) { border-right: 0; }
+  .nd-glance .facts4 .fact:nth-child(-n+6) { border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 480px) { .nd-glance .facts4 .fact:nth-child(n) { border-right: 0; } }
 .nd-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 .nd-tag { display: inline-flex; align-items: center; gap: 8px; font: 500 12.5px/1 var(--mono); letter-spacing: .04em; color: var(--dim); border: 1px solid var(--glass-line); background: rgba(255,255,255,.04); border-radius: 999px; padding: 8px 12px; }
 .nd-tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
