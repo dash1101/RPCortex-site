@@ -30,7 +30,7 @@
   <div class="facts4">
     <div class="fact"><b>RP2350B</b><span>Two cores, 8 MB PSRAM</span><p>The chip RPCortex runs on, in the 48-pin package, with 16&nbsp;MB of flash.</p></div>
     <div class="fact"><b>2.4&Prime; IPS</b><span>Colour, 320 &times; 240</span><p>A colour panel that reads well from any angle, with a dimmable backlight.</p></div>
-    <div class="fact"><b>2,000 mAh</b><span>USB-C, estimated 22 h</span><p>About 22 hours in the menus, by my estimate from datasheet figures. Not measured yet.</p></div>
+    <div class="fact"><b>2,000 mAh</b><span>USB-C, estimated 20 h</span><p>About 20 hours in the menus at a comfortable brightness, by my estimate from datasheet figures. Not measured yet.</p></div>
     <div class="fact"><b>One switch</b><span>Every radio, off</span><p>A slide switch cuts power to all the radios in hardware, whatever the software is doing.</p></div>
   </div>
 </section>
@@ -104,8 +104,8 @@
       </article>
 
       <article class="nd-ch" id="nd-07" data-step="7" data-k="nfc lf" data-s="nfc" data-xray data-title="NFC and 125 kHz">
-        <div class="nd-card"><div class="tag">07 &middot; Cards and fobs</div><p class="nd-big">NFC + 125&nbsp;kHz</p><p class="nd-sub">PN532 at 13.56&nbsp;MHz &middot; 125&nbsp;kHz read and emulate</p>
-          <p>A PN532 for cards and tags, with a flat antenna inside the back of the case. Beside it, a 125&nbsp;kHz front end reads the older access fobs and can emulate one. How far it reads is one of the things only a built board can tell me.</p></div>
+        <div class="nd-card"><div class="tag">07 &middot; Cards and fobs</div><p class="nd-big">NFC + 125&nbsp;kHz</p><p class="nd-sub">ST25R3916 at 13.56&nbsp;MHz &middot; 125&nbsp;kHz read and emulate</p>
+          <p>An ST25R3916, the same NFC chip as the Flipper Zero, reads and emulates cards and tags, ISO&nbsp;15693 ones included, with a flat antenna inside the back of the case. Beside it, a 125&nbsp;kHz front end reads the older access fobs and can emulate one. How far it reads is one of the things only a built board can tell me.</p></div>
       </article>
 
       <article class="nd-ch" id="nd-08" data-step="8" data-k="gps" data-s="gps" data-title="GPS">
@@ -121,7 +121,7 @@
       <article class="nd-ch" id="nd-10" data-step="10" data-k="power" data-s="battery" data-xray data-xfull data-title="Battery">
         <div class="nd-card"><div class="tag">10 &middot; Power</div><p class="nd-big">2,000&nbsp;mAh</p><p class="nd-sub">USB-C &middot; charges while off &middot; fuel gauge</p>
           <p>A flat cell behind the screen half of the board. USB-C charges it even with the device switched off, a fuel gauge reports what&rsquo;s left, and it runs straight from USB, so a flat one still starts while it charges.</p>
-          <ul class="nd-est"><li><b>about 22 h</b> in the menus</li><li><b>about 18 h</b> listening on sub-GHz or LoRa</li><li><b>6 to 8 h</b> wardriving with Wi-Fi and GPS on</li><li><b>weeks</b> asleep</li></ul>
+          <ul class="nd-est"><li><b>about 20 h</b> in the menus</li><li><b>about 17 h</b> listening on sub-GHz or LoRa</li><li><b>6 to 7 h</b> wardriving with Wi-Fi and GPS on</li><li><b>weeks</b> asleep</li></ul>
           <p class="nd-aside">Estimates from datasheet figures, not measured. The real numbers come with the first board.</p></div>
       </article>
 
@@ -150,7 +150,7 @@
   <div class="nd-specs">
     <div class="tbl-wrap"><table class="tbl">
       <tbody>
-        <tr><td>Status</td><td>Concept, in development. The schematic is drawn and checked; the board layout is next. Not for sale.</td></tr>
+        <tr><td>Status</td><td>Concept, in development. The schematic is drawn and checked; the board layout is in progress. Not for sale.</td></tr>
         <tr><td>Processor</td><td>RP2350B, two Cortex-M33 cores at 150&nbsp;MHz</td></tr>
         <tr><td>Memory</td><td>520&nbsp;KB SRAM on the chip, 8&nbsp;MB PSRAM, 16&nbsp;MB flash</td></tr>
         <tr><td>Screen</td><td>2.4-inch IPS colour, 240 &times; 320, used in landscape, dimmable backlight, plugs in so it can be replaced</td></tr>
@@ -158,16 +158,17 @@
         <tr><td>5&nbsp;GHz Wi-Fi</td><td>ESP32-C5 co-processor: scans 2.4 and 5&nbsp;GHz and captures packets to .pcap, with its own power switch</td></tr>
         <tr><td>Sub-GHz</td><td>Two CC1101 radios, one for 315/433&nbsp;MHz and one for 868/915&nbsp;MHz, sharing one SMA antenna</td></tr>
         <tr><td>LoRa</td><td>SX1276, 433 and 868/915&nbsp;MHz, on its own SMA antenna</td></tr>
-        <tr><td>NFC</td><td>PN532, 13.56&nbsp;MHz</td></tr>
+        <tr><td>NFC</td><td>ST25R3916, 13.56&nbsp;MHz: read, write and emulate, NFC-A, B, F and V</td></tr>
         <tr><td>125&nbsp;kHz RFID</td><td>Read and emulate</td></tr>
         <tr><td>Infrared</td><td>Send and receive</td></tr>
         <tr><td>iButton</td><td>1-Wire contact pads on the case edge</td></tr>
         <tr><td>GPS</td><td>Built in, with its own patch antenna and power switch</td></tr>
         <tr><td>Battery</td><td>2,000&nbsp;mAh, USB-C charging (also while switched off), fuel gauge</td></tr>
-        <tr><td>Battery life</td><td>Estimated, not measured: about 22&nbsp;h in menus, about 18&nbsp;h listening on sub-GHz or LoRa, 6 to 8&nbsp;h wardriving, weeks asleep</td></tr>
+        <tr><td>Battery life</td><td>Estimated, not measured: about 20&nbsp;h in menus at a comfortable brightness, about 17&nbsp;h listening on sub-GHz or LoRa, 6 to 7&nbsp;h wardriving, weeks asleep</td></tr>
         <tr><td>Radio kill switch</td><td>A slide switch cuts power to every radio in hardware; software can&rsquo;t turn them back on while it&rsquo;s off</td></tr>
         <tr><td>Controls</td><td>D-pad with OK, Home, Back, and a power button on the side</td></tr>
         <tr><td>Feedback</td><td>RGB status light, vibration motor, buzzer</td></tr>
+        <tr><td>Audio</td><td>Planned: a small speaker and microphone for push-to-talk voice</td></tr>
         <tr><td>Storage</td><td>microSD</td></tr>
         <tr><td>Size</td><td>Board about 115 &times; 50&nbsp;mm, case about 118 &times; 54 &times; 25&nbsp;mm, not final</td></tr>
         <tr><td>Software</td><td>RPCortex, as an image built for the D2 or with a D2 package</td></tr>
