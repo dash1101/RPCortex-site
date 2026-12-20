@@ -179,3 +179,13 @@ html.nd-js .nd-card.in { opacity: 1; transform: none; }
   .nd-specs .tbl tr:first-child td:first-child { border-top: 0; }
   .nd-specs .tbl td:nth-child(2) { border-top: 0; padding: 0 0 12px; }
 }
+
+/* the companion app: copy beside the device-and-phone drawing */
+.nd-companion { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 4vw, 48px); align-items: center; }
+.nd-comp-copy h2 { margin-bottom: 14px; }
+.nd-comp-copy p { color: var(--dim); }
+.nd-comp-copy .nd-aside { font: 400 12.5px/1.6 var(--mono); color: var(--faint); }
+.nd-comp-fig { margin: 0; padding: 12px 12px 8px; border-radius: 18px; background: var(--glass-solid); border: 1px solid var(--glass-line); }
+.nd-comp-fig figcaption { font: 500 12px/1.4 var(--mono); color: var(--faint); padding: 8px 2px 2px; }
+@media (max-width: 900px) { .nd-companion { grid-template-columns: minmax(0, 1fr); } }
+.nd-tm p { font: 400 12px/1.6 var(--mono); color: var(--faint); margin: 0; padding-bottom: 8px; }

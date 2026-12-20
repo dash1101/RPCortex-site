@@ -1,7 +1,7 @@
 /* The Nova D2 page. As each chapter reaches the middle of the screen, the drawing lights that
    chapter's parts, switches the screen to the matching app, and the spec list below it fills in.
-   The first time the drawing comes into view the device puts itself together; Replay goes back to
-   the start and does it again. With reduced motion nothing moves, the highlights still change. */
+   The first time the drawing comes into view the device puts itself together; Replay does that
+   again without scrolling, and reruns the chapter on screen. With reduced motion nothing moves, the highlights still change. */
 (function () {
   var tour = document.querySelector('.nd-tour');
   if (!tour || !('IntersectionObserver' in window)) return;
@@ -96,9 +96,10 @@
 
   var replay = stage.querySelector('.nd-replay');
   if (replay) replay.addEventListener('click', function () {
-    tour.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+    // in place: the page stays where it is, the chapter on screen runs again
+    var ch = current || chapters[0];
     current = null;
-    show(chapters[0]);
+    show(ch);
     assemble();
   });
 
