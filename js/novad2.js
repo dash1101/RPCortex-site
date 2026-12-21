@@ -1,4 +1,4 @@
-/* The Nova D2 page. As each chapter reaches the middle of the screen, the drawing lights that
+/* The Phylax D2 page. As each chapter reaches the middle of the screen, the drawing lights that
    chapter's parts, switches the screen to the matching app, and the spec list below it fills in.
    The first time the drawing comes into view the device puts itself together; Replay does that
    again without scrolling, and reruns the chapter on screen. With reduced motion nothing moves, the highlights still change. */

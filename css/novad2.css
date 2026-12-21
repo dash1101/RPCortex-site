@@ -1,4 +1,4 @@
-/* The Nova D2 page: the opening picture, then a sticky drawing of the device that js/novad2.js
+/* The Phylax D2 page: the opening picture, then a sticky drawing of the device that js/novad2.js
    steps through as each chapter reaches the middle of the screen. Everything here is prefixed
    nd- so it cannot collide with ds.css or rpc.css (both style .knob, .bar, .chip, .card, .screen).
 
@@ -84,7 +84,7 @@
 html.nd-js .nd-card { opacity: 0; transform: translateY(40px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.1,1), border-color .35s; }
 html.nd-js .nd-card.in { opacity: 1; transform: none; }
 
-/* the progress rail at the left edge, as on the NovaLabs D2 page */
+/* the progress rail at the left edge, as on the D2 page on phylaxlabs.app */
 .nd-rail { position: fixed; left: max(12px, env(safe-area-inset-left, 0px)); top: 50%; transform: translate(-8px, -50%); z-index: 15; opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; }
 .nd-rail.show { opacity: 1; pointer-events: auto; transform: translate(0, -50%); }
 .nd-rail ol { list-style: none; margin: 0; padding: 10px 8px; display: grid; gap: 2px; border-radius: 14px; background: rgba(14,16,21,.55); border: 1px solid rgba(255,255,255,.07); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }

@@ -1,6 +1,6 @@
-# Nova design system
+# Phylax design system
 
-The stylesheet, fonts and menu script shared by novalabs.app and rpc.novalabs.app.
+The stylesheet, fonts and menu script shared by phylaxlabs.app and rpc.phylaxlabs.app.
 
 | File | What |
 |---|---|
@@ -29,7 +29,7 @@ A site changes its own look only through its own small stylesheet loaded after `
 - Dark only. The brand is the night sky.
 - One accent per site. Colour that means status (done, partial, next) is separate from it.
 - Glass (blur) on the nav bar in `ds.css`. A site may add frosted cards in its own stylesheet
-  (novalabs.app does, in `nova.css`), kept opaque enough that text never loses contrast, with a
+  (phylaxlabs.app does, in `nova.css`), kept opaque enough that text never loses contrast, with a
   solid fallback where `backdrop-filter` is missing.
 - The sky is gradients on `body::before` and `::after`, never extra elements, and it is still under reduced motion.
 - The page colour is set on `html` only. A background on `body` paints over the sky (it sits at

@@ -1,6 +1,6 @@
-/* Nova design system
+/* Phylax design system
    ------------------------------------------------------------------------
-   One stylesheet shared by novalabs.app and rpc.novalabs.app. Each site keeps
+   One stylesheet shared by phylaxlabs.app and rpc.phylaxlabs.app. Each site keeps
    an identical copy of this folder (see README.md) and changes one thing: the
    accent token, in its own small stylesheet loaded after this one.
 

@@ -1,4 +1,4 @@
-# Working on rpc.novalabs.app
+# Working on rpc.phylaxlabs.app
 
 The site is static and is served from this repository as it stands, so **a push to `main` is a
 deployment**. Pages are generated from sources in `site/`; the generated `.html` files are committed
@@ -48,7 +48,7 @@ To change which boards show as run on hardware, edit `releases/boards.json` in t
 | Which documentation versions exist, and their order | `site/data/docs.json`, and a body in `site/docs/` |
 | The nav, the footer, a one-line notice on every page | `site/data/site.json` (`status.text`; empty hides it) |
 | Releases older than the OS repository's history | `data/legacy.json` |
-| Look and feel | `ds/` (shared with novalabs.app, see `ds/README.md`) and `css/rpc.css` |
+| Look and feel | `ds/` (shared with phylaxlabs.app, see `ds/README.md`) and `css/rpc.css` |
 | RPC Studio, the browser tool | nothing here: `web/` in the rpcortex-studio repository, then `tools/sync-studio.sh` |
 
 ## Carried pages

@@ -1,12 +1,12 @@
-/* rpc.novalabs.app: the shared design system plus what only this site has.
+/* rpc.phylaxlabs.app: the shared design system plus what only this site has.
    The accent, the stripes and every colour come from ds/ds.css so the two sites match; what is
    here is layout for pages the other site does not have.
 
    The one exception is the three stripes: they echo each brand's own mark, so on this site they
-   are the RPCortex wordmark's colours (blue, violet, magenta) and on novalabs.app the Nova mark's. */
+   are the RPCortex wordmark's colours (blue, violet, magenta) and on phylaxlabs.app the Phylax mark's. */
 .stripes i:nth-child(1) { background: #0066ff; } .stripes i:nth-child(2) { background: #6a00ff; } .stripes i:nth-child(3) { background: #c800ff; }
 
-/* ---- neutral graphite with blue accents, as on novalabs.app (kept in step by hand) ---- */
+/* ---- neutral graphite with blue accents, as on phylaxlabs.app (kept in step by hand) ---- */
 :root {
   --ink-0: #07080a;
   --ink-1: #0b0c0f;      /* page */
