@@ -99,5 +99,15 @@ class Releases(unittest.TestCase):
         page.close()
 
 
+    # ---- a patch on a release candidate: -rcN.M -------------------------------------
+    def test_a_dotted_rc_label_is_shown_whole_and_can_be_linked_to(self):
+        patch = dict(NEW, tag="v2.0.1210-rc2.1", display="v2.0.1210-rc2.1", version="2.0", build=1210)
+        page = self.open_page([patch, NEW])
+        ids = page.evaluate("""() => Array.from(document.querySelectorAll('#releaseList article.rel'))
+            .map(a => a.id).filter(i => i.startsWith('v2'))""")
+        self.assertEqual(ids, ["v2.0.1210-rc2.1", "v2.01-beta"])
+        self.assertTrue(page.evaluate("() => !!document.getElementById('v2.0.1210-rc2.1')"))
+        page.close()
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
