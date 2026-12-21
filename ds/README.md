@@ -5,7 +5,7 @@ The stylesheet, fonts and menu script shared by novalabs.app and rpc.novalabs.ap
 | File | What |
 |---|---|
 | `ds.css` | Tokens, the night-sky background, the nav, type, buttons, panels, tables, steps, release list, docs prose, footer |
-| `ds.js` | The mobile menu. Nothing else needs script |
+| `ds.js` | The mobile menu, and the one-time notice for visitors the old novalabs.app addresses send here with `?from=novalabs` (its wording is each site's `moved` entry in `site/data/site.json`, written into a `<template id="moved-t">` by the build). Nothing else needs script |
 | `fonts/` | Bricolage Grotesque, Instrument Sans and JetBrains Mono, latin subset, self-hosted (SIL Open Font License) |
 
 Both sites keep an identical copy of this folder. Fonts are served from the site itself because

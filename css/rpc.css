@@ -116,3 +116,25 @@ body::before {
 .tool-launch[data-tool-state="ready"] .tool-ready { display: grid; gap: 10px; justify-items: start; }
 .tool-launch[data-tool-state="pending"] .tool-pending { display: block; max-width: 74ch; }
 .tool-what { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+/* ---- the move notice: shown once to visitors the old rpc.novalabs.app address sent here (ds/ds.js).
+   The one place this site wears the Phylax colours: the mark's stripes and its deep red. ---- */
+.by-phylax { color: #f87171; }   /* 7:1 on the page */
+.moved { width: min(440px, calc(100vw - 32px)); max-width: none; padding: 0; border: 1px solid var(--line-hi); border-radius: 18px; color: var(--text);
+  background: var(--ink-2); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 30px 80px rgba(0,0,0,.55); overflow: hidden; }
+.moved::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, #38bdf8, #3b82f6 45%, #b91c1c 75%, #ef4444); }
+.moved::backdrop { background: rgba(5,6,8,.62); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.moved-in { position: relative; padding: 26px 26px 24px; }
+.moved-k { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font: 500 11.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #f87171; }
+.moved .stripes i:nth-child(1) { background: #38bdf8; } .moved .stripes i:nth-child(2) { background: #3b82f6; } .moved .stripes i:nth-child(3) { background: #ef4444; }
+.moved h2 { font-size: 1.5rem; margin: 0 40px 10px 0; }
+.moved p:not(.moved-k) { margin: 0 0 20px; color: var(--dim); }
+.moved-x { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; cursor: pointer;
+  color: var(--dim); background: rgba(255,255,255,.04); border: 1px solid var(--glass-line); }
+.moved-x:hover { color: var(--text); border-color: var(--line-hi); }
+@media (prefers-reduced-motion: no-preference) {
+  .moved[open] { animation: moved-in .32s cubic-bezier(.2, .7, .1, 1); }
+  .moved[open]::backdrop { animation: moved-fade .32s ease; }
+}
+@keyframes moved-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes moved-fade { from { opacity: 0; } to { opacity: 1; } }

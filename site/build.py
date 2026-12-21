@@ -177,6 +177,20 @@ class Site:
                 '<nav id="menu" class="menu" aria-label="Main">%s</nav></div></header>'
                 % (root, self.brand(root, "brand_image_sm"), links))
 
+    def moved(self):
+        """The notice for visitors the old domain redirected here (?from=novalabs); ds/ds.js shows it."""
+        m = self.site.get("moved")
+        if not m:
+            return ""
+        return ('<template id="moved-t"><dialog class="moved" aria-labelledby="moved-h" aria-describedby="moved-p">'
+                '<div class="moved-in"><button class="moved-x" type="button" data-close aria-label="Close" autofocus>'
+                '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>'
+                '<p class="moved-k"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>%s</p>'
+                '<h2 id="moved-h">%s</h2><p id="moved-p">%s</p>'
+                '<button class="btn btn-primary moved-ok" type="button" data-close>%s</button>'
+                '</div></dialog></template>'
+                % (m["kicker"], m["heading"], m["body"], m.get("button", "Got it")))
+
     def footer(self, root):
         links = ""
         for n in self.site["footer"]:
@@ -223,12 +237,12 @@ class Site:
                 '<link rel="preload" as="font" type="font/woff2" crossorigin href="%sds/fonts/BricolageGrotesque-latin.woff2">'
                 '<link rel="preload" as="font" type="font/woff2" crossorigin href="%sds/fonts/InstrumentSans-latin.woff2">'
                 '<link rel="stylesheet" href="%sds/ds.css"><link rel="stylesheet" href="%scss/rpc.css">%s%s'
-                '</head><body><a class="skip" href="#main">Skip to content</a>%s%s%s%s%s</body></html>\n'
+                '</head><body><a class="skip" href="#main">Skip to content</a>%s%s%s%s%s%s</body></html>\n'
                 % (html.escape(title), html.escape(meta.get("description", ""), quote=True), self.social,
                    html.escape(self.site.get("releases_base", ""), quote=True),
                    root, root, root, root, root, legacy, head_scripts,
                    self.statusbars(root), self.nav(meta.get("nav", ""), root), body,
-                   self.footer(root), scripts))
+                   self.footer(root), self.moved(), scripts))
 
     def roadmap(self):
         out = '<div class="road">'
