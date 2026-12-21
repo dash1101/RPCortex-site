@@ -118,15 +118,19 @@ body::before {
 .tool-what { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 
 /* ---- the move notice: shown once to visitors the old rpc.novalabs.app address sent here (ds/ds.js).
-   The one place this site wears the Phylax colours: the mark's stripes and its deep red. ---- */
+   The one place this site wears the Phylax colours: the mark's three red stripes and its red button. ---- */
 .by-phylax { color: #f87171; }   /* 7:1 on the page */
 .moved { width: min(440px, calc(100vw - 32px)); max-width: none; padding: 0; border: 1px solid var(--line-hi); border-radius: 18px; color: var(--text);
   background: var(--ink-2); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 30px 80px rgba(0,0,0,.55); overflow: hidden; }
-.moved::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, #38bdf8, #3b82f6 45%, #b91c1c 75%, #ef4444); }
+.moved::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, #fca5a5, #ef4444 50%, #b91c1c); }
 .moved::backdrop { background: rgba(5,6,8,.62); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 .moved-in { position: relative; padding: 26px 26px 24px; }
 .moved-k { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font: 500 11.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #f87171; }
-.moved .stripes i:nth-child(1) { background: #38bdf8; } .moved .stripes i:nth-child(2) { background: #3b82f6; } .moved .stripes i:nth-child(3) { background: #ef4444; }
+.moved .stripes i:nth-child(1) { background: #fca5a5; } .moved .stripes i:nth-child(2) { background: #ef4444; } .moved .stripes i:nth-child(3) { background: #b91c1c; }
+/* its button is Phylax red, like the buttons on phylaxlabs.app (white on #b91c1c 6.5:1, on #dc2626 4.8:1); the rest of this site keeps its own */
+.moved .btn-primary { background: #b91c1c; color: #fff; border-color: rgba(248,113,113,.35); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 8px 24px rgba(185,28,28,.32); }
+.moved .btn-primary:hover { background: #dc2626; color: #fff; }
+.moved .btn-primary:active { background: #991b1b; transform: none; }
 .moved h2 { font-size: 1.5rem; margin: 0 40px 10px 0; }
 .moved p:not(.moved-k) { margin: 0 0 20px; color: var(--dim); }
 .moved-x { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; cursor: pointer;
