@@ -114,7 +114,7 @@ ls; pwd; whoami</code></pre>
 ls /Core | sort | head 5</code></pre>
       <p>Commands can also be chained on exit status: <code>&amp;&amp;</code> runs the next command only if the previous one succeeded, <code>||</code> only if it failed. A command "fails" if it reported an error.</p>
       <pre><code>wifi connect && pkg update          # update only if WiFi connected
-ping novalabs.app || echo offline</code></pre>
+ping phylaxlabs.app || echo offline</code></pre>
 
       <h3>Heap management</h3>
       <p>The RP2040 has 264 KB of RAM. After loading several commands or running HTTPS requests, the heap may become fragmented: <code>gc.mem_free()</code> can show 90 KB free while a <code>MemoryError</code> still occurs, because no single contiguous block is large enough for a new allocation. Run <code>freeup</code> to compact the heap. The shell also automatically retries after a cache clear on <code>MemoryError</code>.</p>
@@ -380,7 +380,7 @@ update online --force          # reinstall even if already up to date</code></pr
         <li>Reboots automatically on success; shows "Now running RPCortex vX.Y.Z" at next login</li>
       </ul>
       <div class="note-box">
-        <strong>Browser update:</strong> You can also update from the browser at <a href="https://rpc.novalabs.app/update" target="_blank">rpc.novalabs.app/update</a>: no WiFi required on the device. The page transfers the archive over the serial connection.
+        <strong>Browser update:</strong> You can also update from the browser at <a href="https://rpc.phylaxlabs.app/update" target="_blank">rpc.phylaxlabs.app/update</a>: no WiFi required on the device. The page transfers the archive over the serial connection.
       </div>
 
       <h3>factoryreset</h3>
@@ -413,7 +413,7 @@ update reinstall /path/os.rpc  # stage a local .rpc, then wipe + install on boot
       <p>Use this when RPCortex is already installed but you want a <strong>completely fresh flash</strong> via the Web Installer: no full wipe required. After running <code>rawrepl</code>:</p>
       <ol>
         <li>The shell exits and the MicroPython REPL becomes active (<code>&gt;&gt;&gt;</code> prompt visible in your terminal).</li>
-        <li>Open <a href="install">rpc.novalabs.app/install</a> in Chrome or Edge.</li>
+        <li>Open <a href="install">rpc.phylaxlabs.app/install</a> in Chrome or Edge.</li>
         <li>Click <strong>Connect Device</strong> and flash normally.</li>
       </ol>
       <div class="note-box">

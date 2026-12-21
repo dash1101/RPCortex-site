@@ -6,23 +6,23 @@ scripts: js/spy.js
 ---
 <main>
 <section class="wrap page-head"><div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>Privacy</div><h1>Privacy policy</h1>
-<p class="lede">How RPCortex&rsquo;s software and this website handle your data. Last updated December 18, 2026.</p></section>
+<p class="lede">How RPCortex&rsquo;s software and this website handle your data. Last updated December 20, 2026.</p></section>
 <div class="wrap docs"><nav class="docs-nav" aria-label="On this page"><div class="tag">On this page</div>
-<a href="#summary">Summary</a><a href="#scope">Scope</a><a href="#website">This website</a><a href="#os">The RPCortex OS</a><a href="#device-data">Data on your device</a><a href="#network">Network features</a><a href="#not-collected">What we do not collect</a><a href="#security">Security</a><a href="#thirdparty">Third parties</a><a href="#v1">RPCortex v1</a><a href="#children">Children</a><a href="#changes">Changes</a><a href="#contact">Contact</a></nav>
+<a href="#summary">Summary</a><a href="#scope">Scope</a><a href="#website">This website</a><a href="#os">The RPCortex OS</a><a href="#device-data">Data on your device</a><a href="#network">Network features</a><a href="#not-collected">What is not collected</a><a href="#security">Security</a><a href="#thirdparty">Third parties</a><a href="#v1">RPCortex v1</a><a href="#children">Children</a><a href="#changes">Changes</a><a href="#contact">Contact</a></nav>
 <article class="docs-body prose">
 <h2 id="summary">Summary</h2>
-<p>RPCortex is software that runs on your own microcontroller. On its own it is offline: it collects no personal data and sends nothing to us. It contacts the internet only when you run something that needs to (an update check, the package manager, time sync, or an app you install) or, once it is on Wi-Fi, to fetch missing parts of the OS and set its clock, and then your device talks directly to the service involved. The data does not pass through us.</p>
+<p>RPCortex is software that runs on your own microcontroller. On its own it is offline: it collects no personal data and sends nothing to Phylax. It contacts the internet only when you run something that needs to (an update check, the package manager, time sync, or an app you install) or, once it is on Wi-Fi, to fetch missing parts of the OS and set its clock, and then your device talks directly to the service involved. The data does not pass through Phylax.</p>
 <p>This website uses <strong>no cookies, no analytics, no advertising and no tracking scripts</strong>, and loads no fonts or scripts from third parties.</p>
 
 <h2 id="scope">Scope</h2>
-<p>This policy covers this website (rpc.novalabs.app) and the RPCortex operating system you install on a Raspberry Pi Pico, Pico W, Pico 2, Pico 2 W or an ESP32-S3. It is published by dash1101, based in the United States. RPCortex is source-available software, &copy; 2026 dash1101, all rights reserved: the source is public to read and study, and reuse needs written permission (see the LICENSE on GitHub).</p>
+<p>This policy covers this website (rpc.phylaxlabs.app) and the RPCortex operating system you install on a Raspberry Pi Pico, Pico W, Pico 2, Pico 2 W or an ESP32-S3. It is published by dash1101, based in the United States. RPCortex is source-available software, &copy; 2026 dash1101, all rights reserved: the source is public to read and study, and reuse needs written permission (see the LICENSE on GitHub).</p>
 
 <h2 id="website">This website</h2>
 <ul>
 <li><strong>Hosting.</strong> The site is static files served by GitHub Pages. Like any host, GitHub may record routine request data such as your IP address and browser in its own logs; that is governed by GitHub&rsquo;s privacy statement.</li>
 <li><strong>Nothing stored in your browser.</strong> The site sets no cookies and uses no local storage. Fonts and scripts are served from this site.</li>
 <li><strong>Release information.</strong> The release bar, the Releases page, the Get page and the home page read the release list and the firmware images from GitHub (<code>raw.githubusercontent.com</code>) in your browser. Nothing about you is sent beyond a normal web request.</li>
-<li><strong>Browser installer, web installer and package browser.</strong> They use your browser&rsquo;s WebUSB or Web Serial to talk to a board you plug in yourself. That conversation is between your browser and your board; firmware and package files are sent to the device locally and are not sent to us. The package browser fetches the package index and files from GitHub.</li>
+<li><strong>Browser installer, web installer and package browser.</strong> They use your browser&rsquo;s WebUSB or Web Serial to talk to a board you plug in yourself. That conversation is between your browser and your board; firmware and package files are sent to the device locally and are not sent to Phylax. The package browser fetches the package index and files from GitHub.</li>
 <li><strong>Links out.</strong> Pages link to GitHub, Discord and similar services, which have their own policies.</li>
 </ul>
 
@@ -30,7 +30,7 @@ scripts: js/spy.js
 <p>The operating system runs entirely on your device and is offline until you use a network feature. It contains no telemetry and does not report back to anyone.</p>
 
 <h2 id="device-data">Data on your device</h2>
-<p>RPCortex keeps the following on the device&rsquo;s own flash, and none of it is sent to us:</p>
+<p>RPCortex keeps the following on the device&rsquo;s own flash, and none of it is sent to Phylax:</p>
 <ul>
 <li><strong>Accounts.</strong> Usernames and salted SHA-256 password hashes (<code>/os/users.cfg</code>). Passwords are not stored in a reversible form.</li>
 <li><strong>Saved Wi-Fi networks.</strong> The password is sealed under a key unique to the device (<code>/os/device.key</code>) before it is written to the settings file, so a copy of that file, a backup or a support dump does not hand it over. The key is left out of backups. This protects a copy of the file, not the board: there is no secure element, so someone holding the whole flash can recover the password. Treat the board like a key.</li>
@@ -53,12 +53,12 @@ scripts: js/spy.js
 <li><strong>Bluetooth and other radios</strong> are used only when you run a command that uses them.</li>
 </ul>
 
-<h2 id="not-collected">What we do not collect</h2>
+<h2 id="not-collected">What is not collected</h2>
 <ul>
 <li>No analytics, telemetry or usage tracking.</li>
-<li>No accounts on our servers: accounts exist only on your device.</li>
+<li>No accounts on any Phylax server: accounts exist only on your device.</li>
 <li>No advertising and no ad or tracking networks.</li>
-<li>We do not sell, rent or share personal data, because we do not collect it.</li>
+<li>Phylax does not sell, rent or share personal data, because it does not collect any.</li>
 </ul>
 
 <h2 id="security">Security</h2>
@@ -70,18 +70,18 @@ scripts: js/spy.js
 </ul>
 
 <h2 id="thirdparty">Third parties</h2>
-<p>Depending on what you use, your device or browser may contact GitHub and GitHub Pages (hosting, firmware images, packages), public NTP servers, DuckDuckGo and Wikipedia (<code>comet</code>), Anthropic (<code>comet ask</code>) and Tailscale or your Headscale server (<code>tailnet</code>). We are not responsible for their practices; read their policies.</p>
+<p>Depending on what you use, your device or browser may contact GitHub and GitHub Pages (hosting, firmware images, packages), public NTP servers, DuckDuckGo and Wikipedia (<code>comet</code>), Anthropic (<code>comet ask</code>) and Tailscale or your Headscale server (<code>tailnet</code>). Phylax is not responsible for their practices; read their policies.</p>
 
 <h2 id="v1">RPCortex v1</h2>
 <p>The older MicroPython release behaves the same way with two differences worth knowing: it stores saved Wi-Fi passwords in plaintext on the device (<code>/Vela/Registry/networks.cfg</code>), and its update host is this site rather than GitHub.</p>
 
 <h2 id="children">Children</h2>
-<p>RPCortex is a maker and developer tool and is not directed at children under 13. We do not knowingly collect information from children.</p>
+<p>RPCortex is a maker and developer tool and is not directed at children under 13. Phylax does not knowingly collect information from children.</p>
 
 <h2 id="changes">Changes</h2>
 <p>If this policy changes, the date at the top changes with it. Material changes are noted on this page.</p>
 
 <h2 id="contact">Contact</h2>
-<p>Questions about privacy can go to <a href="https://github.com/dash1101/RPCortex/issues" target="_blank" rel="noopener">GitHub Issues</a> or to <a href="mailto:support@novalabs.app">support@novalabs.app</a> (dash1101, United States).</p>
+<p>Questions about privacy can go to <a href="https://github.com/dash1101/RPCortex/issues" target="_blank" rel="noopener">GitHub Issues</a> or to <a href="mailto:support@phylaxlabs.app">support@phylaxlabs.app</a> (dash1101, United States).</p>
 </article></div>
 </main>

@@ -10,7 +10,7 @@
    "summary": "The 1.0 milestone: true multitasking. The shell is async by default, with background services running beside it. The latest stable release, and the last MicroPython one.",
    "notes_page": "release-vela.html",
    "url": "https://github.com/dash1101/RPCortex-OS/releases/tag/v1.0.0",
-   "rpc": "https://rpc.novalabs.app/releases/download/v1.0.0/RPC-Vela-v1.0.rpc"
+   "rpc": "https://rpc.phylaxlabs.app/releases/download/v1.0.0/RPC-Vela-v1.0.rpc"
   },
   {
    "tag": "RPC-b91",

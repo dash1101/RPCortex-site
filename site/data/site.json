@@ -41,13 +41,13 @@
     }
   ],
   "external": {
-    "label": "NovaLabs &#8599;",
-    "href": "https://novalabs.app"
+    "label": "Phylax &#8599;",
+    "href": "https://phylaxlabs.app"
   },
   "footer": [
     {
-      "label": "NovaLabs",
-      "href": "https://novalabs.app"
+      "label": "Phylax",
+      "href": "https://phylaxlabs.app"
     },
     {
       "label": "GitHub",
@@ -71,6 +71,6 @@
     }
   ],
   "copyright": "Built by dash1101 &middot; &copy; 2026 &middot; all rights reserved",
-  "url": "https://rpc.novalabs.app/",
+  "url": "https://rpc.phylaxlabs.app/",
   "brand_image_sm": "img/rpcortex-wordmark-sm.png"
 }

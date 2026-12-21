@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build rpc.novalabs.app from its sources.
+"""Build rpc.phylaxlabs.app from its sources.
 
     python3 site/build.py                  write the site into the repository root
     python3 site/build.py --out DIR        write a complete copy into DIR (for a preview)
@@ -382,7 +382,7 @@ def check(out_dir, written):
 def ds_drift():
     """Warn when ds/ differs from the other site's copy; the two are meant to be identical."""
     import hashlib
-    mine, theirs = os.path.join(ROOT, "ds"), os.path.join(os.path.dirname(ROOT), "NovaLabs", "ds")
+    mine, theirs = os.path.join(ROOT, "ds"), os.path.join(os.path.dirname(ROOT), "Phylax", "ds")
     if not os.path.isdir(theirs):
         return []
     out = []

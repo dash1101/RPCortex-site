@@ -738,7 +738,7 @@ swap test [KB]             # write a block through it and read it back</code></p
         </tbody>
       </table>
       <p>The keyboard is present but idle at boot, and it is exclusive with the USB drive, so the
-         console is never dropped. Nova D1, a package suite for a small handheld, is built on all of this.</p>
+         console is never dropped. Phylax D1, a package suite for a small handheld, is built on all of this.</p>
 
       <!-- USB DRIVE -->
       <h2 id="usb-drive">USB Drive</h2>
@@ -1114,9 +1114,9 @@ update rollback --forget  # delete it and free the space</code></pre>
         <li><strong>The Pico W is tight.</strong> With an SSH session open, 28 KB of memory is left in
             one piece, so a large package does not load beside it, and WebAssembly apps do not run on it. The image
             without Bluetooth has 14 KB more.</li>
-        <li><strong>Nova D1 and the tailnet node together fill a Pico 2 W.</strong> Both run, but with about 47 KB
+        <li><strong>Phylax D1 and the tailnet node together fill a Pico 2 W.</strong> Both run, but with about 47 KB
             free there is not always room for a third package that starts a task, for <code>update check</code>, or
-            for another SSH login. Stopping Nova D1 frees enough.</li>
+            for another SSH login. Stopping Phylax D1 frees enough.</li>
         <li><strong>SSH logins can fail under load.</strong> Under a login every few minutes for eight hours,
             a few were reset and, on the Pico W and Pico 2 W, some were refused. The board never reset, and the next
             login worked.</li>
@@ -1128,7 +1128,7 @@ update rollback --forget  # delete it and free the space</code></pre>
         <li><strong>Cooperative scheduling.</strong> A task that never yields is asked to stop after 3 seconds and
             ended after 6, which costs that command and not the board, but firmware that never yields still needs
             a reset.</li>
-        <li><strong>Moved to v2.1:</strong> the display on a real panel (with Nova D1), the tailnet node's
+        <li><strong>Moved to v2.1:</strong> the display on a real panel (with Phylax D1), the tailnet node's
             exit nodes and subnet routes, and native packages on the ESP32-S3. MagicDNS is in tailnet 0.3 and
             needs the firmware after v2.0.1134-rc2.</li>
       </ul>
