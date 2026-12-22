@@ -195,6 +195,19 @@ class Picoboot(unittest.TestCase):
                         b64=__import__("base64").b64encode(img).decode())
         self.assertIn("nothing for this chip", r)
 
+    def test_an_image_with_a_partition_table_is_absolute_and_taken_whole(self):
+        table = struct.pack("<I", 0xFFFFDED3) + b"\x42" * 252
+        data = [(0x10000000, table)] + [(0x10002000 + o, bytes([o >> 8 & 0xFF]) * 256) for o in range(0, 4096, 256)]
+        img = uf2(data, 0xE48BFF57, extra_abs=False)
+        r = self.flash(img, 0x000F)
+        self.assertIsNone(r["error"])
+        self.assertTrue(r["res"]["verified"])
+        self.assertEqual((r["blocks"], r["skipped"]), (17, 0))
+        # and never for the other chip
+        r = self.run_js("try { P.parseUF2(Uint8Array.from(atob(a.b64), c => c.charCodeAt(0)), P.FAMILY.RP2040); return 'accepted'; } catch (e) { return e.message; }",
+                        b64=__import__("base64").b64encode(img).decode())
+        self.assertIn("nothing for this chip", r)
+
     def test_frame_layout(self):
         r = self.run_js("""
           const f = P.frame(7, P.CMD.ERASE, [0x10001000, 0x2000], 0), x = P.frame(8, P.CMD.EXCLUSIVE, [1], 0);
@@ -307,7 +320,7 @@ class Picoboot(unittest.TestCase):
             expect = {}
             for o in range(0, len(img), 512):
                 flags, addr, size, _, _, famid = struct.unpack("<IIIIII", img[o + 8:o + 32])
-                if famid == (0xE48BFF59 if fam == "RP2350" else 0xE48BFF56):
+                if famid in ((0xE48BFF59, 0xE48BFF57) if fam == "RP2350" else (0xE48BFF56,)):
                     expect[addr] = img[o + 32:o + 32 + size]
             lo = min(expect)
             for addr, data in list(expect.items())[::37]:

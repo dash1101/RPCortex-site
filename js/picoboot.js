@@ -31,9 +31,12 @@
   var IF_RESET = 0x41, IF_STATUS = 0x42;
   var VID = 0x2e8a;
   var PID = { 0x0003: 'RP2040', 0x000f: 'RP2350' };
-  // UF2 family ids. A block of any other family (the RP2350 images carry an "absolute"
-  // block at 0x10ffff00 that is not meant to be written) is skipped.
+  // UF2 family ids. A block of any other family is skipped: older RP2350 images carry one
+  // "absolute" block at 0x10ffff00 that is not meant to be written. Images with a partition table
+  // (both RP2350 boards, for the A/B firmware) are absolute from end to end instead: the first
+  // block is the table, at the start of flash, which only an RP2350 has. Those are taken whole.
   var FAMILY = { RP2040: 0xe48bff56, RP2350: 0xe48bff59 };
+  var ABSOLUTE = 0xe48bff57, TABLE_START = 0xffffded3;
   var SECTOR = 4096, PAGE = 256, FLASH_BASE = 0x10000000, FLASH_MAX = 0x10000000 + 16 * 1024 * 1024;
   var STATUS = ['ok', 'unknown command', 'invalid command length', 'invalid transfer length', 'invalid address',
     'bad alignment', 'interleaved write', 'rebooting', 'unknown error', 'invalid state', 'not permitted',
@@ -47,6 +50,8 @@
     var dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
     if (bytes.byteLength % 512) throw new Error('This is not a UF2 file (its length is not a multiple of 512).');
     var blocks = [], skipped = 0;
+    if (family === FAMILY.RP2350 && bytes.byteLength >= 512 && dv.getUint32(28, true) === ABSOLUTE &&
+        dv.getUint32(12, true) === FLASH_BASE && dv.getUint32(32, true) === TABLE_START) family = ABSOLUTE;
     for (var o = 0; o < bytes.byteLength; o += 512) {
       if (dv.getUint32(o, true) !== 0x0a324655 || dv.getUint32(o + 4, true) !== 0x9e5d5157 ||
           dv.getUint32(o + 508, true) !== 0x0ab16f30) throw new Error('Block ' + (o / 512) + ' is not a UF2 block.');
