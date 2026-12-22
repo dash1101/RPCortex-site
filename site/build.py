@@ -308,6 +308,20 @@ class Site:
                                            inner, "../"))
 
 
+MOVED_PAGE = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>This page moved</title><meta name="robots" content="noindex">'
+              '<link rel="canonical" href="%s"><meta http-equiv="refresh" content="0; url=%s"><script>location.replace(%s+location.hash)</script></head>'
+              '<body><p>This page moved to <a href="%s">%s</a>.</p></body></html>\n')
+
+
+def write_moved(site, out_dir):
+    """A small page at each old address in site.json's "redirects", sending visitors to the new one."""
+    for old, new in site.get("redirects", {}).items():
+        url = site["url"] + new
+        os.makedirs(os.path.dirname(os.path.join(out_dir, old)) or out_dir, exist_ok=True)
+        with open(os.path.join(out_dir, old), "w", encoding="utf-8") as f:
+            f.write(MOVED_PAGE % (url, url, json.dumps(url), url, url))
+
+
 def build(out_dir, status=None, releases_base=None):
     s = Site(status, releases_base)
     written = []
@@ -353,6 +367,7 @@ def build(out_dir, status=None, releases_base=None):
                 % "".join("  <url><loc>%s</loc></url>\n" % u for u in sorted(urls)))
     with open(os.path.join(out_dir, "robots.txt"), "w", encoding="utf-8") as f:
         f.write("User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n" % base)
+    write_moved(s.site, out_dir)
     return written
 
 

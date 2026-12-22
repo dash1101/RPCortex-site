@@ -86,5 +86,8 @@
     "heading": "A new address",
     "body": "rpc.novalabs.app is now rpc.phylaxlabs.app. RPCortex itself has not changed; older boards keep updating.",
     "button": "Got it"
+  },
+  "redirects": {
+    "nova-d2.html": "phylax-d2"
   }
 }

@@ -11,8 +11,8 @@
   <url><loc>https://rpc.phylaxlabs.app/flash</loc></url>
   <url><loc>https://rpc.phylaxlabs.app/get</loc></url>
   <url><loc>https://rpc.phylaxlabs.app/install</loc></url>
-  <url><loc>https://rpc.phylaxlabs.app/nova-d2</loc></url>
   <url><loc>https://rpc.phylaxlabs.app/packages</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/phylax-d2</loc></url>
   <url><loc>https://rpc.phylaxlabs.app/privacy</loc></url>
   <url><loc>https://rpc.phylaxlabs.app/release</loc></url>
   <url><loc>https://rpc.phylaxlabs.app/release-vela</loc></url>
