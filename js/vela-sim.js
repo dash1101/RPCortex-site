@@ -63,7 +63,7 @@
     return;
   }
   if (typeof Terminal !== 'function') {
-    fail('The terminal could not be loaded (it comes from cdnjs.cloudflare.com). Check the connection and reload.');
+    fail('The terminal could not be loaded. Check the connection and reload.');
     return;
   }
 

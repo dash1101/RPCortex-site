@@ -206,7 +206,7 @@ class Site:
                                              else "%s | %s" % (meta["title"], self.site["name"]))
         head_scripts = "".join('<script src="%s"></script>' % s for s in
                                filter(None, [x.strip() for x in meta.get("head_scripts", "").split(",")]))
-        scripts = '<script src="%sds/ds.js"></script>' % root
+        scripts = '<script src="%sds/ds.js"></script><script src="%sjs/count.js" defer></script>' % (root, root)
         if self.site.get("release_bar") or meta.get("needs_releases"):
             scripts += '<script src="%sjs/releases.js"></script>' % root
         for s in filter(None, [x.strip() for x in meta.get("scripts", "").split(",")]):
