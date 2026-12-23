@@ -1,0 +1,2813 @@
+{
+ "release": "v2.0.1217-rc2.1",
+ "studio": "v1.8.0",
+ "topics": [
+  [
+   "f",
+   "files",
+   "Files and text"
+  ],
+  [
+   "m",
+   "memory",
+   "Memory"
+  ],
+  [
+   "s",
+   "system",
+   "System"
+  ],
+  [
+   "t",
+   "tasks",
+   "Tasks and automation"
+  ],
+  [
+   "n",
+   "network",
+   "Network and web"
+  ],
+  [
+   "p",
+   "packages",
+   "Packages"
+  ],
+  [
+   "u",
+   "users",
+   "Users and security"
+  ],
+  [
+   "d",
+   "devices",
+   "Devices and hardware"
+  ],
+  [
+   "r",
+   "recovery",
+   "Diagnostics and recovery"
+  ],
+  [
+   "h",
+   "shell",
+   "The shell"
+  ],
+  [
+   "a",
+   "apps",
+   "Apps"
+  ]
+ ],
+ "commands": [
+  {
+   "name": "ls",
+   "topic": "f",
+   "about": "",
+   "usage": [
+    [
+     "ls [path]"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "tree",
+    "du",
+    "cd"
+   ],
+   "help": "list a directory",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "cd",
+   "topic": "f",
+   "about": "",
+   "usage": [
+    [
+     "cd [path]",
+     "with no path, your home folder"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "pwd",
+    "ls"
+   ],
+   "help": "change directory",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "pwd",
+   "topic": "f",
+   "about": "",
+   "usage": [],
+   "examples": [],
+   "see": [
+    "cd"
+   ],
+   "help": "print the working directory",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "cat",
+   "topic": "f",
+   "about": "",
+   "usage": [
+    [
+     "cat <file> [file...]"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "head",
+    "tail",
+    "edit",
+    "hex"
+   ],
+   "help": "print a file",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "mkdir",
+   "topic": "f",
+   "about": "",
+   "usage": [
+    [
+     "mkdir <dir>"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "rm",
+    "ls"
+   ],
+   "help": "make a directory",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "rm",
+   "topic": "f",
+   "about": "There is no undo and no bin.",
+   "usage": [
+    [
+     "rm <path>...",
+     "files, or an empty folder"
+    ],
+    [
+     "rm -r <dir>",
+     "a folder and everything in it"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "mv",
+    "ls"
+   ],
+   "help": "remove files; -r for a whole directory",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "mv",
+   "topic": "f",
+   "about": "",
+   "usage": [
+    [
+     "mv <from> <to>"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "cp",
+    "rename"
+   ],
+   "help": "move a file",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "cp",
+   "topic": "f",
+   "about": "",
+   "usage": [
+    [
+     "cp <from> <to>"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "mv"
+   ],
+   "help": "copy a file",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "rename",
+   "topic": "f",
+   "about": "",
+   "usage": [
+    [
+     "rename <path> <new name>",
+     "in the same folder"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "mv"
+   ],
+   "help": "rename in place",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "touch",
+   "topic": "f",
+   "about": "",
+   "usage": [
+    [
+     "touch <file>"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "edit"
+   ],
+   "help": "create an empty file",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "tree",
+   "topic": "f",
+   "about": "",
+   "usage": [
+    [
+     "tree [path]"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "ls",
+    "du"
+   ],
+   "help": "recursive listing",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "df",
+   "topic": "f",
+   "about": "",
+   "usage": [],
+   "examples": [],
+   "see": [
+    "du",
+    "sd"
+   ],
+   "help": "filesystem usage",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "du",
+   "topic": "f",
+   "about": "",
+   "usage": [
+    [
+     "du [path]"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "df"
+   ],
+   "help": "size of a path",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "edit",
+   "topic": "f",
+   "about": "A full-screen editor. nano, vi and vim open the same one.",
+   "usage": [
+    [
+     "edit <file>"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "cat",
+    "touch"
+   ],
+   "help": "edit a text file",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "nano",
+   "topic": "f",
+   "about": "",
+   "usage": [
+    [
+     "nano <file>"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "edit"
+   ],
+   "help": "edit a text file",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "vi",
+   "topic": "f",
+   "about": "",
+   "usage": [
+    [
+     "vi <file>"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "edit"
+   ],
+   "help": "edit a text file",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "vim",
+   "topic": "f",
+   "about": "",
+   "usage": [
+    [
+     "vim <file>"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "edit"
+   ],
+   "help": "edit a text file",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "grep",
+   "topic": "f",
+   "about": "Plain text, not a pattern: every line that contains it, with its line number.",
+   "usage": [
+    [
+     "grep <text> <file>"
+    ],
+    [
+     "ls | grep <text>",
+     "from a pipe"
+    ]
+   ],
+   "examples": [
+    [
+     "logdump | grep error"
+    ]
+   ],
+   "see": [
+    "find",
+    "wc"
+   ],
+   "help": "search a file for a pattern",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "wc",
+   "topic": "f",
+   "about": "",
+   "usage": [
+    [
+     "wc [-l] [-w] [-c] <file>..."
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "grep"
+   ],
+   "help": "count lines, words and bytes",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "head",
+   "topic": "f",
+   "about": "",
+   "usage": [
+    [
+     "head <file> [n]",
+     "the first n lines (10)"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "tail",
+    "cat"
+   ],
+   "help": "first lines of a file",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "tail",
+   "topic": "f",
+   "about": "",
+   "usage": [
+    [
+     "tail <file> [n]",
+     "the last n lines (10)"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "head",
+    "cat"
+   ],
+   "help": "last lines of a file",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "find",
+   "topic": "f",
+   "about": "",
+   "usage": [
+    [
+     "find <text> [path]",
+     "names that contain it"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "grep",
+    "tree"
+   ],
+   "help": "find files by name",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "sort",
+   "topic": "f",
+   "about": "",
+   "usage": [
+    [
+     "sort <file>"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "uniq"
+   ],
+   "help": "sort a file's lines",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "uniq",
+   "topic": "f",
+   "about": "",
+   "usage": [
+    [
+     "uniq <file>"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "sort"
+   ],
+   "help": "drop repeated lines",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "hex",
+   "topic": "f",
+   "about": "",
+   "usage": [
+    [
+     "hex <file> [n]",
+     "the first n bytes (256)"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "cat"
+   ],
+   "help": "hexdump a file",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "basename",
+   "topic": "f",
+   "about": "",
+   "usage": [
+    [
+     "basename <path>"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "dirname"
+   ],
+   "help": "file name part of a path",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "dirname",
+   "topic": "f",
+   "about": "",
+   "usage": [
+    [
+     "dirname <path>"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "basename"
+   ],
+   "help": "directory part of a path",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "put",
+   "topic": "f",
+   "about": "How the computer tools send a file over the serial port: the bytes follow the command. From a computer, 'rpc put' does it for you.",
+   "usage": [
+    [
+     "put <name> <len> [sha256]"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "download"
+   ],
+   "help": "receive a file over the serial port",
+   "who": "admin",
+   "forms": false
+  },
+  {
+   "name": "download",
+   "topic": "f",
+   "about": "Shows the board to the computer as a USB drive. What is in /usb goes out; what is dropped on the drive comes into /usb. A key at the prompt ends it. On a Pico 2 or Pico 2 W the drive uses the other firmware partition, so it asks first when the previous firmware is kept there to roll back to.",
+   "usage": [
+    [
+     "download [file...] [-y]",
+     "-y: do not ask first (Pico 2, Pico 2 W)"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "put",
+    "sd"
+   ],
+   "help": "swap files with a computer over a USB drive",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "meminfo",
+   "topic": "m",
+   "about": "Free RAM, and the largest single block. A big allocation needs that block, so memory can be free and still too broken up to use.",
+   "usage": [
+    [
+     "meminfo [-v]",
+     "-v: the largest free blocks"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "freeup",
+    "swap",
+    "apps"
+   ],
+   "help": "RAM usage (-v: the largest free blocks)",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "swap",
+   "topic": "m",
+   "about": "Memory that does not fit in RAM, kept on the flash or a microSD card. With Swap.Auto on, when RAM runs short the OS writes idle memory (a background tab's screen and history) to /os/page by itself, and brings it back when it is used; never while a file is being downloaded, never below a floor of free storage, and within a flash wear budget. A package that asks for swap gets one. A swap file of your own (swap on) starts again at every boot; a card is the better home for one written a lot.",
+   "usage": [
+    [
+     "swap [status]",
+     "where it is, its size, how much is in use"
+    ],
+    [
+     "swap test [KB]",
+     "write a block through it and read it back"
+    ],
+    [
+     "swap auto",
+     "what Swap.Auto has paged out, and why not"
+    ],
+    [
+     "sudo swap auto on|off",
+     "Swap.Auto (on unless turned off)"
+    ],
+    [
+     "sudo swap on [path] [KB]",
+     "start a swap file: /swap and 256 KB unless given"
+    ],
+    [
+     "sudo swap off",
+     "stop it"
+    ]
+   ],
+   "examples": [
+    [
+     "swap",
+     "how it is doing"
+    ],
+    [
+     "sudo swap on",
+     "256 KB in /swap, on the flash"
+    ],
+    [
+     "sudo swap on /sd/swap.bin 4096",
+     "4 MB on a card"
+    ]
+   ],
+   "see": [
+    "meminfo",
+    "freeup",
+    "sd"
+   ],
+   "help": "a swap file for memory that does not fit in RAM",
+   "who": "user",
+   "forms": true
+  },
+  {
+   "name": "freeup",
+   "topic": "m",
+   "about": "Gives back the memory kept for packages and unloads the ones nobody is using; they load again when used.",
+   "usage": [],
+   "examples": [],
+   "see": [
+    "meminfo",
+    "apps"
+   ],
+   "help": "give back memory nothing is using",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "memfrag",
+   "topic": "m",
+   "about": "A test aid: shows what the OS does when memory is free but not in one piece.",
+   "usage": [
+    [
+     "memfrag <KB>",
+     "break the free heap into holes of about KB"
+    ],
+    [
+     "memfrag off",
+     "put it back"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "meminfo"
+   ],
+   "help": "fragment the heap on purpose, to test ('off' undoes)",
+   "who": "sudo",
+   "forms": false
+  },
+  {
+   "name": "sysinfo",
+   "topic": "s",
+   "about": "",
+   "usage": [],
+   "examples": [],
+   "see": [
+    "ver",
+    "fetch",
+    "features"
+   ],
+   "help": "system overview",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "ver",
+   "topic": "s",
+   "about": "",
+   "usage": [],
+   "examples": [],
+   "see": [
+    "sysinfo",
+    "update",
+    "features"
+   ],
+   "help": "version and board",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "uptime",
+   "topic": "s",
+   "about": "",
+   "usage": [],
+   "examples": [],
+   "see": [
+    "date"
+   ],
+   "help": "time since boot",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "date",
+   "topic": "s",
+   "about": "",
+   "usage": [
+    [
+     "date"
+    ],
+    [
+     "date set YYYY-MM-DD [HH:MM:SS]"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "ntp"
+   ],
+   "help": "show or set the date and time",
+   "who": "user",
+   "forms": true
+  },
+  {
+   "name": "env",
+   "topic": "s",
+   "about": "",
+   "usage": [
+    [
+     "env [section]"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "reg",
+    "settings"
+   ],
+   "help": "registry settings by section",
+   "who": "admin",
+   "forms": false
+  },
+  {
+   "name": "reg",
+   "topic": "s",
+   "about": "",
+   "usage": [
+    [
+     "reg",
+     "every setting"
+    ],
+    [
+     "reg get <key>"
+    ],
+    [
+     "reg set <key> <value>"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "env",
+    "settings",
+    "regreset"
+   ],
+   "help": "read or change one setting",
+   "who": "admin",
+   "forms": true
+  },
+  {
+   "name": "settings",
+   "topic": "s",
+   "about": "",
+   "usage": [],
+   "examples": [],
+   "see": [
+    "env",
+    "reg"
+   ],
+   "help": "change system settings in a panel",
+   "who": "admin",
+   "forms": false
+  },
+  {
+   "name": "pulse",
+   "topic": "s",
+   "about": "",
+   "usage": [
+    [
+     "pulse [status]"
+    ],
+    [
+     "pulse set <MHz>",
+     "until the next restart"
+    ],
+    [
+     "pulse boot <MHz> | on | off",
+     "at every boot"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "power"
+   ],
+   "help": "CPU clock management",
+   "who": "admin",
+   "forms": false
+  },
+  {
+   "name": "power",
+   "topic": "s",
+   "about": "",
+   "usage": [
+    [
+     "power status",
+     "clock, limits, last sleep"
+    ],
+    [
+     "power idle [on|off]",
+     "idle cores sleep (on) or spin"
+    ],
+    [
+     "power governor [off|auto|on]",
+     "lower the clock while quiet"
+    ],
+    [
+     "power sleep <ms>",
+     "sleep, keeping memory and state"
+    ],
+    [
+     "power sleep pin <gpio> [high|low]",
+     "until a pin changes"
+    ],
+    [
+     "power dormant <ms>",
+     "deeper; stops more clocks"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "pulse"
+   ],
+   "help": "sleep, and what the board draws",
+   "who": "admin",
+   "forms": false
+  },
+  {
+   "name": "reboot",
+   "topic": "s",
+   "about": "",
+   "usage": [],
+   "examples": [],
+   "see": [
+    "sreboot",
+    "safeboot",
+    "bootloader"
+   ],
+   "help": "restart the device",
+   "who": "admin",
+   "forms": false
+  },
+  {
+   "name": "sreboot",
+   "topic": "s",
+   "about": "",
+   "usage": [],
+   "examples": [],
+   "see": [
+    "reboot"
+   ],
+   "help": "restart without saving the clock first",
+   "who": "admin",
+   "forms": false
+  },
+  {
+   "name": "bootloader",
+   "topic": "s",
+   "about": "Restarts as a USB drive that takes a .uf2 file, as holding BOOTSEL does.",
+   "usage": [],
+   "examples": [],
+   "see": [
+    "update"
+   ],
+   "help": "reboot into USB flashing mode",
+   "who": "admin",
+   "forms": false
+  },
+  {
+   "name": "update",
+   "topic": "s",
+   "about": "System packages are commands of the OS kept out of the firmware: each release publishes them, and they install with it.",
+   "usage": [
+    [
+     "update check",
+     "is there a newer release"
+    ],
+    [
+     "update install",
+     "fetch, verify and apply it"
+    ],
+    [
+     "update install --force",
+     "reinstall the current version"
+    ],
+    [
+     "update install --unsigned",
+     "accept an unsigned release list"
+    ],
+    [
+     "update install --variant <name>",
+     "another image for this board"
+    ],
+    [
+     "update from-file <path> [--yes]",
+     "apply an image already here"
+    ],
+    [
+     "update rollback",
+     "what is kept to go back to"
+    ],
+    [
+     "update rollback --now",
+     "go back to it"
+    ],
+    [
+     "update channel [stable|rolling|default]",
+     "milestones only, or every build"
+    ],
+    [
+     "update system",
+     "the system packages: top, fetch, settings"
+    ],
+    [
+     "update system install [name] [--unsigned]",
+     "install this build's"
+    ]
+   ],
+   "examples": [
+    [
+     "update check"
+    ],
+    [
+     "sudo update install"
+    ],
+    [
+     "sudo update channel stable"
+    ],
+    [
+     "sudo update system install"
+    ]
+   ],
+   "see": [
+    "ver",
+    "features"
+   ],
+   "help": "check for and apply a firmware update",
+   "who": "admin",
+   "forms": true
+  },
+  {
+   "name": "display",
+   "topic": "s",
+   "about": "One display for every program: a driver package (oled) puts frames on its panel, and a program draws without knowing which panel it is. 'driver use display oled' chooses the driver.",
+   "usage": [
+    [
+     "display",
+     "the driver and what it shows"
+    ],
+    [
+     "display console on|off",
+     "the console on it"
+    ],
+    [
+     "display test | on | off"
+    ],
+    [
+     "display contrast <0-255> | invert on|off"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "driver"
+   ],
+   "help": "the display: which driver, the console on it, test",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "driver",
+   "topic": "s",
+   "about": "A driver is a package that serves a class of device (display, sensor, input, radio, storage); programs reach it through the firmware. scan reads the bus it is given and suggests drivers; it writes only an ID register's number where that is safe, and installs nothing.",
+   "usage": [
+    [
+     "driver [list] | info <name>"
+    ],
+    [
+     "sudo driver install|remove <name>"
+    ],
+    [
+     "sudo driver use <class> <name> [k=v]",
+     "now and at boot"
+    ],
+    [
+     "driver scan i2c <sda> <scl> [--id]",
+     "what is attached"
+    ]
+   ],
+   "examples": [
+    [
+     "driver scan i2c 4 5"
+    ],
+    [
+     "sudo driver install oled"
+    ],
+    [
+     "sudo driver use display oled kind=ssd1309"
+    ]
+   ],
+   "see": [
+    "display",
+    "pkg"
+   ],
+   "help": "drivers by class: list, install, use, and scan for hardware",
+   "who": "user",
+   "forms": true
+  },
+  {
+   "name": "features",
+   "topic": "s",
+   "about": "A feature is built into the firmware or left out, so adding one means another image. add and remove find the published image with that set (or the nearest with more), download and check it, and install it at the next reboot. Files and settings stay. Where none is published, it says how a computer builds one.",
+   "usage": [
+    [
+     "features",
+     "each feature, in or out, its flash and RAM"
+    ],
+    [
+     "features available",
+     "the release's images for this board"
+    ],
+    [
+     "sudo features add|remove <name>",
+     "at the next restart"
+    ],
+    [
+     "sudo features cancel"
+    ]
+   ],
+   "examples": [
+    [
+     "sudo features add btclassic"
+    ],
+    [
+     "sudo features remove bluetooth"
+    ],
+    [
+     "sudo reboot"
+    ]
+   ],
+   "see": [
+    "update",
+    "ver"
+   ],
+   "help": "what this image has, its sizes, and adding or removing them",
+   "who": "user",
+   "forms": true
+  },
+  {
+   "name": "tips",
+   "topic": "s",
+   "about": "",
+   "usage": [
+    [
+     "tips"
+    ],
+    [
+     "tips dismiss <id>"
+    ],
+    [
+     "tips reset"
+    ]
+   ],
+   "examples": [],
+   "see": [],
+   "help": "recommended actions for this device",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "iostat",
+   "topic": "s",
+   "about": "How busy the flash and the SD card were over the last second, and how much was read and written: the disk activity light. df says how full they are.",
+   "usage": [
+    [
+     "iostat",
+     "the last second"
+    ],
+    [
+     "iostat <secs>",
+     "again every secs, until Ctrl+C"
+    ],
+    [
+     "iostat -t [secs]",
+     "and the totals since boot"
+    ]
+   ],
+   "examples": [
+    [
+     "iostat 1"
+    ]
+   ],
+   "see": [
+    "df"
+   ],
+   "help": "How busy the flash and SD card are",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "ps",
+   "topic": "t",
+   "about": "",
+   "usage": [
+    [
+     "ps [-l]",
+     "-l: where each was started from"
+    ],
+    [
+     "ps -s [reset]",
+     "the longest a task held a core, and waited for one"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "kill",
+    "bg",
+    "time"
+   ],
+   "help": "list running tasks  (-l for paths)",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "top",
+   "topic": "t",
+   "about": "Memory (used, free, largest block, cached), the packages holding it, flash activity and the busiest tasks, redrawn in place. No full screen, so it runs where htop has no room.",
+   "usage": [
+    [
+     "top",
+     "every 2 s until Ctrl+C"
+    ],
+    [
+     "top <secs>",
+     "every secs"
+    ],
+    [
+     "top -n 1",
+     "once"
+    ]
+   ],
+   "examples": [
+    [
+     "top 5"
+    ]
+   ],
+   "see": [
+    "ps",
+    "meminfo",
+    "iostat"
+   ],
+   "help": "memory, packages, disk and the busiest tasks, kept up to date",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "bus",
+   "topic": "t",
+   "about": "Packages talk over the bus: small messages on named topics (gps/fix), copied into each subscriber's queue of eight. A pattern may end in /* to take everything under it. A message that is not text prints as hex.",
+   "usage": [
+    [
+     "bus",
+     "counters, and every subscription"
+    ],
+    [
+     "bus pub <topic> <text>",
+     "up to 64 bytes"
+    ],
+    [
+     "bus sub <pattern> [secs]",
+     "until Ctrl+C, or for secs"
+    ]
+   ],
+   "examples": [
+    [
+     "bus sub gps/*"
+    ]
+   ],
+   "see": [
+    "ps"
+   ],
+   "help": "The message bus: publish, listen, see who is subscribed",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "kill",
+   "topic": "t",
+   "about": "The task stops at its next yield point, where it is not part-way through a write. One that never yields cannot be stopped.",
+   "usage": [
+    [
+     "kill <pid> [pid...]"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "ps"
+   ],
+   "help": "stop a task",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "bg",
+   "topic": "t",
+   "about": "",
+   "usage": [
+    [
+     "bg <command> [args...]"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "ps",
+    "kill",
+    "service"
+   ],
+   "help": "run a command in the background",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "watch",
+   "topic": "t",
+   "about": "",
+   "usage": [
+    [
+     "watch [-n <secs>] <command>",
+     "until Ctrl+C"
+    ]
+   ],
+   "examples": [
+    [
+     "watch -n 5 meminfo"
+    ]
+   ],
+   "see": [
+    "task"
+   ],
+   "help": "run a command again and again",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "startup",
+   "topic": "t",
+   "about": "Commands run at every boot, in order.",
+   "usage": [
+    [
+     "startup [list]"
+    ],
+    [
+     "startup add <command>"
+    ],
+    [
+     "startup remove <n>"
+    ],
+    [
+     "startup clear | run"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "service",
+    "task"
+   ],
+   "help": "commands run at boot",
+   "who": "admin",
+   "forms": true
+  },
+  {
+   "name": "task",
+   "topic": "t",
+   "about": "",
+   "usage": [
+    [
+     "task [list]"
+    ],
+    [
+     "task add <secs> <command>",
+     "every secs seconds"
+    ],
+    [
+     "task remove <n> | clear"
+    ],
+    [
+     "task start | stop | reload"
+    ]
+   ],
+   "examples": [
+    [
+     "sudo task add 600 ntp sync"
+    ]
+   ],
+   "see": [
+    "startup",
+    "service",
+    "watch"
+   ],
+   "help": "commands run on a timer",
+   "who": "admin",
+   "forms": true
+  },
+  {
+   "name": "service",
+   "topic": "t",
+   "about": "Long-running commands started at boot. One that stops is started again.",
+   "usage": [
+    [
+     "service [list | status]"
+    ],
+    [
+     "service add <command>"
+    ],
+    [
+     "service remove <n> | clear | start"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "startup",
+    "bg"
+   ],
+   "help": "long-running background commands",
+   "who": "admin",
+   "forms": true
+  },
+  {
+   "name": "script",
+   "topic": "t",
+   "about": "Runs a file of shell commands, one per line. A path ending in .rps runs on its own too. Scripts also have set, if/else/end, while, capture and prompt; 'script' alone lists them.",
+   "usage": [
+    [
+     "script <file.rps>"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "run",
+    "startup"
+   ],
+   "help": "run a .rps script",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "sleep",
+   "topic": "t",
+   "about": "",
+   "usage": [
+    [
+     "sleep <seconds>"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "watch"
+   ],
+   "help": "wait some seconds",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "time",
+   "topic": "t",
+   "about": "",
+   "usage": [
+    [
+     "time <command>"
+    ],
+    [
+     "time -v <command>",
+     "and where the time went, step by step"
+    ]
+   ],
+   "examples": [
+    [
+     "time -v calc 1+1"
+    ]
+   ],
+   "see": [
+    "ps"
+   ],
+   "help": "how long a command takes",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "tabs",
+   "topic": "t",
+   "about": "Several shells in this terminal (the console or an SSH login), each with its own screen, and a bar of tabs with the time, CPU, memory, free space and disk activity. Ctrl+B c opens a tab, Ctrl+B x closes one, Alt+1..9 or Ctrl+B n and p switch, Ctrl+B d leaves. The wheel or Ctrl+B [ scrolls back through a tab's history (Tabs.Scrollback KB each).",
+   "usage": [
+    [
+     "tabs",
+     "then Ctrl+B ? lists the keys"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "ps"
+   ],
+   "help": "Several shells in this terminal, with a bar of tabs",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "wifi",
+   "topic": "n",
+   "about": "",
+   "usage": [
+    [
+     "wifi status",
+     "the connection"
+    ],
+    [
+     "wifi scan",
+     "nearby networks"
+    ],
+    [
+     "wifi connect [-s] [ssid]",
+     "join one; asks for the password"
+    ],
+    [
+     "wifi autoconnect [-s]",
+     "the strongest saved network"
+    ],
+    [
+     "wifi disconnect"
+    ],
+    [
+     "wifi list",
+     "saved networks"
+    ],
+    [
+     "wifi add <ssid>",
+     "save a network without joining"
+    ],
+    [
+     "wifi forget <ssid>",
+     "remove a saved network"
+    ],
+    [
+     "wifi auto on|off",
+     "rejoin a saved network at boot"
+    ],
+    [
+     "wifi on | off",
+     "the radio"
+    ],
+    [
+     "wifi power [mode]",
+     "power saving: auto, off, balanced, save"
+    ]
+   ],
+   "examples": [
+    [
+     "wifi scan"
+    ],
+    [
+     "wifi connect my home network"
+    ]
+   ],
+   "see": [
+    "net",
+    "network",
+    "radio"
+   ],
+   "help": "wireless status and connection",
+   "who": "admin",
+   "forms": false
+  },
+  {
+   "name": "net",
+   "topic": "n",
+   "about": "",
+   "usage": [
+    [
+     "net status",
+     "the connection"
+    ],
+    [
+     "net dhcp",
+     "take the address from the network"
+    ],
+    [
+     "net static <ip> <mask> <gw>",
+     "set it by hand"
+    ],
+    [
+     "net dns <server> [second]",
+     "which resolver to use"
+    ],
+    [
+     "net dns clear",
+     "go back to the network's own"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "wifi",
+    "ping",
+    "nslookup"
+   ],
+   "help": "addressing, DNS and connection detail",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "network",
+   "topic": "n",
+   "about": "",
+   "usage": [
+    [
+     "network [status]"
+    ],
+    [
+     "sudo network off",
+     "Wi-Fi, Bluetooth, SSH, the USB bridge"
+    ],
+    [
+     "sudo network on",
+     "only at the board's USB console"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "radio",
+    "wifi"
+   ],
+   "help": "switch every network off, or back on (status)",
+   "who": "admin",
+   "forms": true
+  },
+  {
+   "name": "radio",
+   "topic": "n",
+   "about": "Wi-Fi and Bluetooth only. 'network off' also stops SSH and the USB bridge.",
+   "usage": [
+    [
+     "radio [status]"
+    ],
+    [
+     "radio off",
+     "lock every radio, across restarts"
+    ],
+    [
+     "radio on",
+     "release it"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "network",
+    "wifi",
+    "bt"
+   ],
+   "help": "lock every radio off, or release it",
+   "who": "admin",
+   "forms": false
+  },
+  {
+   "name": "ping",
+   "topic": "n",
+   "about": "",
+   "usage": [
+    [
+     "ping <host> [count]"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "nslookup",
+    "net"
+   ],
+   "help": "does a host answer, and how fast",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "nslookup",
+   "topic": "n",
+   "about": "",
+   "usage": [
+    [
+     "nslookup <host>"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "ping",
+    "net"
+   ],
+   "help": "look up a name's address",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "ntp",
+   "topic": "n",
+   "about": "",
+   "usage": [
+    [
+     "ntp [sync]",
+     "set the clock"
+    ],
+    [
+     "ntp show",
+     "read the time, change nothing"
+    ],
+    [
+     "ntp server [host]",
+     "show or change it (pool.ntp.org)"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "date"
+   ],
+   "help": "sync the clock over NTP",
+   "who": "user",
+   "forms": true
+  },
+  {
+   "name": "lanscan",
+   "topic": "n",
+   "about": "",
+   "usage": [
+    [
+     "lanscan [-p <port>] [-n]",
+     "check another port than 22, or none"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "ssh",
+    "ping"
+   ],
+   "help": "devices on this network",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "ssh",
+   "topic": "n",
+   "about": "",
+   "usage": [
+    [
+     "ssh [-p <port>] [-T] user@host [command]"
+    ],
+    [
+     "ssh keygen | pubkey",
+     "this device's own key"
+    ],
+    [
+     "ssh server [status | fingerprint]"
+    ],
+    [
+     "sudo ssh server on | off | port <n> | rekey"
+    ]
+   ],
+   "examples": [
+    [
+     "sudo ssh server on"
+    ]
+   ],
+   "see": [
+    "lanscan",
+    "users"
+   ],
+   "help": "log in to another machine; 'ssh server' for this one",
+   "who": "user",
+   "forms": true
+  },
+  {
+   "name": "wget",
+   "topic": "n",
+   "about": "",
+   "usage": [
+    [
+     "wget <url> [file]"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "curl",
+    "runurl"
+   ],
+   "help": "download a file over HTTP",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "curl",
+   "topic": "n",
+   "about": "",
+   "usage": [
+    [
+     "curl <url> [-v] [-s] [-I] [-o <file>]"
+    ],
+    [
+     "curl <url> -X <method> -d <data> -H 'Name: value'"
+    ],
+    [
+     "curl <url> --timeout <secs>"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "wget"
+   ],
+   "help": "fetch a URL and print it (-I headers, -X, -d, -H)",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "runurl",
+   "topic": "n",
+   "about": "",
+   "usage": [
+    [
+     "runurl <url> [--keep] [-y]",
+     "--keep the file; -y: do not ask"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "wget",
+    "script"
+   ],
+   "help": "fetch a script and run it",
+   "who": "admin",
+   "forms": false
+  },
+  {
+   "name": "pkg",
+   "topic": "p",
+   "about": "A package can hold builds for several boards; only the one for this board's processor is installed. One that needs a newer RPCortex or a feature this image lacks is refused before downloading.",
+   "usage": [
+    [
+     "pkg update",
+     "refresh the package list"
+    ],
+    [
+     "pkg search [text]",
+     "what is available"
+    ],
+    [
+     "pkg info <name>",
+     "details, what it needs, whether it verifies"
+    ],
+    [
+     "pkg install [-y] <name>",
+     "install from the repository (-y: no question)"
+    ],
+    [
+     "pkg install <path>",
+     "install a file already here (.app, .wasm)"
+    ],
+    [
+     "pkg upgrade",
+     "update everything that has a newer version"
+    ],
+    [
+     "pkg remove <name>",
+     "uninstall"
+    ],
+    [
+     "pkg list",
+     "what is installed"
+    ],
+    [
+     "pkg repo [add | remove]",
+     "which repositories to use"
+    ],
+    [
+     "pkg certs [install]",
+     "trusted roots for HTTPS"
+    ],
+    [
+     "stock",
+     "restore a package built into the firmware"
+    ]
+   ],
+   "examples": [
+    [
+     "pkg search"
+    ],
+    [
+     "sudo pkg install greet"
+    ]
+   ],
+   "see": [
+    "apps",
+    "stock",
+    "run"
+   ],
+   "help": "install/remove/list packages",
+   "who": "admin",
+   "forms": true
+  },
+  {
+   "name": "apps",
+   "topic": "p",
+   "about": "",
+   "usage": [
+    [
+     "apps [-v]",
+     "-v: what each holds"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "pkg",
+    "unload",
+    "freeup"
+   ],
+   "help": "list loaded packages (-v: what each holds)",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "unload",
+   "topic": "p",
+   "about": "",
+   "usage": [
+    [
+     "unload <package>"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "apps"
+   ],
+   "help": "unload a package",
+   "who": "admin",
+   "forms": false
+  },
+  {
+   "name": "run",
+   "topic": "p",
+   "about": "Loads and runs an app without installing it.",
+   "usage": [
+    [
+     "run <app.app | script.rps> [arg]"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "pkg",
+    "script"
+   ],
+   "help": "run an app or script without installing it",
+   "who": "user",
+   "forms": true
+  },
+  {
+   "name": "stock",
+   "topic": "p",
+   "about": "",
+   "usage": [
+    [
+     "stock list"
+    ],
+    [
+     "stock <name>"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "pkg"
+   ],
+   "help": "restore a built-in package",
+   "who": "user",
+   "forms": true
+  },
+  {
+   "name": "pkgdisable",
+   "topic": "p",
+   "about": "For a package that stops the board starting. pkgenable undoes it.",
+   "usage": [
+    [
+     "pkgdisable <name> | list"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "pkgenable",
+    "safeboot"
+   ],
+   "help": "stop a package loading at boot",
+   "who": "admin",
+   "forms": false
+  },
+  {
+   "name": "pkgenable",
+   "topic": "p",
+   "about": "",
+   "usage": [
+    [
+     "pkgenable <name>"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "pkgdisable"
+   ],
+   "help": "let a disabled package load again",
+   "who": "admin",
+   "forms": false
+  },
+  {
+   "name": "whoami",
+   "topic": "u",
+   "about": "",
+   "usage": [],
+   "examples": [],
+   "see": [
+    "users"
+   ],
+   "help": "the logged-in user",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "users",
+   "topic": "u",
+   "about": "",
+   "usage": [],
+   "examples": [],
+   "see": [
+    "mkacct",
+    "whoami"
+   ],
+   "help": "list accounts",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "mkacct",
+   "topic": "u",
+   "about": "",
+   "usage": [
+    [
+     "mkacct <name> [--admin] [--nopass]"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "passwd",
+    "usermod",
+    "rmuser"
+   ],
+   "help": "create an account",
+   "who": "admin",
+   "forms": true
+  },
+  {
+   "name": "passwd",
+   "topic": "u",
+   "about": "",
+   "usage": [
+    [
+     "passwd [user]"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "usermod"
+   ],
+   "help": "change a password",
+   "who": "user",
+   "forms": true
+  },
+  {
+   "name": "usermod",
+   "topic": "u",
+   "about": "",
+   "usage": [
+    [
+     "usermod <user> passwd"
+    ],
+    [
+     "usermod <user> admin on|off"
+    ],
+    [
+     "usermod <user> nopass on|off"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "mkacct",
+    "passwd"
+   ],
+   "help": "change an account: password, admin",
+   "who": "sudo",
+   "forms": false
+  },
+  {
+   "name": "rmuser",
+   "topic": "u",
+   "about": "",
+   "usage": [
+    [
+     "rmuser <username>"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "users"
+   ],
+   "help": "remove an account",
+   "who": "sudo",
+   "forms": false
+  },
+  {
+   "name": "logout",
+   "topic": "u",
+   "about": "",
+   "usage": [],
+   "examples": [],
+   "see": [],
+   "help": "return to the login prompt",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "sudo",
+   "topic": "u",
+   "about": "Changing the system (packages, accounts, firmware, what starts at boot, anything in /os or /etc) needs sudo and your password. A pass lasts a few minutes.",
+   "usage": [
+    [
+     "sudo <command>",
+     "once, with your password"
+    ],
+    [
+     "sudo -v | -k",
+     "ask now | forget it"
+    ],
+    [
+     "sudo -l",
+     "what needs sudo"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "users"
+   ],
+   "help": "run one command that changes the system",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "autonomy",
+   "topic": "u",
+   "about": "",
+   "usage": [
+    [
+     "autonomy [status]"
+    ],
+    [
+     "autonomy on [user]",
+     "boot straight to a shell"
+    ],
+    [
+     "autonomy off",
+     "ask for a login again"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "users"
+   ],
+   "help": "run with no login prompt",
+   "who": "admin",
+   "forms": true
+  },
+  {
+   "name": "sd",
+   "topic": "d",
+   "about": "",
+   "usage": [
+    [
+     "sd status",
+     "is there a card, and what is on it"
+    ],
+    [
+     "sd info",
+     "pins, capacity, how the bus behaves"
+    ],
+    [
+     "sd pins [cs sck mosi miso]",
+     "show the SPI pins, or change them"
+    ],
+    [
+     "sd mount",
+     "look for a card now"
+    ],
+    [
+     "sd unmount",
+     "let go of it before pulling it out"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "df",
+    "swap"
+   ],
+   "help": "microSD card status and mounting",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "bt",
+   "topic": "d",
+   "about": "",
+   "usage": [
+    [
+     "bt status"
+    ],
+    [
+     "bt scan [le|classic] [secs]"
+    ],
+    [
+     "bt advertise name|raw|ping|stop ..."
+    ],
+    [
+     "bt link [on|off|list|revoke]",
+     "the link to RPC Studio"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "btaudio",
+    "radio"
+   ],
+   "help": "Bluetooth status, scanning, advertising and the link to RPC Studio",
+   "who": "admin",
+   "forms": true
+  },
+  {
+   "name": "btaudio",
+   "topic": "d",
+   "about": "",
+   "usage": [
+    [
+     "btaudio connect <address>"
+    ],
+    [
+     "btaudio play <file.wav> | stop"
+    ],
+    [
+     "btaudio status | volume [0-100] | name [text]"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "bt"
+   ],
+   "help": "play audio to a Bluetooth speaker",
+   "who": "admin",
+   "forms": false
+  },
+  {
+   "name": "nfc",
+   "topic": "d",
+   "about": "",
+   "usage": [
+    [
+     "nfc status [<sda> <scl>]"
+    ],
+    [
+     "nfc read [<secs>] [<sda> <scl>]"
+    ]
+   ],
+   "examples": [],
+   "see": [],
+   "help": "read an NFC tag with a PN532",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "ibutton",
+   "topic": "d",
+   "about": "",
+   "usage": [
+    [
+     "ibutton read [<gpio>] [<secs>]"
+    ]
+   ],
+   "examples": [],
+   "see": [],
+   "help": "read a DS1990A iButton key",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "subghz",
+   "topic": "d",
+   "about": "",
+   "usage": [
+    [
+     "subghz status | freq <mhz>"
+    ],
+    [
+     "subghz rx [secs] | tx last | tx <timings|hex> | tx @<file>"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "lora"
+   ],
+   "help": "CC1101 sub-GHz: status, freq, capture, replay",
+   "who": "admin",
+   "forms": false
+  },
+  {
+   "name": "lora",
+   "topic": "d",
+   "about": "",
+   "usage": [
+    [
+     "lora status"
+    ],
+    [
+     "lora config <mhz> <sf> <bw_khz> <cr>"
+    ],
+    [
+     "lora send <hex> | recv [secs]"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "subghz"
+   ],
+   "help": "SX1276 LoRa: status, config, send, receive",
+   "who": "admin",
+   "forms": false
+  },
+  {
+   "name": "hid",
+   "topic": "d",
+   "about": "Keystrokes go to the computer's focused window, not this console.",
+   "usage": [
+    [
+     "hid type <text>"
+    ],
+    [
+     "hid key <chord>",
+     "e.g. hid key GUI r"
+    ],
+    [
+     "hid status"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "badusb",
+    "usbmode"
+   ],
+   "help": "act as a USB keyboard",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "badusb",
+   "topic": "d",
+   "about": "",
+   "usage": [
+    [
+     "badusb <file>"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "hid"
+   ],
+   "help": "type a DuckyScript file as USB keystrokes",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "usbmode",
+   "topic": "d",
+   "about": "",
+   "usage": [],
+   "examples": [],
+   "see": [
+    "hid",
+    "download"
+   ],
+   "help": "which USB function is active",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "link",
+   "topic": "d",
+   "about": "For RPC Studio and the computer tools; not for typing.",
+   "usage": [],
+   "examples": [],
+   "see": [],
+   "help": "framed mode for RPC Studio and host tools",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "diag",
+   "topic": "r",
+   "about": "",
+   "usage": [],
+   "examples": [],
+   "see": [
+    "logdump"
+   ],
+   "help": "system state, and whether the last run crashed",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "logdump",
+   "topic": "r",
+   "about": "",
+   "usage": [
+    [
+     "logdump",
+     "the log, which survives a restart"
+    ],
+    [
+     "logdump save <file>"
+    ],
+    [
+     "logdump clear"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "diag"
+   ],
+   "help": "the log; it survives a restart",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "mpu",
+   "topic": "r",
+   "about": "",
+   "usage": [
+    [
+     "mpu [reset]"
+    ]
+   ],
+   "examples": [],
+   "see": [],
+   "help": "what the memory protection is enforcing  (mpu reset)",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "compat",
+   "topic": "r",
+   "about": "",
+   "usage": [
+    [
+     "compat [-q]",
+     "-q: skip the key-press check"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "features"
+   ],
+   "help": "probe what this board actually supports",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "inputstat",
+   "topic": "r",
+   "about": "",
+   "usage": [],
+   "examples": [],
+   "see": [],
+   "help": "show the bytes this terminal sends",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "fscheck",
+   "topic": "r",
+   "about": "",
+   "usage": [
+    [
+     "fscheck",
+     "check the OS layout"
+    ],
+    [
+     "fscheck --fix",
+     "put back what is missing"
+    ],
+    [
+     "fscheck --scan",
+     "read every file, to find bad flash"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "safeboot"
+   ],
+   "help": "check and repair the OS layout",
+   "who": "admin",
+   "forms": false
+  },
+  {
+   "name": "safeboot",
+   "topic": "r",
+   "about": "",
+   "usage": [
+    [
+     "safeboot",
+     "no services, startup commands or packages"
+    ],
+    [
+     "sudo safeboot <command>",
+     "run it with sudo at the next start"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "pkgdisable",
+    "fscheck"
+   ],
+   "help": "restart with no services or packages",
+   "who": "admin",
+   "forms": true
+  },
+  {
+   "name": "regreset",
+   "topic": "r",
+   "about": "Every setting back to its default. Accounts and files stay.",
+   "usage": [
+    [
+     "sudo regreset --yes"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "reg",
+    "factoryreset"
+   ],
+   "help": "restore every setting to its default",
+   "who": "sudo",
+   "forms": false
+  },
+  {
+   "name": "factoryreset",
+   "topic": "r",
+   "about": "Removes every account, setting and package, and /home, /etc and /tmp. The OS stays. It asks before it erases anything.",
+   "usage": [],
+   "examples": [],
+   "see": [
+    "regreset"
+   ],
+   "help": "erase all data and restart",
+   "who": "sudo",
+   "forms": false
+  },
+  {
+   "name": "failboot",
+   "topic": "r",
+   "about": "Tests the recovery ladder at the next restart: 2 reaches a start with nothing loaded, 3 puts back the saved firmware if one is kept.",
+   "usage": [
+    [
+     "sudo failboot [n]",
+     "as if n boots had failed (2)"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "safeboot"
+   ],
+   "help": "test the boot recovery ladder",
+   "who": "sudo",
+   "forms": false
+  },
+  {
+   "name": "help",
+   "topic": "h",
+   "about": "",
+   "usage": [
+    [
+     "help",
+     "the topics"
+    ],
+    [
+     "help <topic>",
+     "a topic's commands"
+    ],
+    [
+     "help <command>",
+     "one command in full"
+    ],
+    [
+     "help -s <word>",
+     "search; apropos <word> too"
+    ],
+    [
+     "help -a",
+     "every command"
+    ]
+   ],
+   "examples": [
+    [
+     "help paging"
+    ],
+    [
+     "help files"
+    ]
+   ],
+   "see": [],
+   "help": "find a command: help <topic | command | word>",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "alias",
+   "topic": "h",
+   "about": "An alias works in every account's shell, so making one needs an admin.",
+   "usage": [
+    [
+     "alias",
+     "list them"
+    ],
+    [
+     "alias <name>=<command line>"
+    ]
+   ],
+   "examples": [
+    [
+     "alias up=update check"
+    ]
+   ],
+   "see": [
+    "unalias"
+   ],
+   "help": "a short name for a command line",
+   "who": "user",
+   "forms": true
+  },
+  {
+   "name": "unalias",
+   "topic": "h",
+   "about": "",
+   "usage": [
+    [
+     "unalias <name>"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "alias"
+   ],
+   "help": "remove a short name",
+   "who": "user",
+   "forms": true
+  },
+  {
+   "name": "history",
+   "topic": "h",
+   "about": "",
+   "usage": [],
+   "examples": [],
+   "see": [],
+   "help": "recent commands",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "clear",
+   "topic": "h",
+   "about": "",
+   "usage": [],
+   "examples": [],
+   "see": [],
+   "help": "clear the screen",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "which",
+   "topic": "h",
+   "about": "",
+   "usage": [
+    [
+     "which <command>"
+    ]
+   ],
+   "examples": [],
+   "see": [
+    "help"
+   ],
+   "help": "where a command comes from",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "echo",
+   "topic": "h",
+   "about": "",
+   "usage": [
+    [
+     "echo <text>"
+    ]
+   ],
+   "examples": [],
+   "see": [],
+   "help": "print its arguments",
+   "who": "user",
+   "forms": false
+  },
+  {
+   "name": "fetch",
+   "topic": "a",
+   "about": "",
+   "usage": [],
+   "examples": [],
+   "see": [
+    "sysinfo"
+   ],
+   "help": "RPC Fetch: system summary with the logo",
+   "who": "user",
+   "forms": false
+  }
+ ],
+ "packages": {
+  "backup": [
+   "backup"
+  ],
+  "calc": [
+   "calc"
+  ],
+  "comet-ask": [
+   "comet-ask"
+  ],
+  "comet-search": [
+   "comet-search",
+   "comet-wiki"
+  ],
+  "comet-web": [
+   "comet"
+  ],
+  "fetch": [
+   "fetch"
+  ],
+  "fileexp": [
+   "files",
+   "fm",
+   "explorer"
+  ],
+  "greet": [
+   "greet"
+  ],
+  "gzip": [
+   "gzip",
+   "gunzip",
+   "zcat",
+   "tar"
+  ],
+  "havoc": [
+   "havoc"
+  ],
+  "htop": [
+   "htop",
+   "top"
+  ],
+  "httpd": [
+   "httpd"
+  ],
+  "hwkit": [
+   "dht",
+   "gpio",
+   "i2cscan",
+   "pnp",
+   "ws2812"
+  ],
+  "nativebench": [
+   "nativebench"
+  ],
+  "oled": [
+   "oled"
+  ],
+  "phylaxd1": [
+   "phylaxd1",
+   "d1"
+  ],
+  "probe": [
+   "probe"
+  ],
+  "rpcmark": [
+   "rpcmark",
+   "bench"
+  ],
+  "selftest": [
+   "selftest"
+  ],
+  "settings": [
+   "settings"
+  ],
+  "speedtest": [
+   "speedtest"
+  ],
+  "stress": [
+   "stress"
+  ],
+  "sysmon": [
+   "sysmon"
+  ],
+  "tailnet": [
+   "tailnet"
+  ],
+  "top": [
+   "top"
+  ],
+  "tuidemo": [
+   "tuidemo"
+  ],
+  "tunes": [
+   "tunes"
+  ],
+  "wasm": [
+   "wasm"
+  ]
+ },
+ "rpc": [
+  "backup",
+  "bridge",
+  "cat",
+  "connect",
+  "devices",
+  "esp",
+  "exec",
+  "fetch",
+  "flash",
+  "gateway",
+  "get",
+  "info",
+  "install",
+  "log",
+  "ls",
+  "mkdir",
+  "mv",
+  "ports",
+  "ps",
+  "put",
+  "reboot",
+  "restore",
+  "rm",
+  "ssh",
+  "stat",
+  "term",
+  "tui",
+  "watch",
+  "web",
+  "wget"
+ ]
+}

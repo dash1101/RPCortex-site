@@ -126,7 +126,7 @@ first beta; the Get page shows the current ones.
          <code>capture n wc -l file</code> behave identically on both.</p>
       <p><strong>Packages do not.</strong> A v1 <code>.pkg</code> is Python source and there is no
          Python in v2. The ones in the repository have been rewritten in C; a package of your own
-         needs the same treatment. The <a href="PackageDev">package guide</a> covers it.</p>
+         needs the same treatment. The <a href="docs/write-a-package">package guide</a> covers it.</p>
 
       <h2 id="limitations">Known limitations</h2>
       <ul>
@@ -142,7 +142,7 @@ keyboard, and the network bridge are not there yet; each command says so.</li>
 ended after 6, which costs that command and not the board. Firmware that never yields still needs a reset.</li>
         <li><strong>Bluetooth varies by board.</strong> LE works on the Pico W and Pico 2 W, and a Classic scan
 finds devices by name. Playing audio to a speaker is built and has not yet been confirmed with a real
-speaker. The ESP32-S3 has no Bluetooth yet. The <a href="docs?v=v2.0.0#known-limitations">manual</a>
+speaker. The ESP32-S3 has no Bluetooth yet. The <a href="docs/limits">list of known limits</a>
 has the full list, and the release notes on GitHub say what each build changed.</li>
       </ul>
 

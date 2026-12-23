@@ -432,7 +432,7 @@
         },
         {
           "type": "note",
-          "html": "Got an idea for a package? Open an issue or drop it in <a href=\"https://discord.gg/hcEWwSNDBa\" target=\"_blank\" rel=\"noopener\">Discord</a>: see the <a href=\"PackageDev\">Package Dev guide</a> to build your own."
+          "html": "Got an idea for a package? Open an issue or drop it in <a href=\"https://discord.gg/hcEWwSNDBa\" target=\"_blank\" rel=\"noopener\">Discord</a>: see the <a href=\"docs/write-a-package\">guide</a> to write your own."
         }
       ]
     }

@@ -1,0 +1,452 @@
+{
+  "title": "Guides",
+  "heading": "RPCortex guides",
+  "description": "Guides for RPCortex v2: put it on a Raspberry Pi Pico or an ESP32-S3, use it, install packages, write your own, and fix a problem.",
+  "lede": "Everything about RPCortex, in the order you need it. New here? Start at step 1.",
+  "applies": "Written for RPCortex {release}.",
+  "path": [
+    {
+      "id": "what-it-is",
+      "title": "What it is",
+      "text": "What RPCortex does, and what you need."
+    },
+    {
+      "id": "boards",
+      "title": "Pick a board",
+      "text": "Five boards run it. One is the easy choice."
+    },
+    {
+      "id": "install",
+      "title": "Install it",
+      "text": "Drag one file onto the board."
+    },
+    {
+      "id": "terminal",
+      "title": "Open a terminal",
+      "text": "The window where you talk to the board."
+    },
+    {
+      "id": "first-start",
+      "title": "First start",
+      "text": "Five questions, then your first commands."
+    },
+    {
+      "id": "packages",
+      "title": "Add a package",
+      "text": "One command adds a new program."
+    }
+  ],
+  "groups": [
+    {
+      "id": "start",
+      "title": "Start here",
+      "text": "Find out if this is for you.",
+      "pages": [
+        {
+          "id": "what-it-is",
+          "nav": "What RPCortex is",
+          "desc": "What it does, what you need, and four words to know.",
+          "words": "about introduction overview beginner operating system vela"
+        },
+        {
+          "id": "boards",
+          "nav": "Pick a board",
+          "desc": "What each of the five boards can and can't do.",
+          "words": "buy choose pico 2 w esp32 n16r8 supported hardware compare"
+        }
+      ]
+    },
+    {
+      "id": "install-it",
+      "title": "Install",
+      "text": "From a new board to a prompt.",
+      "pages": [
+        {
+          "id": "install",
+          "nav": "Install it on a Pico",
+          "desc": "Hold a button, plug it in, drag one file.",
+          "words": "flash uf2 bootsel firmware download drive setup"
+        },
+        {
+          "id": "install-esp32",
+          "nav": "Install it on an ESP32-S3",
+          "desc": "Write the file with a small program.",
+          "words": "flash esptool factory.bin firmware setup"
+        },
+        {
+          "id": "terminal",
+          "nav": "Open a terminal",
+          "desc": "In the browser, on Windows, a Mac or Linux.",
+          "words": "putty screen serial port com ttyacm baud 115200 console connect"
+        },
+        {
+          "id": "first-start",
+          "nav": "The first start",
+          "desc": "The five questions, and the first things to type.",
+          "words": "setup root password name time zone login guest prompt"
+        }
+      ]
+    },
+    {
+      "id": "use",
+      "title": "Everyday use",
+      "text": "Work with files, accounts and settings.",
+      "words": "how to",
+      "pages": [
+        {
+          "id": "shell",
+          "nav": "Type commands",
+          "desc": "Help, the keys that save time, and putting commands together.",
+          "words": "shell prompt keys tab history alias pipe redirect help"
+        },
+        {
+          "id": "files",
+          "nav": "Files and folders",
+          "desc": "Look around, copy, delete, edit and search.",
+          "words": "ls cd cat edit nano delete folder directory editor grep find save"
+        },
+        {
+          "id": "copy-files",
+          "nav": "Copy files to a computer",
+          "desc": "As a USB drive, with RPC Studio, or with one command.",
+          "words": "download upload transfer usb drive put get move"
+        },
+        {
+          "id": "accounts",
+          "nav": "Accounts and sudo",
+          "desc": "Who may do what, and how to add somebody.",
+          "words": "user password admin login permission autonomy root guest"
+        },
+        {
+          "id": "settings",
+          "nav": "Settings",
+          "desc": "The settings screen, the clock and the time zone.",
+          "words": "clock time zone date ntp name registry reg env options tips"
+        },
+        {
+          "id": "background",
+          "nav": "Run things by themselves",
+          "desc": "In the background, at every start, or every few minutes.",
+          "words": "service startup task cron autostart boot schedule timer kill ps top"
+        },
+        {
+          "id": "scripts",
+          "nav": "Write a script",
+          "desc": "A list of commands that can ask, choose and repeat.",
+          "words": "rps automation program loop if while variable"
+        },
+        {
+          "id": "tabs",
+          "nav": "Several shells at once",
+          "desc": "Tabs in your terminal.",
+          "words": "tmux multiplexer window split"
+        },
+        {
+          "id": "memory",
+          "nav": "Memory",
+          "desc": "See what is free, and get some back.",
+          "words": "ram heap swap out of memory full paging freeup"
+        },
+        {
+          "id": "update",
+          "nav": "Update, and go back",
+          "desc": "Get a newer version, or return to the old one.",
+          "words": "upgrade version ota rollback channel stable rolling firmware"
+        },
+        {
+          "id": "features",
+          "nav": "Add or remove features",
+          "desc": "Bluetooth, tabs or screens: switch what is built in.",
+          "words": "variant image nobt drv drivers build size"
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "title": "Network and SSH",
+      "text": "Go online, and reach the board from elsewhere.",
+      "pages": [
+        {
+          "id": "wifi",
+          "nav": "Join Wi-Fi",
+          "desc": "Join a network, and join it at every start.",
+          "words": "wireless password ssid static ip address radio offline airplane"
+        },
+        {
+          "id": "no-wifi",
+          "nav": "Use your computer's internet",
+          "desc": "For a Pico or Pico 2 without Wi-Fi.",
+          "words": "bridge rpc term offline usb network"
+        },
+        {
+          "id": "web",
+          "nav": "Download things and use the web",
+          "desc": "Save files, read pages, make a small website.",
+          "words": "wget curl http https httpd comet browser server runurl"
+        },
+        {
+          "id": "ssh",
+          "nav": "Log in over the network",
+          "desc": "Use the board from another computer.",
+          "words": "ssh remote key fingerprint gateway authorized_keys server"
+        },
+        {
+          "id": "tailnet",
+          "nav": "Join a Tailscale network",
+          "desc": "Reach the board from anywhere.",
+          "words": "vpn headscale tailscale magicdns remote"
+        },
+        {
+          "id": "bluetooth",
+          "nav": "Bluetooth",
+          "desc": "See what is nearby, and play music.",
+          "words": "ble speaker btaudio wav scan radio tunes"
+        }
+      ]
+    },
+    {
+      "id": "packages-group",
+      "title": "Packages",
+      "text": "Programs that add commands.",
+      "pages": [
+        {
+          "id": "packages",
+          "nav": "Install packages",
+          "desc": "Find, install, update and remove them.",
+          "words": "pkg app program store repository upgrade remove wasm"
+        }
+      ]
+    },
+    {
+      "id": "write",
+      "title": "Write your own package",
+      "text": "In C, C++ or Rust.",
+      "words": "develop programming code sdk api",
+      "pages": [
+        {
+          "id": "write-a-package",
+          "nav": "Your first package",
+          "desc": "A new command in four steps.",
+          "words": "tutorial hello compiler build pkgbuild c++"
+        },
+        {
+          "id": "package-hardware",
+          "nav": "Pins, files and the web",
+          "desc": "The calls you will use most, with examples.",
+          "words": "gpio led blink i2c spi api fw_ registry http"
+        },
+        {
+          "id": "package-screens",
+          "nav": "Full screen programs",
+          "desc": "Lists, menus and boxes in the terminal.",
+          "words": "tui menu ui display framebuffer rpc_tui"
+        },
+        {
+          "id": "package-rules",
+          "nav": "The rules",
+          "desc": "Memory, loops and what the fence does.",
+          "words": "sandbox stack malloc static crash abi mpu limits"
+        },
+        {
+          "id": "wasm-apps",
+          "nav": "WebAssembly apps",
+          "desc": "One file for every board, in C or Rust.",
+          "words": "wasm rust wasi esp32"
+        },
+        {
+          "id": "publish-a-package",
+          "nav": "Share your package",
+          "desc": "Hand over a file, or get it in the list.",
+          "words": "publish repository pull request index meta.json"
+        }
+      ]
+    },
+    {
+      "id": "parts",
+      "title": "Drivers and parts",
+      "text": "Connect a screen, a card or a sensor.",
+      "words": "connect wire wiring hardware",
+      "pages": [
+        {
+          "id": "drivers",
+          "nav": "Connect a small screen",
+          "desc": "An OLED screen, and the driver for it.",
+          "words": "oled ssd1306 ssd1309 sh1106 display driver i2c"
+        },
+        {
+          "id": "connect-a-part",
+          "nav": "Connect other parts",
+          "desc": "Pins, sensors, lights, readers and radios.",
+          "words": "gpio sensor dht11 dht22 ws2812 led nfc pn532 cc1101 sx1276 lora ibutton scan i2cscan hwkit"
+        },
+        {
+          "id": "memory-card",
+          "nav": "Use a memory card",
+          "desc": "Read files from a microSD card.",
+          "words": "microsd sd fat32 spi storage"
+        },
+        {
+          "id": "usb-keyboard",
+          "nav": "Type like a keyboard",
+          "desc": "The board types into your computer.",
+          "words": "hid badusb ducky duckyscript payload rubber"
+        },
+        {
+          "id": "write-a-driver",
+          "nav": "Write a driver",
+          "desc": "Serve a new kind of screen.",
+          "words": "driver class display attach"
+        }
+      ]
+    },
+    {
+      "id": "studio-group",
+      "title": "RPC Studio",
+      "text": "The program for your computer and phone.",
+      "applies": "Written for RPC Studio 1.8.0 and RPCortex {release}.",
+      "pages": [
+        {
+          "id": "studio",
+          "nav": "What RPC Studio is",
+          "desc": "Which version to get, and how to connect.",
+          "words": "desktop app browser android download install web serial orbit"
+        },
+        {
+          "id": "studio-wireless",
+          "nav": "Without a cable",
+          "desc": "Pair once, then use Wi-Fi or Bluetooth.",
+          "words": "wireless pair bluetooth wifi remote revoke"
+        },
+        {
+          "id": "rpc-command",
+          "nav": "The rpc command",
+          "desc": "Everything from your computer's own terminal.",
+          "words": "cli command line pip python script automation tui exec put get"
+        },
+        {
+          "id": "backup",
+          "nav": "Back up and restore",
+          "desc": "Save everything on the board to your computer.",
+          "words": "backup restore zip copy save snapshot"
+        }
+      ]
+    },
+    {
+      "id": "help",
+      "title": "Fix a problem",
+      "text": "Start with what you see.",
+      "words": "problem error broken not working help",
+      "pages": [
+        {
+          "id": "fix",
+          "nav": "Something is wrong",
+          "desc": "Find what you see, and try the steps.",
+          "words": "error trouble fail refused no port crash restart checksum"
+        },
+        {
+          "id": "recovery",
+          "nav": "When it will not start",
+          "desc": "What the board tries by itself, and what you can do.",
+          "words": "boot loop brick safeboot factory reset recover fscheck"
+        },
+        {
+          "id": "forgot-password",
+          "nav": "Forgot the password",
+          "desc": "A way back in, with the board in your hands.",
+          "words": "reset password locked out erase login"
+        },
+        {
+          "id": "limits",
+          "nav": "Known limits",
+          "desc": "What does not work yet.",
+          "words": "missing unsupported known issues not yet"
+        }
+      ]
+    },
+    {
+      "id": "look",
+      "title": "Look it up",
+      "text": "Lists and tables.",
+      "pages": [
+        {
+          "id": "commands",
+          "nav": "Every command",
+          "desc": "All of them, by subject, from the system itself.",
+          "words": "reference list man manual"
+        },
+        {
+          "id": "needs-sudo",
+          "nav": "What needs sudo",
+          "desc": "Which commands are free, and which ask for a password.",
+          "words": "permission admin rights"
+        },
+        {
+          "id": "board-features",
+          "nav": "What each board has",
+          "desc": "The five boards side by side.",
+          "words": "compare table chip flash ram"
+        },
+        {
+          "id": "words",
+          "nav": "Words you will see",
+          "desc": "Short explanations.",
+          "words": "glossary dictionary meaning terms"
+        },
+        {
+          "id": "older-versions",
+          "nav": "Version 1 and older",
+          "desc": "Guides for the MicroPython versions, and how to move.",
+          "words": "v1 vela pulsar nebula micropython migrate 1.0"
+        }
+      ]
+    }
+  ],
+  "moved": {
+    "docs/v2.html": {
+      "": "",
+      "getting-started": "install",
+      "boards": "boards",
+      "boot-sequence": "first-start",
+      "the-shell": "shell",
+      "shell-syntax": "shell#put-commands-together",
+      "filesystem": "files",
+      "text-commands": "files#search",
+      "system-commands": "commands#the-system",
+      "users": "accounts",
+      "registry": "settings",
+      "multitasking": "background",
+      "automation": "background",
+      "scripting": "scripts",
+      "networking": "wifi",
+      "web-tools": "web",
+      "bluetooth": "bluetooth",
+      "ssh": "ssh",
+      "tabs": "tabs",
+      "features": "features",
+      "swap": "memory#swap-memory-on-the-storage",
+      "drivers": "drivers",
+      "usb-drive": "copy-files#as-a-usb-drive",
+      "package-manager": "packages",
+      "sandbox": "package-rules#what-happens-when-a-package-goes-wrong",
+      "writing-packages": "write-a-package",
+      "editor": "files#edit-a-file",
+      "os-updates": "update",
+      "diagnostics": "fix",
+      "recovery": "recovery",
+      "moving-from-v1": "older-versions#moving-to-version-2",
+      "known-limitations": "limits"
+    },
+    "PackageDev.html": {
+      "": "write-a-package",
+      "shortest": "write-a-package",
+      "build": "write-a-package#3-build-it",
+      "push": "write-a-package#4-put-it-on-the-board",
+      "abi": "package-hardware#the-calls-by-subject",
+      "rules": "package-rules",
+      "sandbox": "package-rules#what-happens-when-a-package-goes-wrong",
+      "tui": "package-screens",
+      "publish": "publish-a-package",
+      "v1": "older-versions"
+    }
+  }
+}

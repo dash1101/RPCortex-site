@@ -1,12 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://rpc.phylaxlabs.app/</loc></url>
-  <url><loc>https://rpc.phylaxlabs.app/PackageDev</loc></url>
   <url><loc>https://rpc.phylaxlabs.app/PackageDev-v1</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/accounts</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/background</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/backup</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/bluetooth</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/board-features</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/boards</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/commands</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/connect-a-part</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/copy-files</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/drivers</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/features</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/files</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/first-start</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/fix</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/forgot-password</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/install</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/install-esp32</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/limits</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/memory</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/memory-card</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/needs-sudo</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/no-wifi</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/older-versions</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/package-hardware</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/package-rules</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/package-screens</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/packages</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/publish-a-package</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/recovery</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/rpc-command</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/scripts</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/settings</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/shell</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/ssh</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/studio</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/studio-wireless</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/tabs</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/tailnet</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/terminal</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/update</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/usb-keyboard</loc></url>
   <url><loc>https://rpc.phylaxlabs.app/docs/v0.8.1</loc></url>
   <url><loc>https://rpc.phylaxlabs.app/docs/v0.9.1</loc></url>
   <url><loc>https://rpc.phylaxlabs.app/docs/v1</loc></url>
-  <url><loc>https://rpc.phylaxlabs.app/docs/v2</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/wasm-apps</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/web</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/what-it-is</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/wifi</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/words</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/write-a-driver</loc></url>
+  <url><loc>https://rpc.phylaxlabs.app/docs/write-a-package</loc></url>
   <url><loc>https://rpc.phylaxlabs.app/donate</loc></url>
   <url><loc>https://rpc.phylaxlabs.app/flash</loc></url>
   <url><loc>https://rpc.phylaxlabs.app/get</loc></url>

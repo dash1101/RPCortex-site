@@ -8,6 +8,8 @@ next to them.
 python3 site/build.py            # rebuild the site into the repository root
 python3 site/build.py --check    # build to a scratch folder and only check links
 python3 site/build.py --out DIR --status "Draft preview"   # a complete copy for a preview
+python3 site/test_guides.py      # every command a guide shows, held against the released system
+python3 site/test_md.py          # the markdown converter
 ```
 
 A build fails on a broken link, a missing anchor, or a `{{placeholder}}` left unfilled.
@@ -45,11 +47,43 @@ To change which boards show as run on hardware, edit `releases/boards.json` in t
 |---|---|
 | Wording on the home, Get, Releases or Roadmap page | `site/pages/<page>.html` |
 | The roadmap | `site/data/roadmap.json` (one entry per release; each block is a paragraph, a label, a list of items with `done`, or a note) |
-| Which documentation versions exist, and their order | `site/data/docs.json`, and a body in `site/docs/` |
+| A guide (RPCortex v2) | `site/docs/<name>.md`, rendered to `docs/<name>.html` |
+| The order, groups, names and descriptions of the guides, and the words people search for | `site/data/guides.json` |
+| The list of commands | nothing by hand: `python3 site/commands.py` after a release |
+| The older versions' pages (v1, v0.9.1, v0.8.1) | `site/data/docs.json`, and a body in `site/docs/` |
 | The nav, the footer, a one-line notice on every page | `site/data/site.json` (`status.text`; empty hides it) |
 | Releases older than the OS repository's history | `data/legacy.json` |
 | Look and feel | `ds/` (shared with phylaxlabs.app, see `ds/README.md`) and `css/rpc.css` |
 | RPC Studio, the browser tool | nothing here: `web/` in the rpcortex-studio repository, then `tools/sync-studio.sh` |
+
+## The guides
+
+One place for people who use RPCortex; the repositories on GitHub keep what belongs beside the code. They describe
+the **released** version and nothing newer. Short sentences, words a beginner knows, no long dashes (the build stops on one).
+
+**Add one.** Write `site/docs/<name>.md`, starting with a `# Title`, and add it to a group in `site/data/guides.json` (the
+build stops if the two do not match). The menu, the front page, previous and next, the list of headings and the search
+follow. A link to another guide is written `[text](other-guide.md#heading)`.
+
+A code block says where it is typed: ` ```board `, ` ```computer `, ` ```output ` (what comes back) or ` ```file `. The top of
+`site/guides.py` lists the pieces a guide can ask for, such as `{{commands:files}}` and `{{status:desk}}`. When a part
+has run on a real board, change its status line and `site/docs/limits.md`.
+
+**After a release**, with the RPCortex and rpcortex-studio repositories beside this one:
+
+```
+python3 site/commands.py         # the commands of the newest tags, into site/data/commands.json
+python3 site/test_guides.py      # what no longer matches
+python3 site/build.py
+```
+
+The Studio version named under the Studio guides is in `site/data/guides.json` ("applies").
+`site/guide_pictures.py` takes the pictures in `img/docs/`.
+
+**Old addresses.** `docs/v2` and `PackageDev` were single long pages. `moved` in `guides.json` sends each of their headings to
+its new place, and the build checks that the place exists. `docs?v=v1.0.0` and the like still open the old versions.
+
+`site/md.py`, `js/docs.js` and the layout in `css/docs.css` come from phylaxlabs.app; carry a fix in one over to the other.
 
 ## Carried pages
 
@@ -115,7 +149,7 @@ does not. So the images the update channel and the browser installer read stay i
 - **The four file filters** (`js/installer.js`, `js/update.js` here; `Core/rpc_install.py`,
   `Core/rpc_stub.py` in the v1 OS repository) must agree. Change one, change all four.
 - **Existing public URLs** (`/get`, `/install`, `/update`, `/packages`, `/roadmap`, `/release-vela2`,
-  `/docs?v=v1.0.0`) keep working.
+  `/docs?v=v1.0.0`, `/docs/v2`, `/PackageDev`) keep working.
 
 ## Statements that must follow the products
 

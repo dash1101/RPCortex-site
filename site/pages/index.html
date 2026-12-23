@@ -14,7 +14,7 @@ scripts: js/home.js
     <p class="lede">RPCortex gives a Raspberry Pi Pico or an ESP32-S3 a shell, a filesystem, accounts, Wi-Fi, a package manager and over-the-air updates. On the RP2350 boards a package runs in a sandbox, so a bad one costs a command and not the board.</p>
     <div class="actions">
       <a class="btn btn-primary" href="{{root}}get.html">Get RPCortex</a>
-      <a class="btn btn-ghost" href="{{root}}docs/v2.html">Read the docs</a>
+      <a class="btn btn-ghost" href="{{root}}docs/index.html">Read the guides</a>
       <a class="btn btn-ghost" href="{{root}}try.html">Try it in your browser</a>
     </div>
     <p class="progress-note" style="margin-top:22px">v1.0 &ldquo;Vela&rdquo; is the stable release for now: the MicroPython build. v2, the C++ line, is in release candidate, with its stable release planned for the end of December. It is worth running on a spare board today, and not yet on anything you depend on. <a href="{{root}}switch.html">Why it moved to C++</a></p>
@@ -58,12 +58,12 @@ PID  NAME       STATE  CORE  STACK       CPU
     <div><h3>Accounts</h3><p>Salted SHA-256 passwords, roles, per-user home directories, and a guided first run.</p></div>
     <div><h3>Wi-Fi and the network</h3><p>Scan, connect, saved networks with sealed passwords, autoconnect. <code>wget</code>, <code>curl</code>, <code>ping</code>, <code>nslookup</code>, HTTPS.</p></div>
     <div><h3>Packages</h3><p>Install by name from a repository, upgrade, remove. Compiled <code>.app</code> files that load at runtime, sandboxed on the RP2350.</p></div>
-    <div><h3>Recovery</h3><p>A black box that survives a reset. <code>safeboot</code> loads nothing. Three failed starts load nothing, then restore the saved firmware, and only then rebuild the filesystem. (Working since v2.01-beta.)</p></div>
+    <div><h3>Recovery</h3><p>A black box that survives a reset. <code>safeboot</code> loads nothing. After two failed starts the board loads nothing extra, and after three it goes back to the older firmware if one is kept. It never deletes your files to fix a start.</p></div>
   </div>
 </section>
 
 <section class="wrap sec" id="commands">
-  <div class="sec-head"><div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>A sampling</div><h2>Commands at a glance</h2><p>What the shell gives you out of the box. The full reference is in the <a href="{{root}}docs/v2.html">docs</a>.</p></div>
+  <div class="sec-head"><div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>A sampling</div><h2>Commands at a glance</h2><p>What the shell gives you out of the box. <a href="{{root}}docs/commands.html">Every command</a> is in the guides.</p></div>
   <div class="cmds">
     <div class="panel"><h3>Filesystem</h3><pre>ls            <span class="m"># size and timestamp</span>
 tree /os      <span class="m"># recursive tree</span>
@@ -84,10 +84,10 @@ mpu           <span class="m"># what the guard enforces</span>
 compat        <span class="m"># what this board supports</span>
 settings</pre></div>
     <div class="panel"><h3>Tasks and diagnostics</h3><pre>ps            <span class="m"># pid, core, stack, CPU</span>
-bg httpd      <span class="m"># in the background</span>
+bg wget http://...
 kill 7
-task add 60 ntp sync
-service add httpd
+sudo task add 3600 ntp sync
+sudo service add tailnet run
 logdump       <span class="m"># survives a reboot</span></pre></div>
   </div>
 </section>
@@ -109,9 +109,9 @@ logdump       <span class="m"># survives a reboot</span></pre></div>
 <section class="wrap sec" id="more">
   <div class="sec-head"><div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>Next</div><h2>Next steps</h2></div>
   <div class="links">
-    <a class="link-card" href="{{root}}docs/v2.html"><h3>Documentation</h3><p>Command tables, shell controls, registry keys, the security model and known limitations.</p></a>
+    <a class="link-card" href="{{root}}docs/index.html"><h3>Guides</h3><p>Install it, use it, go online, connect parts, and fix a problem. In the order you need it.</p></a>
     <a class="link-card" href="{{root}}releases.html"><h3>Releases</h3><p>What changed in each release, and the roadmap.</p></a>
-    <a class="link-card" href="{{root}}PackageDev.html"><h3>Build a package</h3><p>Write a command in C, build a <code>.app</code> against the SDK, push it over serial.</p></a>
+    <a class="link-card" href="{{root}}docs/write-a-package.html"><h3>Write a package</h3><p>A new command of your own, in four steps.</p></a>
     <a class="link-card" href="{{root}}phylax-d2.html"><h3>Phylax D2</h3><p>A pocket multi-radio tool built around RPCortex. In development.</p></a>
     <a class="link-card" href="https://github.com/dash1101/RPCortex/issues" target="_blank" rel="noopener"><h3>Issue tracker</h3><p>Found a bug or want a feature? Open an issue on GitHub.</p></a>
   </div>

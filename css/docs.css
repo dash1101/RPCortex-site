@@ -1,0 +1,136 @@
+/* ---- the guides (docs/): the side menu, the page, the list of headings, search ----
+   Made by site/guides.py from site/data/guides.json and site/docs/*.md. The layout is
+   the one phylaxlabs.app has in phylax.css (change both), in this site's colours. */
+.vh { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.guide { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: clamp(28px, 4vw, 60px); padding-block: clamp(24px, 4vw, 44px) 48px; }
+.g-side { position: sticky; z-index: 5; top: 76px; align-self: start; max-height: calc(100vh - 88px); overflow-y: auto; padding: 4px 8px 16px 4px; scrollbar-width: thin; scrollbar-color: var(--line-hi) transparent; }
+.g-menu > summary { display: none; }
+.g-menu nav { font-size: .92rem; }
+.g-menu h2 { font: 600 12px/1.3 var(--mono); color: var(--faint); margin: 20px 0 6px; padding: 0 10px; }
+.g-menu ul { list-style: none; margin: 0; padding: 0; }
+.g-menu a { display: block; color: var(--dim); text-decoration: none; padding: 5px 10px; border-radius: 8px; line-height: 1.4; }
+.g-menu a:hover { color: var(--text); background: rgba(255,255,255,.04); }
+.g-menu a[aria-current="page"] { color: var(--text); background: rgba(91,155,255,.12); box-shadow: inset 2px 0 0 var(--accent); }
+
+.g-search { position: sticky; top: 0; z-index: 2; margin-bottom: 12px; background: var(--ink-1); border-radius: 10px; box-shadow: 0 0 0 5px var(--ink-1); }
+.g-search[hidden] { display: none; }
+.g-search input { width: 100%; min-height: 42px; padding: 0 40px 0 13px; background: var(--ink-0); color: var(--text); border: 1px solid var(--line-hi); border-radius: 10px; font: 400 16px/1.2 var(--body); }
+.g-search input::placeholder { color: var(--faint); opacity: 1; }
+.g-search input::-webkit-search-cancel-button { filter: grayscale(1) invert(.7); }
+.g-search > kbd { position: absolute; right: 9px; top: 9px; min-width: 24px; text-align: center; color: var(--faint); pointer-events: none; }
+.g-search input:focus ~ kbd, .g-search input:not(:placeholder-shown) ~ kbd { display: none; }
+#g-hits { position: fixed; z-index: 30; width: min(460px, calc(100vw - 32px)); max-height: min(70vh, 560px); overflow-y: auto; margin-top: 6px; padding: 6px; background: var(--ink-2); border: 1px solid var(--line-hi); border-radius: 12px; box-shadow: 0 18px 50px rgba(0,0,0,.6); }
+#g-hits[hidden] { display: none; }
+#g-hits a { display: block; padding: 9px 12px; border-radius: 8px; color: var(--dim); text-decoration: none; font-size: .88rem; line-height: 1.45; }
+#g-hits a strong { display: block; color: var(--text); font-size: .97rem; font-weight: 600; }
+#g-hits a:hover, #g-hits a[aria-selected="true"] { background: rgba(91,155,255,.14); }
+#g-hits mark { background: none; color: var(--accent-hover); font-weight: 600; }
+#g-hits p { margin: 0; padding: 10px 12px; color: var(--dim); }
+
+.g-body { min-width: 0; max-width: 760px; align-content: start; }
+.g-body > h1 { font-size: clamp(2rem, 4.4vw, 2.9rem); line-height: 1.1; margin: 0 0 6px; color: var(--text); }
+.g-body > h2 { scroll-margin-top: 84px; }
+.g-body > p > strong:first-child:last-child { color: var(--text); }
+.g-crumb { font: 500 13px/1.4 var(--mono); color: var(--faint); margin: 0; }
+.g-crumb a { color: var(--dim); }
+.g-body li > pre { margin: 8px 0; }
+.g-toc { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; background: rgba(255,255,255,.015); }
+.g-body .g-toc h2 { font: 600 12px/1.3 var(--mono); color: var(--faint); margin: 0 0 8px; padding: 0; border: 0; }
+.g-body .g-toc ul { list-style: none; padding: 0; gap: 0; columns: 2; column-gap: 28px; display: block; }
+.g-toc a { display: block; padding: 4px 0; color: var(--dim); text-decoration: none; font-size: .93rem; line-height: 1.4; break-inside: avoid; }
+.g-toc a:hover { color: var(--text); }
+.g-toc code { background: none; padding: 0; }
+@media (min-width: 1280px) {
+  .guide.has-toc { grid-template-columns: 236px minmax(0, 1fr) 0; }
+  .guide.has-toc .g-body { max-width: none; padding-right: 246px; position: relative; }
+  .guide.has-toc .g-toc { position: absolute; right: 0; top: 0; bottom: 0; width: 200px; border: 0; padding: 0; background: none; }
+  .g-toc > h2, .g-toc > ul { position: sticky; }
+  .g-body .g-toc h2 { top: 92px; }
+  .g-body .g-toc ul { top: 118px; columns: 1; border-left: 1px solid var(--line); }
+  .g-toc a { padding: 4px 0 4px 14px; font-size: .87rem; margin-left: -1px; border-left: 2px solid transparent; }
+  .g-toc a[aria-current] { color: var(--text); border-left-color: var(--accent); }
+}
+.g-applies { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .88rem; color: var(--faint); }
+.g-around { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
+.g-around a { display: block; padding: 13px 18px; border: 1px solid var(--line-hi); border-radius: 12px; color: var(--text); text-decoration: none; font-weight: 600; line-height: 1.4; }
+.g-around a:hover { border-color: rgba(91,155,255,.45); background: rgba(255,255,255,.03); }
+.g-around small { display: block; color: var(--faint); font: 400 12px/1.5 var(--mono); }
+.g-next { text-align: right; grid-column: 2; }
+.g-prev { grid-column: 1; }
+
+/* the front page of the guides */
+.g-front { max-width: 900px; }
+.g-front .lede { margin: 8px 0 26px; }
+.g-path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: s; }
+.g-path a { display: block; height: 100%; padding: 16px 18px; border: 1px solid var(--line-hi); border-radius: 14px; background: var(--ink-2); color: var(--text); text-decoration: none; }
+.g-path a:hover { border-color: rgba(91,155,255,.45); background: var(--ink-3); }
+.g-path li { counter-increment: s; }
+.g-path a::before { content: counter(s); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 600 13px/1 var(--mono); margin-bottom: 10px; }
+.g-path strong { display: block; font: 600 1.1rem/1.3 var(--display); }
+.g-path span { display: block; margin-top: 4px; color: var(--dim); font-size: .92rem; line-height: 1.5; }
+.g-groups { columns: 2; column-gap: 48px; margin-top: 44px; }
+.g-groups section { break-inside: avoid; padding-bottom: 36px; }
+.g-groups h2 { font-size: 1.35rem; margin-bottom: 4px; }
+.g-groups section > p { color: var(--dim); margin: 0 0 10px; font-size: .95rem; }
+.g-body .g-list, .g-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.g-list li { padding: 9px 0; border-top: 1px solid var(--line); }
+.g-list a { font-weight: 600; }
+.g-front .g-list a { color: var(--text); text-decoration-color: rgba(91,155,255,.45); }
+.g-list span { display: block; color: var(--dim); font-size: .92rem; line-height: 1.5; }
+
+/* one line that says whether a part has run on a board */
+.g-status { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; padding: 13px 16px; border: 1px solid var(--line-hi); border-radius: 12px; background: var(--ink-2); }
+.g-status i { width: 10px; height: 10px; border-radius: 50%; margin-top: 7px; background: var(--warn); }
+.g-status[data-tone="ok"] i { background: var(--ok); }
+.g-status strong { display: block; }
+.g-status span { font-size: .94rem; }
+
+@media (max-width: 900px) {
+  .guide { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 16px; }
+  .g-side { position: relative; top: 0; max-height: none; overflow: visible; padding: 0; }
+  .g-menu > summary { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line-hi); border-radius: 10px; cursor: pointer; font-weight: 600; list-style: none; }
+  .g-menu > summary::-webkit-details-marker { display: none; }
+  .g-menu > summary::before { content: ""; width: 14px; height: 10px; background: linear-gradient(currentColor 0 0) 0 0/100% 2px no-repeat, linear-gradient(currentColor 0 0) 0 50%/100% 2px no-repeat, linear-gradient(currentColor 0 0) 0 100%/100% 2px no-repeat; }
+  .g-menu[open] > summary { border-radius: 10px 10px 0 0; }
+  .g-menu nav { border: 1px solid var(--line-hi); border-top: 0; border-radius: 0 0 10px 10px; padding: 10px 8px 14px; font-size: 1rem; }
+  .g-menu a { padding: 9px 10px; }
+  .g-search { position: relative; background: none; box-shadow: none; }
+  .g-search > kbd { display: none; }
+  .g-path { grid-template-columns: minmax(0, 1fr); }
+  .g-groups { columns: 1; margin-top: 34px; }
+}
+@media (max-width: 560px) {
+  .g-body .g-toc ul { columns: 1; }
+  .g-around { grid-template-columns: minmax(0, 1fr); }
+  .g-next, .g-prev { grid-column: 1; }
+  .g-path a { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; }
+  .g-path a::before { grid-row: 1 / 3; margin: 2px 0 0; }
+}
+@media (max-width: 900px) { #g-hits { position: absolute; left: 0; right: 0; width: auto; } }
+@media (max-width: 560px) {
+  .g-body .tbl-wrap table { font-size: .87rem; }
+  .g-body .tbl-wrap th, .g-body .tbl-wrap td { padding: 9px 8px 9px 0; overflow-wrap: break-word; }
+  .g-body .tbl-wrap code { font-size: .8rem; padding-inline: .25em; }
+}
+
+/* a code block says where its lines are typed */
+.g-body pre { position: relative; }
+.g-body pre[data-l] { padding-top: 36px; }
+.g-l { user-select: none; position: absolute; left: 18px; top: 11px; font: 500 11.5px/1.3 var(--mono); color: var(--faint); }
+.g-body pre[data-l="computer"] { border-left: 3px solid #a78bfa; } .g-body pre[data-l="board"] { border-left: 3px solid var(--accent); }
+.g-body pre[data-l="output"] { background: var(--ink-1); color: var(--dim); }
+.g-pic { margin: 0; } .g-pic img { display: block; width: 100%; height: auto; border: 1px solid var(--line-hi); border-radius: 12px; }
+.g-pic figcaption { margin-top: 8px; color: var(--faint); font-size: .88rem; }
+
+/* the list of commands */
+.g-cmd { padding: 14px 0 16px; border-top: 1px solid var(--line); min-width: 0; }
+.g-cmd h3 { scroll-margin-top: 84px; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.g-cmd h3 code { background: none; padding: 0; font-size: 1rem; color: var(--text); font-weight: 600; }
+.g-cmd > p { margin: 4px 0 0; } .g-cmd .g-eg { margin-top: 10px; color: var(--faint); font-size: .88rem; }
+.g-body .g-cmd ul { list-style: none; padding: 0; margin: 8px 0 0; gap: 5px; }
+.g-cmd li { font-size: .93rem; overflow-wrap: anywhere; } .g-cmd li span { margin-left: 8px; }
+.g-who { font: 500 11.5px/1 var(--mono); color: var(--warn); border: 1px solid var(--line-hi); border-radius: 999px; padding: 4px 9px; text-decoration: none; }
+a.g-who:hover { border-color: var(--accent); }
+
+.g-body ul, .g-body ol { grid-template-columns: minmax(0, 1fr); }
+.g-body code, .g-body pre { font-variant-ligatures: none; }   /* the mono face would join -- and <- into one sign */
