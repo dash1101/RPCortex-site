@@ -1,0 +1,17 @@
+<h1 id="ibutton-reader">iButton reader</h1>
+<p>An iButton is a round metal key, the size of a coin cell, that you touch to a reader. Some buildings and tills use them. This reads the number of a <strong>DS1990</strong> key.</p>
+<div class="g-status" data-tone="wait"><i aria-hidden="true"></i><div><strong>Not tried on a board yet</strong><span>The software is written and tested on a computer. It has not been tried with the real part wired up yet.</span></div></div>
+<h2 id="wires">Wires</h2>
+<p>Two wires, and a resistor.</p>
+<ol><li>The middle contact of the probe goes to a free GPIO. This guide uses <strong>GPIO 2</strong> (pin 4).</li><li>The outer ring goes to <strong>GND</strong>.</li><li>A <strong>4.7k resistor</strong> goes between GPIO 2 and <strong>3V3</strong>. It is needed. The Pico's own resistor is too weak for this.</li></ol>
+<p>This part has no pin of its own yet, so tell the software:</p>
+<pre><code>d1 pins set ibutton 2
+d1 service restart</code></pre>
+<h2 id="read-a-key">Read a key</h2>
+<ol><li>Open <strong>iButton</strong> in <strong>Tools</strong>. It starts reading at once, for five seconds.</li><li>Touch the key to both contacts and hold it still.</li></ol>
+<p>You see the number of the key and its type. Press the knob to read again. In a terminal:</p>
+<pre><code>ibutton read 2</code></pre>
+<h2 id="what-it-cannot-do">What it cannot do</h2>
+<p>It shows the number. It cannot save it, write it to another key, or pretend to be a key.</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul><li><strong>Nothing answered</strong>: press the key on more firmly, so that it touches the middle and the ring.</li><li><strong>bad checksum - hold still</strong>: the key moved while it was being read.</li></ul>

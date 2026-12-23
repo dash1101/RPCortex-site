@@ -1,0 +1,40 @@
+<h1 id="something-is-wrong">Something is wrong</h1>
+<p>Find what you see, and try the steps in order.</p>
+<h2 id="the-screen-is-dark">The screen is dark</h2>
+<ol><li><strong>Is it on?</strong> Touch the knob. The screen goes dark after two minutes by itself.</li><li><strong>Is the software running?</strong> In a terminal:<pre><code>d1 service status</code></pre><p>If it says <strong>stopped</strong>, type <code>d1 service start</code> and read what it says.</p></li><li><strong>"No panel answered on I2C"</strong> means that the screen is not found. Check its four wires. SDA and SCL are swapped more often than anything else. SDA goes to GPIO 0 (pin 1), and SCL to GPIO 1 (pin 2).</li><li><strong>It is found, but still dark.</strong> The setting for the kind of screen is wrong. Type <code>d1 service stop</code>, then <code>d1 display test</code>, and <a href="guide:d1/mod-screen#pick-the-right-kind">set the one you can read</a>.</li></ol>
+<h2 id="the-picture-is-shifted-or-torn">The picture is shifted or torn</h2>
+<p>The same thing: wrong kind of screen. The SH1106 and the SSD1306 are easy to mix up. Run <code>d1 display test</code>.</p>
+<h2 id="the-knob-or-a-button-does-not-work">The knob or a button does not work</h2>
+<ul><li><strong>It turns the wrong way</strong>: <strong>System</strong>, <strong>Display</strong>, <strong>Encoder</strong>.</li><li><strong>Nothing happens at all</strong>: check that the GND of the knob is connected.</li><li><strong>It goes back or home all the time</strong>: a four-legged button needs a quarter turn.</li></ul>
+<p>Is it the wiring or the software? You can press the controls from a terminal. If this moves the screen, the software is fine:</p>
+<pre><code>d1 tap sel
+d1 tap back</code></pre>
+<h2 id="a-part-does-not-answer">A part does not answer</h2>
+<ol><li>Unplug the board, and check the wires on the <a href="guide:d1/modules">part's own page</a>.</li><li>Check its power. Most parts need 3.3 V.</li><li>Open <strong>System</strong>, <strong>Hardware</strong>, and hold the knob to look again.</li><li>Check the pins: <code>d1 pins</code> shows what the software expects, and <code>d1 pins check</code> finds clashes.</li></ol>
+<p>An app with <strong>a line through it</strong> means that its part was not found, or has no pin. Press it to read which.</p>
+<p>The apps say <strong>Set them in System, Hardware</strong>. That screen only shows the pins. To change one, use <code>d1 pins set</code> in a terminal.</p>
+<h2 id="the-board-restarts-by-itself">The board restarts by itself</h2>
+<p>Most often it is power. Radios need the most when they send.</p>
+<ul><li>Use a short USB cable and a good charger.</li><li>Take the parts off, and add them back one by one.</li><li>Stay under 300 mA for everything on the 3.3 V pin.</li></ul>
+<p><code>logdump</code> shows what the board wrote down before it restarted.</p>
+<h2 id="a-command-is-refused">A command is refused</h2>
+<ul><li><strong>"changes the system. Run it with sudo"</strong>: put <code>sudo</code> in front. It asks for the password you chose at the first start.</li><li><strong>"sudo needs a password and this job has no terminal"</strong>: the screen wants to do something that needs your password. Type <code>sudo -v</code> in a terminal, and try again within five minutes. After <code>sudo d1 setup</code> and a restart, this does not come back.</li><li><strong>"needs an admin account"</strong>: you are signed in as <code>guest</code>. Sign in as <code>root</code>.</li></ul>
+<h2 id="wi-fi-does-not-join">Wi-Fi does not join</h2>
+<ul><li>The board only uses <strong>2.4 GHz</strong>. A network with only 5 GHz does not show up.</li><li><strong>Wrong password</strong>: hold the knob on the network to forget it, and join again.</li><li><strong>Radio unavailable</strong>: is <strong>Incognito</strong> on? Hold <strong>Home</strong> and look.</li></ul>
+<h2 id="the-clock-is-wrong">The clock is wrong</h2>
+<p>The board forgets the time without power. Open <strong>System</strong>, <strong>Settings</strong>, <strong>Clock</strong> and choose <strong>Sync Clock</strong>. If only the hour is wrong, change <strong>Timezone</strong>.</p>
+<h2 id="an-update-did-not-work">An update did not work</h2>
+<ul><li><strong>It says the package is running</strong>: <code>d1 service stop</code>, then try again.</li><li><strong>"Checksum mismatch"</strong>: the list of packages is old. Type <code>pkg update</code> and try again.</li><li><strong>It does not fit in memory</strong>: restart the board and install before you start anything else.</li></ul>
+<h2 id="the-screen-is-locked-and-i-forgot-the-code">The screen is locked and I forgot the code</h2>
+<p>In a terminal:</p>
+<pre><code>d1 pin clear</code></pre>
+<h2 id="start-fresh">Start fresh</h2>
+<p>From mild to strong:</p>
+<ol><li><code>d1 service restart</code> starts the screen again.</li><li><code>reboot</code> restarts the board.</li><li><strong>Reset settings</strong>, in <strong>System</strong>, <strong>Settings</strong>, puts every setting back. That includes saved Wi-Fi networks and pins you moved. Your files stay.</li></ol>
+<h2 id="ask-for-help">Ask for help</h2>
+<p>Collect these first. They answer most questions:</p>
+<pre><code>d1 status
+d1 scan
+d1 pins
+d1 logs</code></pre>
+<p>Then <a href="https://phylaxlabs.app/contact" target="_blank" rel="noopener">get in touch</a>.</p>

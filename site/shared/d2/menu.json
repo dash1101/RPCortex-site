@@ -1,0 +1,67 @@
+{
+ "id": "d2",
+ "title": "Phylax D2",
+ "card": "The next device: one board made for the job, with a color screen. It is a prototype and is not for sale yet.",
+ "heading": "Phylax D2 guides",
+ "fcc": "<p class=\"fcc-note\">This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.</p>",
+ "description": "How the Phylax D2 is designed: its hardware, its software, the mesh and the roadmap.",
+ "lede": "How the Phylax D2 is designed, and how far along it is. It is a prototype and is not for sale yet.",
+ "home": "https://phylaxlabs.app/",
+ "at": "docs/d2/",
+ "groups": [
+  {
+   "id": "about",
+   "title": "About it",
+   "text": "What it is, and where it stands.",
+   "pages": [
+    {
+     "id": "overview",
+     "nav": "What the Phylax D2 is",
+     "desc": "Why it exists, and how it compares with the D1.",
+     "words": "prototype introduction price compare d1 difference status",
+     "title": "What the Phylax D2 is",
+     "applies": ""
+    },
+    {
+     "id": "roadmap",
+     "nav": "Roadmap",
+     "desc": "What is done, and what comes next.",
+     "words": "when date progress plan next prototype",
+     "title": "Phylax D2 roadmap",
+     "applies": ""
+    }
+   ]
+  },
+  {
+   "id": "how",
+   "title": "How it is designed",
+   "text": "The parts and the software.",
+   "pages": [
+    {
+     "id": "hardware",
+     "nav": "Inside it",
+     "desc": "The two processors, and every radio on the board.",
+     "words": "rp2350b esp32-c5 st25r3916 cc1101 sx1276 gps battery screen specs parts",
+     "title": "Inside the Phylax D2",
+     "applies": ""
+    },
+    {
+     "id": "software",
+     "nav": "Software",
+     "desc": "RPCortex on the D2, apps, and Flipper Zero files.",
+     "words": "rpcortex apps firmware flipper sub ir nfc messages",
+     "title": "The Phylax D2's software",
+     "applies": ""
+    },
+    {
+     "id": "mesh",
+     "nav": "The Phylax mesh",
+     "desc": "Messages that travel from device to device, without a phone network.",
+     "words": "lora messages encrypted meshtastic groups voice push-to-talk",
+     "title": "The Phylax mesh",
+     "applies": ""
+    }
+   ]
+  }
+ ]
+}

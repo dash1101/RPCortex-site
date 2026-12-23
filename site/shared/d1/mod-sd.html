@@ -1,0 +1,17 @@
+<h1 id="microsd-card">microSD card</h1>
+<p>A card slot lets you bring files to the device: songs, scripts and codes.</p>
+<div class="g-status" data-tone="wait"><i aria-hidden="true"></i><div><strong>Not tried on a board yet</strong><span>The software is written and tested on a computer. It has not been tried with the real part wired up yet.</span></div></div>
+<blockquote><p><strong>The device can read a card, but not write to one.</strong> What you record is saved on the board instead.</p></blockquote>
+<h2 id="which-one-to-buy">Which one to buy</h2>
+<ul><li><strong>The module:</strong> a microSD module for SPI, with six pins.</li><li><strong>The card:</strong> up to 32 GB, formatted as <strong>FAT32</strong>. Bigger cards usually come as exFAT, which it cannot read. You can format one as FAT32 on a computer.</li></ul>
+<h2 id="wires">Wires</h2>
+<div class="wires"><table><thead><tr><th scope="col">On the module</th><td></td><th scope="col">On the Pico 2 W</th><th scope="col"><span class="vh">Note</span></th></tr></thead><tbody><tr style="--w:#f97316"><td><span class="w-end">VCC</span></td><td class="w-line" aria-hidden="true"><i></i></td><td><b>VBUS (5 V from USB)</b> <span class="w-pin">pin 40</span></td><td class="w-note">Or 3V3, if your module is a 3.3 V one</td></tr><tr style="--w:#6b7280"><td><span class="w-end">GND</span></td><td class="w-line" aria-hidden="true"><i></i></td><td><b>GND</b> <span class="w-pin">any GND pin</span></td><td class="w-note"></td></tr><tr style="--w:#fbbf24"><td><span class="w-end">SCK</span></td><td class="w-line" aria-hidden="true"><i></i></td><td><b>GPIO 18</b> <span class="w-pin">pin 24</span></td><td class="w-note">Shared</td></tr><tr style="--w:#60a5fa"><td><span class="w-end">MOSI</span></td><td class="w-line" aria-hidden="true"><i></i></td><td><b>GPIO 19</b> <span class="w-pin">pin 25</span></td><td class="w-note">Shared</td></tr><tr style="--w:#4ade80"><td><span class="w-end">MISO</span></td><td class="w-line" aria-hidden="true"><i></i></td><td><b>GPIO 16</b> <span class="w-pin">pin 21</span></td><td class="w-note">Shared</td></tr><tr style="--w:#a3a3a3"><td><span class="w-end">CS</span></td><td class="w-line" aria-hidden="true"><i></i></td><td><b>GPIO 9</b> <span class="w-pin">pin 12</span></td><td class="w-note"></td></tr></tbody></table></div>
+<p>Look at your module first. One with a small voltage regulator on it wants 5 V, and that only comes from the USB cable. If you want to run on a <a href="guide:d1/mod-battery">battery</a>, get a module made for 3.3 V and connect its power to 3V3.</p>
+<h2 id="test-it">Test it</h2>
+<p>Put the card in and open <strong>Files</strong> in <strong>Tools</strong>. <strong>SD</strong> shows how much room the card has, or <strong>no card</strong>. In a terminal:</p>
+<pre><code>sd status</code></pre>
+<p>If it says there is no card, <code>sd mount</code> looks again.</p>
+<h2 id="use-it">Use it</h2>
+<p>The card appears as the folder <code>/sd</code>.</p>
+<ul><li>Open and read files in <strong>Files</strong>.</li><li>Copy one to the board: <code>cp /sd/gate.sub /nova/codes/subghz/</code></li><li>Play <a href="guide:d1/music">music</a> straight from the card.</li></ul>
+<p>Type <code>sd unmount</code> before you pull the card out.</p>

@@ -1,0 +1,20 @@
+<h1 id="what-the-radios-can-see">What the radios can see</h1>
+<p>The Pico 2 W has Wi-Fi and Bluetooth built in. This page is about what they can pick up, and what they never will.</p>
+<div class="tbl-wrap"><table><thead><tr><th></th><th>It sees</th><th>It does not see</th></tr></thead><tbody><tr><td><strong>Wi-Fi</strong></td><td>Access points: name, address, channel, strength and security</td><td>Phones, laptops and cameras that are only connected to one</td></tr><tr><td><strong>Bluetooth</strong></td><td>Devices that announce themselves: address, name and strength</td><td>Devices that are quiet, or switched off</td></tr></tbody></table></div>
+<h2 id="why-wi-fi-shows-so-little">Why Wi-Fi shows so little</h2>
+<p>An access point calls out its name many times a second. The Pico's radio hears those calls. To hear everything else, a radio needs a special "monitor mode", and this one does not have it.</p>
+<p>So these things are <strong>not possible</strong> on a Phylax D1, with any version of the software:</p>
+<ul><li>Recording Wi-Fi traffic</li><li>Seeing which networks a phone is looking for</li><li>Sending or detecting "deauth" attacks</li><li>Noticing a phone by its Wi-Fi as it passes</li></ul>
+<p>After you join a network, you can still see <a href="guide:d1/wifi#see-what-is-on-your-network">who else answers on it</a>.</p>
+<h2 id="why-bluetooth-shows-so-much">Why Bluetooth shows so much</h2>
+<p>Almost every Bluetooth gadget announces itself: headphones, watches, lights, sensors. That is how your phone finds them.</p>
+<ul><li><strong>The strength</strong> tells you roughly how close it is. Walls and people make it weaker.</li><li><strong>There is no direction.</strong> One antenna can hear how loud something is, not where it is. Walking around gives you the answer.</li><li><strong>Many addresses are made up.</strong> Phones change theirs every so often, so that nobody can follow them. The list shows these as <strong>(random)</strong>.</li></ul>
+<p>The device does not say who made a gadget. It shows the name that the gadget sends.</p>
+<h2 id="it-only-looks-when-you-do">It only looks when you do</h2>
+<p><a href="guide:d1/bluetooth">Radar and Presence</a> scan while they are open. Nothing keeps watch in the background.</p>
+<h2 id="what-the-device-gives-away">What the device gives away</h2>
+<p>Your own device can be noticed too:</p>
+<ul><li>When it joins a network, the network sees its address and its name. Version 1.9.0 always uses the same address.</li><li>It does not send Bluetooth signals by itself. <strong>Ping a phone</strong> does, for ten seconds.</li><li><strong>Incognito</strong> <a href="guide:d1/settings#turn-wi-fi-and-bluetooth-off">turns both radios off</a>.</li></ul>
+<h2 id="the-radios-you-add">The radios you add</h2>
+<p>The CC1101, the LoRa radio and the NFC reader are separate, and each hears only its own band.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Radio</th><th>Band</th><th>Good for</th></tr></thead><tbody><tr><td><a href="guide:d1/mod-subghz">CC1101</a></td><td>300 to 348, 387 to 464, 779 to 928 MHz</td><td>Remotes, doorbells, simple sensors</td></tr><tr><td><a href="guide:d1/mod-lora">SX1276</a></td><td>The band your module is made for</td><td>Messages over a long distance</td></tr><tr><td><a href="guide:d1/mod-nfc">PN532</a></td><td>13.56 MHz</td><td>Cards and tags, a few centimeters away</td></tr></tbody></table></div>

@@ -1,0 +1,25 @@
+<h1 id="badusb">BadUSB</h1>
+<p>Plugged into a computer, the Phylax D1 can act as a keyboard and type out a script you saved. People use it to set up new machines, and to show how a stranger's USB stick can be dangerous.</p>
+<div class="g-status" data-tone="wait"><i aria-hidden="true"></i><div><strong>Not tried on a board yet</strong><span>The app is written and tested on a computer. Typing into a real computer from the D1's screen has not been tried yet.</span></div></div>
+<blockquote><p><strong>Only use it on a computer that is yours, or where you have permission.</strong> It types into whatever window is open, very fast, and it cannot see what happens.</p></blockquote>
+<h2 id="run-one">Run one</h2>
+<ol><li>Plug the Phylax D1 into the computer.</li><li>On the computer, click where the text should go. An empty text file is a good start.</li><li>Open <strong>BadUSB</strong> in <strong>Tools</strong>, pick a script and press.</li><li>It asks first. Choose <strong>Run</strong>.</li></ol>
+<p><code>sudo d1 setup</code> puts three harmless examples in place: one types a line, one shows off the features, and one locks a Windows PC.</p>
+<blockquote><p><strong>A known fault in 1.9.0:</strong> the row you are on is a blank white bar, because the name is drawn in the same color as the bar. The question that follows does show the name, so read it before you choose <strong>Run</strong>.</p></blockquote>
+<h2 id="write-your-own">Write your own</h2>
+<p>Scripts are text files in <code>/nova/badusb</code>. They use DuckyScript, a simple language with one command on each line:</p>
+<pre><code>REM Opens Notepad on Windows and says hello
+DELAY 500
+GUI r
+DELAY 500
+STRING notepad
+ENTER
+DELAY 1000
+STRING Hello from a Phylax D1!
+ENTER</code></pre>
+<div class="tbl-wrap"><table><thead><tr><th>Line</th><th>What it does</th></tr></thead><tbody><tr><td><code>REM</code></td><td>A note to yourself. It is skipped.</td></tr><tr><td><code>DELAY 500</code></td><td>Waits 500 milliseconds</td></tr><tr><td><code>STRING hello</code></td><td>Types the text</td></tr><tr><td><code>ENTER</code>, <code>TAB</code>, <code>ESC</code></td><td>Presses that key</td></tr><tr><td><code>GUI r</code></td><td>Holds the Windows or Command key and presses r</td></tr><tr><td><code>CTRL ALT DELETE</code></td><td>Presses keys together</td></tr></tbody></table></div>
+<p>Most Flipper Zero scripts run as they are, including <code>HOLD</code>, <code>REPEAT</code> and <code>ALTSTRING</code>. A script can be up to 8 KB. Leave a longer <code>DELAY</code> when a computer is slow to open something.</p>
+<h2 id="from-a-terminal">From a terminal</h2>
+<pre><code>badusb hello.txt
+usbmode</code></pre>
+<p>The first one runs a script. The second one shows what the USB port is doing. The keyboard and the <a href="guide:d1/files#move-files-to-and-from-a-computer">USB drive</a> cannot be on at the same time.</p>

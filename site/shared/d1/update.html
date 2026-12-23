@@ -1,0 +1,27 @@
+<h1 id="update-or-remove">Update or remove</h1>
+<h2 id="see-if-there-is-an-update">See if there is an update</h2>
+<p>Open <strong>Updates</strong> in <strong>System</strong>. It checks both the Phylax D1 and RPCortex over Wi-Fi.</p>
+<div class="shots one"><figure><img src="pic:img/d1/sim/updates.png" width="512" height="256" alt="Both are up to date." loading="lazy" decoding="async"><figcaption>Both are up to date.</figcaption></figure></div>
+<p>In a terminal, the same answers come from <code>pkg update</code> followed by <code>pkg info phylaxd1</code>, and from <code>update check</code>.</p>
+<h2 id="update-the-phylax-d1">Update the Phylax D1</h2>
+<p>In a terminal:</p>
+<pre><code>pkg update
+sudo pkg install phylaxd1</code></pre>
+<p>If the screen starts by itself (you ran <code>sudo d1 setup</code>), it goes off for a moment and comes back by itself. If you started the screen by hand, stop it first with <code>d1 service stop</code>, and start it again afterwards with <code>d1 service start</code>.</p>
+<p>Your settings, your saved codes and your files stay where they are.</p>
+<h3 id="from-the-screen">From the screen</h3>
+<p>When there is a new version, press the knob in <strong>Updates</strong>. The board restarts, installs it, and restarts again.</p>
+<p>This only works on a board that signs in by itself. Otherwise the install would wait at a password that nobody can type. To allow it, run <code>sudo autonomy on</code> in a terminal. Then anybody with a USB cable is signed in too, so think about whether you want that.</p>
+<h2 id="update-rpcortex">Update RPCortex</h2>
+<pre><code>sudo update install</code></pre>
+<p>It downloads the new version, checks it, and restarts. If a new version does not start, the board goes back to the old one.</p>
+<h2 id="coming-from-the-nova-d1">Coming from the Nova D1</h2>
+<p>Before December 2026 the Phylax D1 was called the Nova D1, and its package was <code>novad1</code>. This moves you over:</p>
+<pre><code>sudo update install
+pkg update
+sudo pkg upgrade</code></pre>
+<p><code>pkg upgrade</code> puts <code>phylaxd1</code> in the place of <code>novad1</code>, with your settings and files. The commands <code>novad1</code> and <code>d1</code> still work.</p>
+<h2 id="take-it-off">Take it off</h2>
+<pre><code>d1 service stop
+sudo pkg remove phylaxd1</code></pre>
+<p>What is left is an ordinary RPCortex board. Your files in <code>/nova</code> stay, so you can install the Phylax D1 again later and carry on. If you ran <code>sudo d1 setup</code>, the board still tries to start the screen when it powers on. See the list with <code>service list</code>, and remove that line by its number, for example <code>sudo service remove 1</code>.</p>

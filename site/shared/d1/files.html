@@ -1,0 +1,27 @@
+<h1 id="files-and-saved-codes">Files and saved codes</h1>
+<p>Everything you record or save stays on the board, in its own memory. It is still there after a restart.</p>
+<h2 id="where-things-are">Where things are</h2>
+<div class="tbl-wrap"><table><thead><tr><th>Folder</th><th>What is in it</th></tr></thead><tbody><tr><td><code>/nova/codes/subghz</code></td><td>Radio recordings, as <code>.sub</code> files</td></tr><tr><td><code>/nova/codes/nfc</code></td><td>Saved cards, as <code>.nfc</code> files</td></tr><tr><td><code>/nova/codes/totp</code></td><td>Keys for two-factor codes</td></tr><tr><td><code>/nova/badusb</code></td><td>BadUSB scripts</td></tr><tr><td><code>/nova/scripts</code></td><td>Scripts of RPCortex commands</td></tr><tr><td><code>/nova/apps</code></td><td>Apps you <a href="guide:d1/own-app">made yourself</a></td></tr><tr><td><code>/nova/music</code></td><td>Songs, unless you chose another folder</td></tr><tr><td><code>/nova/logs</code></td><td>Wardrive files</td></tr><tr><td><code>/nova/waypoints.txt</code></td><td>Places you saved with the GPS</td></tr><tr><td><code>/sd</code></td><td>The <a href="guide:d1/mod-sd">microSD card</a>, when there is one</td></tr></tbody></table></div>
+<p>If a folder is not there yet, make it in a terminal, for example with <code>mkdir /nova/music</code>.</p>
+<p>The folder is called <code>nova</code> because the Phylax D1 used to be the Nova D1. The name stays, so that nobody's files get lost.</p>
+<h2 id="look-around-on-the-device">Look around on the device</h2>
+<div class="shots one"><figure><img src="pic:img/d1/sim/files.png" width="512" height="256" alt="The board&#x27;s own memory, and the card." loading="lazy" decoding="async"><figcaption>The board's own memory, and the card.</figcaption></figure></div>
+<p>Open <strong>Files</strong> in <strong>Tools</strong>. Press to open a folder or read a file. <strong>Back</strong> goes up. Hold the knob to delete. A folder has to be empty before you can delete it.</p>
+<p>It cannot copy or rename. Use a terminal for that, with <code>cp</code> and <code>mv</code>.</p>
+<h2 id="move-files-to-and-from-a-computer">Move files to and from a computer</h2>
+<h3 id="with-rpc-studio">With RPC Studio</h3>
+<p><a href="https://rpc.phylaxlabs.app/tool" target="_blank" rel="noopener">RPC Studio</a> shows the board's files in your browser. Connect the board, open <strong>Files</strong>, and drag things in and out. This is the easiest way.</p>
+<h3 id="as-a-usb-drive">As a USB drive</h3>
+<p>The board can also show up as a small drive.</p>
+<p><strong>From the board to the computer:</strong></p>
+<pre><code>cp /nova/codes/nfc/card_04a1b2c3.nfc /usb/
+download</code></pre>
+<p><strong>From the computer to the board:</strong> type <code>download</code> and copy your files onto the drive called <strong>RPCORTEX</strong>. Press a key in the terminal when you are done. The files are now in <code>/usb</code>. Move them to where they belong:</p>
+<pre><code>mv /usb/gate.sub /nova/codes/subghz/</code></pre>
+<p>The drive is a tray for passing things over. It only shows what is in <code>/usb</code>, not the whole board.</p>
+<h3 id="on-a-card">On a card</h3>
+<p>You can read a card, but not write to one. So a card brings files in. Copy them over with <code>cp /sd/gate.sub /nova/codes/subghz/</code>.</p>
+<h2 id="room">Room</h2>
+<p>A Pico 2 W has about 1.8 MB for files, and packages use some of it. The <strong>Files</strong> app shows how much is free, and so does the command <code>df</code>.</p>
+<h2 id="your-flipper-zero-files">Your Flipper Zero files</h2>
+<p><code>.sub</code>, <code>.nfc</code> and BadUSB files use the same format here. <a href="guide:d1/flipper-map">With a Flipper Zero</a> says what works in which direction.</p>

@@ -1,0 +1,367 @@
+{
+ "id": "d1",
+ "title": "Phylax D1",
+ "card": "The one you build yourself. What to buy, how to wire it, and how to use every part of it.",
+ "heading": "Phylax D1 guides",
+ "description": "Guides for the Phylax D1: what to buy, how to wire it, how to install the software and how to use every part of it.",
+ "lede": "Everything about building and using the Phylax D1, in the order you need it. New here? Start at step 1.",
+ "path": [
+  {
+   "id": "intro",
+   "title": "What it is",
+   "text": "What the Phylax D1 does, and what it takes to build one."
+  },
+  {
+   "id": "bom",
+   "title": "Buy the parts",
+   "text": "Three shopping lists, from about $20."
+  },
+  {
+   "id": "build",
+   "title": "Wire it up",
+   "text": "The screen, the knob and two buttons first."
+  },
+  {
+   "id": "install",
+   "title": "Install",
+   "text": "One file onto the board, then one command."
+  },
+  {
+   "id": "first-start",
+   "title": "First start",
+   "text": "Check the screen, join Wi-Fi, start by itself."
+  },
+  {
+   "id": "modules",
+   "title": "Add a part",
+   "text": "Radios, NFC, GPS and more, one at a time."
+  }
+ ],
+ "home": "https://phylaxlabs.app/",
+ "at": "docs/d1/",
+ "groups": [
+  {
+   "id": "start",
+   "title": "Start here",
+   "text": "Find out if this is for you.",
+   "pages": [
+    {
+     "id": "intro",
+     "nav": "What the Phylax D1 is",
+     "desc": "What it does, what you need, and how the pieces fit together.",
+     "words": "about introduction overview beginner kit multi-tool",
+     "title": "What the Phylax D1 is",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2."
+    },
+    {
+     "id": "status",
+     "nav": "What works today",
+     "desc": "Each feature, and whether it has run on a real board yet.",
+     "words": "status progress tested confirmed missing not yet 1.9.0",
+     "title": "What works today",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2."
+    }
+   ]
+  },
+  {
+   "id": "build",
+   "title": "Build one",
+   "text": "From a pile of parts to a working screen.",
+   "pages": [
+    {
+     "id": "bom",
+     "nav": "Parts and prices",
+     "desc": "What to buy, what it costs, and what to leave out for now.",
+     "words": "bom shopping list cost buy order bill of materials",
+     "title": "Parts and prices",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2."
+    },
+    {
+     "id": "build",
+     "nav": "Wire it up",
+     "desc": "The Pico 2 W with every pin marked, and the first parts to connect.",
+     "words": "wiring connect breadboard jumper pinout power 3.3 V ground solder",
+     "title": "Wire it up",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2."
+    },
+    {
+     "id": "install",
+     "nav": "Install the software",
+     "desc": "Put RPCortex on the Pico 2 W, then add the Phylax D1.",
+     "words": "flash firmware uf2 bootsel setup pkg install phylaxd1",
+     "title": "Install the software",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2."
+    },
+    {
+     "id": "first-start",
+     "nav": "First start",
+     "desc": "Turn the screen on, check it, and have it start by itself.",
+     "words": "boot service autostart d1 setup boot check clock wifi",
+     "title": "First start",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2."
+    }
+   ]
+  },
+  {
+   "id": "use",
+   "title": "Use it",
+   "text": "What each app does and how to work it.",
+   "pages": [
+    {
+     "id": "controls",
+     "nav": "Find your way around",
+     "desc": "The knob, the buttons, the home screen, typing, and the power menu.",
+     "words": "controls knob back home select hold keyboard gestures menu help sleep shut down",
+     "title": "Find your way around",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2."
+    },
+    {
+     "id": "wifi",
+     "nav": "Wi-Fi and networks",
+     "desc": "Join a network, look around it, and make a map of access points.",
+     "words": "wifi lan wardrive wigle scan join password saved networks ping",
+     "title": "Wi-Fi and networks",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2."
+    },
+    {
+     "id": "bluetooth",
+     "nav": "Bluetooth",
+     "desc": "See what is nearby, find a lost gadget, and know when yours is home.",
+     "words": "ble radar presence locate ping scan devices",
+     "title": "Bluetooth",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2."
+    },
+    {
+     "id": "apps",
+     "nav": "Apps and tools",
+     "desc": "Two-factor codes, timer, shell, scripts, the App Store and the rest.",
+     "words": "totp 2fa timer stopwatch torch dice counter shell scripts store commands logs alerts",
+     "title": "Apps and tools",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2."
+    },
+    {
+     "id": "badusb",
+     "nav": "BadUSB",
+     "desc": "Have it type a saved script into a computer.",
+     "words": "hid keyboard ducky duckyscript payload rubber",
+     "title": "BadUSB",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2."
+    },
+    {
+     "id": "music",
+     "nav": "Music",
+     "desc": "Play WAV files to a Bluetooth speaker.",
+     "words": "media audio speaker wav headphones song",
+     "title": "Music",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2."
+    },
+    {
+     "id": "files",
+     "nav": "Files and saved codes",
+     "desc": "Where things are saved, and how to move them to and from a computer.",
+     "words": "download usb drive copy storage folder export import transfer sub nfc",
+     "title": "Files and saved codes",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2."
+    },
+    {
+     "id": "settings",
+     "nav": "Settings, lock and radios off",
+     "desc": "Every setting, the screen lock, and Incognito.",
+     "words": "brightness pin password privacy incognito stealth timezone name favourites favorites layout",
+     "title": "Settings, lock and radios off",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2."
+    },
+    {
+     "id": "update",
+     "nav": "Update or remove",
+     "desc": "Get a newer version, or take the Phylax D1 off the board.",
+     "words": "upgrade uninstall version novad1 rollback",
+     "title": "Update or remove",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2."
+    }
+   ]
+  },
+  {
+   "id": "parts",
+   "words": "connect wire wires wiring how to",
+   "title": "Parts, one by one",
+   "text": "How to wire each part, how to test it, and what it does today.",
+   "pages": [
+    {
+     "id": "modules",
+     "nav": "All parts at a glance",
+     "desc": "Every part the software supports, and how to add one.",
+     "words": "modules supported hardware scan sys check",
+     "title": "All parts at a glance",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2, with a Raspberry Pi Pico 2 W."
+    },
+    {
+     "id": "mod-screen",
+     "nav": "Screen",
+     "desc": "A 2.42 inch OLED: SSD1309, SH1106 or SSD1306.",
+     "words": "oled display panel i2c ssd1309 sh1106 ssd1306 blank",
+     "title": "Screen",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2, with a Raspberry Pi Pico 2 W."
+    },
+    {
+     "id": "mod-knob",
+     "nav": "Knob and buttons",
+     "desc": "An EC11 rotary encoder, and Back and Home.",
+     "words": "encoder ec11 rotary button back home controls backwards reversed",
+     "title": "Knob and buttons",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2, with a Raspberry Pi Pico 2 W."
+    },
+    {
+     "id": "mod-subghz",
+     "nav": "Sub-GHz radio (CC1101)",
+     "desc": "Record and replay your own fixed-code remotes.",
+     "words": "cc1101 433 315 868 915 mhz garage remote fob gate capture replay sub antenna",
+     "title": "Sub-GHz radio (CC1101)",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2, with a Raspberry Pi Pico 2 W."
+    },
+    {
+     "id": "mod-lora",
+     "nav": "LoRa (SX1276)",
+     "desc": "Short text messages over a long distance.",
+     "words": "sx1276 sx1278 ra-02 rfm95 messages long range radio meshtastic antenna",
+     "title": "LoRa (SX1276)",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2, with a Raspberry Pi Pico 2 W."
+    },
+    {
+     "id": "mod-nfc",
+     "nav": "NFC reader (PN532)",
+     "desc": "Read tap cards and tags, and save what is on them.",
+     "words": "pn532 rfid card tag mifare ntag 13.56 dump uid dip switch",
+     "title": "NFC reader (PN532)",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2, with a Raspberry Pi Pico 2 W."
+    },
+    {
+     "id": "mod-ir",
+     "nav": "Infrared receiver",
+     "desc": "Sees the signal from a TV remote.",
+     "words": "ir vs1838b tsop remote tv 38 khz infrared",
+     "title": "Infrared receiver",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2, with a Raspberry Pi Pico 2 W."
+    },
+    {
+     "id": "mod-gps",
+     "nav": "GPS",
+     "desc": "Your position, waypoints, and the exact time.",
+     "words": "neo-6m neo-m8n satellite position waypoint nmea location clock",
+     "title": "GPS",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2, with a Raspberry Pi Pico 2 W."
+    },
+    {
+     "id": "mod-sd",
+     "nav": "microSD card",
+     "desc": "Open files from a card.",
+     "words": "sd card storage fat32 slot reader",
+     "title": "microSD card",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2, with a Raspberry Pi Pico 2 W."
+    },
+    {
+     "id": "mod-dht11",
+     "nav": "Temperature and humidity",
+     "desc": "A DHT11 sensor for the Climate app.",
+     "words": "dht11 dht22 climate sensor humidity weather",
+     "title": "Temperature and humidity",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2, with a Raspberry Pi Pico 2 W."
+    },
+    {
+     "id": "mod-battery",
+     "nav": "Battery",
+     "desc": "Run it without a cable, and see how full the cell is.",
+     "words": "lipo tp4056 charger power divider voltage vsys gauge percent",
+     "title": "Battery",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2, with a Raspberry Pi Pico 2 W."
+    },
+    {
+     "id": "mod-buzzer",
+     "nav": "Buzzer, vibration and light",
+     "desc": "Hear or feel it when something happens.",
+     "words": "buzzer beep vibrate motor led haptic notification alert",
+     "title": "Buzzer, vibration and light",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2, with a Raspberry Pi Pico 2 W."
+    },
+    {
+     "id": "mod-ibutton",
+     "nav": "iButton reader",
+     "desc": "Read the number of a round metal contact key.",
+     "words": "ibutton ds1990 1-wire onewire dallas key",
+     "title": "iButton reader",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2, with a Raspberry Pi Pico 2 W."
+    }
+   ]
+  },
+  {
+   "id": "help",
+   "title": "Fix a problem",
+   "text": "Start with what you see.",
+   "pages": [
+    {
+     "id": "fix",
+     "nav": "Something is wrong",
+     "desc": "A dark screen, a silent part, a refused command, and what to do about each.",
+     "words": "troubleshooting help error broken blank black screen not working sudo refused repair",
+     "title": "Something is wrong",
+     "applies": "Written for Phylax D1 1.9.0 on RPCortex v2."
+    }
+   ]
+  },
+  {
+   "id": "ref",
+   "title": "Look it up",
+   "text": "For when you know what you need.",
+   "pages": [
+    {
+     "id": "commands",
+     "nav": "Commands",
+     "desc": "The d1 commands, and the RPCortex commands for each radio.",
+     "words": "command line shell reference d1 phylaxd1 subghz lora nfc bt sd reg",
+     "title": "Commands",
+     "applies": ""
+    },
+    {
+     "id": "wiring",
+     "nav": "Pin maps",
+     "desc": "The full pin table for each board, and how to move a pin.",
+     "words": "pins gpio pinout table esp32 pico plus wiring map",
+     "title": "Pin maps",
+     "applies": ""
+    },
+    {
+     "id": "radio",
+     "nav": "What the radios can see",
+     "desc": "What Wi-Fi and Bluetooth can pick up, and what they never will.",
+     "words": "monitor mode packet capture deauth pcap random address limits",
+     "title": "What the radios can see",
+     "applies": ""
+    },
+    {
+     "id": "flipper-map",
+     "nav": "With a Flipper Zero",
+     "desc": "Which Flipper files open here, and how the two compare.",
+     "words": "flipper compatibility sub nfc ir badusb comparison",
+     "title": "With a Flipper Zero",
+     "applies": ""
+    },
+    {
+     "id": "own-app",
+     "nav": "Make your own app",
+     "desc": "A small text file that adds an icon to the home screen.",
+     "words": "napp write develop app custom button",
+     "title": "Make your own app",
+     "applies": ""
+    },
+    {
+     "id": "micropython",
+     "nav": "The older MicroPython build",
+     "desc": "The Phylax D1 for RPCortex v1, and for the ESP32-S3.",
+     "words": "esp32 esp32-s3 micropython v1 python apps web panel mesh setup vela",
+     "title": "The older MicroPython build",
+     "applies": ""
+    }
+   ]
+  }
+ ]
+}

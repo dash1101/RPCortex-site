@@ -10,6 +10,7 @@ python3 site/build.py --check    # build to a scratch folder and only check link
 python3 site/build.py --out DIR --status "Draft preview"   # a complete copy for a preview
 python3 site/test_guides.py      # every command a guide shows, held against the released system
 python3 site/test_md.py          # the markdown converter
+python3 site/shared_guides.py --check   # are the guides copied between the two sites up to date?
 ```
 
 A build fails on a broken link, a missing anchor, or a `{{placeholder}}` left unfilled.
@@ -47,6 +48,7 @@ To change which boards show as run on hardware, edit `releases/boards.json` in t
 |---|---|
 | Wording on the home, Get, Releases or Roadmap page | `site/pages/<page>.html` |
 | The roadmap | `site/data/roadmap.json` (one entry per release; each block is a paragraph, a label, a list of items with `done`, or a note) |
+| A Phylax D1 or D2 guide | not here: `docs/` in phylax-site, see "Guides on both sites" |
 | A guide (RPCortex v2) | `site/docs/<name>.md`, rendered to `docs/<name>.html` |
 | The order, groups, names and descriptions of the guides, and the words people search for | `site/data/guides.json` |
 | The list of commands | nothing by hand: `python3 site/commands.py` after a release |
@@ -63,7 +65,8 @@ the **released** version and nothing newer. Short sentences, words a beginner kn
 
 **Add one.** Write `site/docs/<name>.md`, starting with a `# Title`, and add it to a group in `site/data/guides.json` (the
 build stops if the two do not match). The menu, the front page, previous and next, the list of headings and the search
-follow. A link to another guide is written `[text](other-guide.md#heading)`.
+follow. A link to another guide is written `[text](other-guide.md#heading)`, and to a Phylax one
+`[text](../d1/wifi.md)` or, for all of them, `[text](../d1/)`.
 
 A code block says where it is typed: ` ```board `, ` ```computer `, ` ```output ` (what comes back) or ` ```file `. The top of
 `site/guides.py` lists the pieces a guide can ask for, such as `{{commands:files}}` and `{{status:desk}}`. When a part
@@ -75,6 +78,7 @@ has run on a real board, change its status line and `site/docs/limits.md`.
 python3 site/commands.py         # the commands of the newest tags, into site/data/commands.json
 python3 site/test_guides.py      # what no longer matches
 python3 site/build.py
+python3 site/shared_guides.py    # the copy on phylaxlabs.app
 ```
 
 The Studio version named under the Studio guides is in `site/data/guides.json` ("applies").
@@ -83,7 +87,39 @@ The Studio version named under the Studio guides is in `site/data/guides.json` (
 **Old addresses.** `docs/v2` and `PackageDev` were single long pages. `moved` in `guides.json` sends each of their headings to
 its new place, and the build checks that the place exists. `docs?v=v1.0.0` and the like still open the old versions.
 
-`site/md.py`, `js/docs.js` and the layout in `css/docs.css` come from phylaxlabs.app; carry a fix in one over to the other.
+**Addresses.** The guides here are at `docs/<name>`, their first page at `docs/rpcortex/`, and the Phylax ones at `docs/d1/` and `docs/d2/`.
+`docs/#use` and the like, from when `docs/` was the first page of the RPCortex guides, still go to the right place.
+
+`site/md.py` comes from phylaxlabs.app; carry a fix in one over to the other.
+
+## Guides on both sites
+
+phylaxlabs.app and rpc.phylaxlabs.app show the same guides, each in its own look. Every guide has one home, where it is edited:
+Phylax D1 and D2 in phylax-site, RPCortex in RPCortex-site. The other site has a copy in `site/shared/` and `img/shared/`.
+**Never edit those two folders**: the next copy replaces them.
+
+After changing a guide here, or its place in the menu, with the other repository beside this one:
+
+```
+python3 site/build.py                    # this site
+python3 site/shared_guides.py            # copy these guides to the other site, and rebuild it
+python3 site/shared_guides.py --check    # is anything out of date, in either direction? (exit 1 if so)
+```
+
+Another place for the other repository goes at the end: `python3 site/shared_guides.py ../some/phylax-site`. Commit both
+repositories, and publish this one first: the copies name the pages here as their originals. `build.py` prints a line when it
+finds the other site's copy out of date.
+
+The copy is finished HTML, one file per guide, with the menu as JSON beside it. That way a site builds from its own repository
+alone and does not need the other one's building blocks (command cards, wiring tables), and a change is easy to read in a
+diff. Addresses in it are written `guide:d1/wifi`, `site:` or `pic:`, and `site/shared_guides.py` turns them into links that stay
+on the site being read. That file also makes the menu, the pages, the front page and the search index of all sections.
+It and `js/docs.js` are the same in both repositories, and the check says when they differ. The styles of the pieces are in
+`css/docs.css` and in `phylax.css` there: a new kind of piece needs its style in both.
+
+A copied page has the original as its canonical address and is not in this site's sitemap. The front page of the guides
+(`docs/`) is `front` in `site/data/guides.json`. The FCC notice of the D2 section is copied with it, and the build stops
+if a D2 guide or the front page lacks it.
 
 ## Carried pages
 

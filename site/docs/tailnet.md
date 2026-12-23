@@ -48,6 +48,6 @@ For your own server, add `--login-server` and its address to `tailnet up`. `--ho
 
 ## Good to know
 
-- It needs a lot of memory. Next to the [Phylax D1](https://phylaxlabs.app/docs/) software, there is little room for anything else.
+- It needs a lot of memory. Next to the [Phylax D1](../d1/) software, there is little room for anything else.
 - With MagicDNS on, you can use names instead of addresses. `ping laptop` works from the board.
 - The board can't be an exit node, and it can't share your home network with the others.

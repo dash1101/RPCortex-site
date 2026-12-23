@@ -1,0 +1,43 @@
+<h1 id="make-your-own-app">Make your own app</h1>
+<p>An app for the Phylax D1 is one small text file. It gives you an icon on the home screen, and a list of commands behind it. You do not have to program anything.</p>
+<h2 id="your-first-app">Your first app</h2>
+<p>Make a file called <code>checkup.napp</code> with this in it:</p>
+<pre><code>app.name: Checkup
+app.ver: 1.0
+app.category: System
+app.kind: rows
+
+Memory = free
+Storage = df
+Set the clock = ntp sync
+Wi-Fi = wifi status</code></pre>
+<p>Copy it to <code>/nova/apps</code> on the board. If that folder does not exist, make it with <code>mkdir /nova/apps</code>. <a href="guide:d1/files#move-files-to-and-from-a-computer">Files and saved codes</a> shows how to get a file across. Then type <code>d1 apps</code>, which looks for new apps, and go to the home screen.</p>
+<p>Each line is one row in the app: a name, an equals sign, and the command it runs. The answer appears on the screen, and you can scroll through it.</p>
+<h2 id="the-lines-at-the-top">The lines at the top</h2>
+<div class="tbl-wrap"><table><thead><tr><th>Line</th><th>What it does</th></tr></thead><tbody><tr><td><code>app.name</code></td><td>The name under the icon. The only one you must have.</td></tr><tr><td><code>app.ver</code></td><td>A version, for <code>d1 apps</code></td></tr><tr><td><code>app.category</code></td><td>The folder: <code>Wireless</code>, <code>Sensors</code>, <code>Tools</code>, <code>System</code> or <code>Testing</code>. It is <code>Tools</code> if you leave it out.</td></tr><tr><td><code>app.kind</code></td><td>Always <code>rows</code></td></tr></tbody></table></div>
+<p>A line that starts with <code>#</code> is a note for people.</p>
+<h2 id="what-you-can-use">What you can use</h2>
+<p>You can run every command that is <strong>part of RPCortex</strong>: <code>wifi</code>, <code>subghz</code>, <code>lora</code>, <code>nfc</code>, <code>bt</code>, <code>ls</code>, <code>cat</code>, <code>df</code>, <code>ping</code>, <code>ntp</code>, <code>script</code> and so on.</p>
+<p>You cannot run commands that come from <strong>another package</strong>, such as <code>calc</code> or <code>i2cscan</code>. They work in a terminal, but not from an app.</p>
+<p>For more than one command in a row, write a <a href="guide:d1/apps#scripts">script</a> and start it from your app:</p>
+<pre><code>Good morning = script /nova/scripts/morning.rps</code></pre>
+<h2 id="some-ideas">Some ideas</h2>
+<p>One button for each code you use at home:</p>
+<pre><code>app.name: My house
+app.category: Wireless
+app.kind: rows
+
+Gate = subghz tx @/nova/codes/subghz/gate.sub
+Lamp on = subghz tx @/nova/codes/subghz/lamp_on.sub
+Lamp off = subghz tx @/nova/codes/subghz/lamp_off.sub</code></pre>
+<p>This works for codes you recorded and saved on the device. They are sent on the frequency the radio is set to, so set that first in the Sub-GHz app if a code needs another one.</p>
+<h2 id="limits">Limits</h2>
+<ul><li>Eight apps, with up to twelve rows each</li><li>A file of up to 2 KB, with the <code>app.</code> lines in the first 512 characters</li></ul>
+<h2 id="share-it">Share it</h2>
+<p>If your file is on the web, somebody else can install it with one command. The address must end in the file's name:</p>
+<pre><code>d1 apps install https://example.com/checkup.napp
+d1 apps remove app_checkup</code></pre>
+<p>Only install apps from people you trust. An app runs commands on your device.</p>
+<h2 id="if-it-does-not-show-up">If it does not show up</h2>
+<p><code>d1 apps</code> lists every app, and says <strong>bad file</strong> if something is wrong with yours. Press on its icon to read what.</p>
+<p>Python apps from the <a href="guide:d1/micropython">older MicroPython build</a> do not run here.</p>

@@ -1,6 +1,6 @@
 /* ---- the guides (docs/): the side menu, the page, the list of headings, search ----
-   Made by site/guides.py from site/data/guides.json and site/docs/*.md. The layout is
-   the one phylaxlabs.app has in phylax.css (change both), in this site's colours. */
+   Made by site/shared_guides.py from site/docs/*.md and the copied Phylax guides. The layout and
+   the pieces are the ones phylaxlabs.app has in phylax.css (change both), in this site's colours. */
 .vh { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .guide { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: clamp(28px, 4vw, 60px); padding-block: clamp(24px, 4vw, 44px) 48px; }
 .g-side { position: sticky; z-index: 5; top: 76px; align-self: start; max-height: calc(100vh - 88px); overflow-y: auto; padding: 4px 8px 16px 4px; scrollbar-width: thin; scrollbar-color: var(--line-hi) transparent; }
@@ -23,6 +23,7 @@
 #g-hits[hidden] { display: none; }
 #g-hits a { display: block; padding: 9px 12px; border-radius: 8px; color: var(--dim); text-decoration: none; font-size: .88rem; line-height: 1.45; }
 #g-hits a strong { display: block; color: var(--text); font-size: .97rem; font-weight: 600; }
+#g-hits a small { display: block; margin-bottom: 1px; color: var(--faint); font: 500 11.5px/1.5 var(--mono); }
 #g-hits a:hover, #g-hits a[aria-selected="true"] { background: rgba(91,155,255,.14); }
 #g-hits mark { background: none; color: var(--accent-hover); font-weight: 600; }
 #g-hits p { margin: 0; padding: 10px 12px; color: var(--dim); }
@@ -68,10 +69,26 @@
 .g-path a::before { content: counter(s); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 600 13px/1 var(--mono); margin-bottom: 10px; }
 .g-path strong { display: block; font: 600 1.1rem/1.3 var(--display); }
 .g-path span { display: block; margin-top: 4px; color: var(--dim); font-size: .92rem; line-height: 1.5; }
+.g-switch { display: flex; gap: 2px; padding: 3px; margin: 0 0 10px; border: 1px solid var(--line-hi); border-radius: 11px; }
+.g-menu .g-switch a { flex: 1 1 auto; text-align: center; padding: 7px 3px; font-size: .81rem; font-weight: 600; white-space: nowrap; }
+.g-menu .g-switch a[aria-current] { color: var(--text); background: rgba(91,155,255,.18); }
+.g-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.g-card { padding: 24px 26px; border: 1px solid var(--line-hi); border-radius: 16px; background: var(--ink-2); }
+.g-card h2 { font-size: 1.6rem; margin: 0 0 6px; }
+.g-card h2 a { color: var(--text); text-decoration: none; }
+.g-card h2 a:hover { text-decoration: underline; text-decoration-color: rgba(91,155,255,.45); }
+.g-card > p:not(.fcc-note) { color: var(--dim); margin: 0 0 14px; }
+.g-card ul { list-style: none; margin: 0 0 16px; padding: 0; }
+.g-card li a { display: block; padding: 8px 0; border-top: 1px solid var(--line); color: var(--text); text-decoration-color: rgba(91,155,255,.45); }
+.g-wide { grid-column: 1 / -1; }
+.g-wide ul { columns: 2; column-gap: 40px; }
+.g-wide li { break-inside: avoid; }
+.g-all { font-weight: 600; }
+.g-more { margin-top: 44px; }
 .g-groups { columns: 2; column-gap: 48px; margin-top: 44px; }
 .g-groups section { break-inside: avoid; padding-bottom: 36px; }
 .g-groups h2 { font-size: 1.35rem; margin-bottom: 4px; }
-.g-groups section > p { color: var(--dim); margin: 0 0 10px; font-size: .95rem; }
+.g-groups section > p:not(.fcc-note) { color: var(--dim); margin: 0 0 10px; font-size: .95rem; }
 .g-body .g-list, .g-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
 .g-list li { padding: 9px 0; border-top: 1px solid var(--line); }
 .g-list a { font-weight: 600; }
@@ -96,12 +113,14 @@
   .g-menu a { padding: 9px 10px; }
   .g-search { position: relative; background: none; box-shadow: none; }
   .g-search > kbd { display: none; }
-  .g-path { grid-template-columns: minmax(0, 1fr); }
+  .g-path, .g-cards { grid-template-columns: minmax(0, 1fr); }
+  .g-menu .g-switch a { font-size: .95rem; }
   .g-groups { columns: 1; margin-top: 34px; }
 }
 @media (max-width: 560px) {
   .g-body .g-toc ul { columns: 1; }
   .g-around { grid-template-columns: minmax(0, 1fr); }
+  .g-wide ul { columns: 1; }
   .g-next, .g-prev { grid-column: 1; }
   .g-path a { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; }
   .g-path a::before { grid-row: 1 / 3; margin: 2px 0 0; }
@@ -134,3 +153,59 @@ a.g-who:hover { border-color: var(--accent); }
 
 .g-body ul, .g-body ol:not(.g-path) { grid-template-columns: minmax(0, 1fr); }
 .g-body code, .g-body pre { font-variant-ligatures: none; }   /* the mono face would join -- and <- into one sign */
+
+/* ---- the pieces of the Phylax D1 and D2 guides, as in phylax.css ---- */
+.fcc-note { margin: clamp(20px, 3vw, 32px) 0 0; max-width: 78ch; padding-left: 12px; border-left: 2px solid var(--line); font: 400 12px/1.6 var(--mono); color: var(--faint); }
+/* which wire goes where */
+.wires { border: 1px solid var(--line-hi); border-radius: 14px; background: var(--ink-0); padding: 6px 16px 10px; overflow-x: auto; }
+.prose .wires table { font-size: .94rem; }
+.prose .wires th, .prose .wires td { background: none; border: 0; padding: 7px 0; vertical-align: middle; }
+.prose .wires th { color: var(--faint); font: 500 12px/1.4 var(--mono); text-align: left; white-space: nowrap; }
+.wires .w-end { display: inline-block; padding: 3px 10px; border: 1px solid var(--w); border-radius: 7px; color: var(--text); font: 500 13px/1.4 var(--mono); }
+.wires .w-line { width: 22%; min-width: 34px; padding-inline: 0 10px !important; }
+.wires .w-line i { display: block; height: 3px; border-radius: 3px; background: var(--w); }
+.wires .w-off .w-line i { background: repeating-linear-gradient(90deg, var(--line-hi) 0 5px, transparent 5px 10px); }
+.wires b { color: var(--text); font-weight: 600; white-space: nowrap; }
+.wires .w-pin, .wires .w-none { color: var(--dim); font-size: .87rem; white-space: nowrap; }
+.prose .wires .w-note { color: var(--faint); font-size: .85rem; line-height: 1.4; padding-left: 14px; }
+
+/* the Pico 2 W with its pins */
+.pico { margin: 0; }
+.pico svg { display: block; width: 100%; max-width: 560px; height: auto; margin-inline: auto; }
+.pico .pcb { fill: #14361f; stroke: #2a6b3f; }
+.pico .usb { fill: #9aa0ab; }
+.pico text { font: 500 10.5px/1 var(--body); fill: #e8f5ec; }
+.pico .n { font: 400 9px/1 var(--mono); fill: #9fc9ae; }
+.pico .g { font: 600 10.5px/1 var(--mono); }
+.pico .r { font-size: 11.5px; fill: var(--text); }
+.pico .r.f { fill: var(--faint); }
+.pico .k-bus, .pico-key .k-bus { fill: #60a5fa; background: #60a5fa; }
+.pico .k-spi, .pico-key .k-spi { fill: #fbbf24; background: #fbbf24; }
+.pico .k-ctl, .pico-key .k-ctl { fill: #c084fc; background: #c084fc; }
+.pico .k-io, .pico-key .k-io { fill: #4ade80; background: #4ade80; }
+.pico .k-v3, .pico-key .k-v3 { fill: #ef4444; background: #ef4444; }
+.pico .k-v5, .pico-key .k-v5 { fill: #f97316; background: #f97316; }
+.pico .k-gnd, .pico-key .k-gnd { fill: #6b7280; background: #6b7280; }
+.pico .k-free, .pico-key .k-free { fill: #e5e7eb; background: #e5e7eb; }
+.pico .k-none { fill: #3f5a48; }
+.pico figcaption { margin-top: 14px; font-size: .9rem; color: var(--faint); }
+.pico-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 8px; color: var(--dim); }
+.pico-key span { display: inline-flex; align-items: center; gap: 7px; }
+.pico-key i { width: 10px; height: 10px; border-radius: 3px; }
+
+/* screens from the simulator */
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap: 14px; }
+.shots figure { margin: 0; }
+.shots.one { max-width: 420px; }
+.shots img { display: block; width: 100%; height: auto; image-rendering: pixelated; border-radius: 10px; border: 1px solid var(--line-hi); padding: 6px; background: var(--ink-0); }
+.shots figcaption { margin-top: 6px; color: var(--faint); font-size: .87rem; line-height: 1.45; }
+@media (max-width: 560px) {
+  /* a wire's note goes under it, so the pins keep the width */
+  .wires tr { display: grid; grid-template-columns: auto minmax(20px, 1fr) auto; align-items: center; column-gap: 10px; }
+  .wires .w-line { width: auto; min-width: 0; padding: 0 !important; }
+  .prose .wires .w-note { grid-column: 1 / -1; padding: 0 0 6px; }
+  .prose .wires .w-note:empty { display: none; }
+  .prose .wires thead td, .prose .wires thead th:last-child { display: none; }
+  .prose .wires thead tr { grid-template-columns: 1fr auto; }
+  .shots { grid-template-columns: minmax(0, 340px); }
+}

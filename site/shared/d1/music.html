@@ -1,0 +1,14 @@
+<h1 id="music">Music</h1>
+<p>The <strong>Media</strong> app plays music from the device to a Bluetooth speaker or headphones. It is in <strong>Tools</strong>.</p>
+<div class="g-status" data-tone="wait"><i aria-hidden="true"></i><div><strong>Not tried on a board yet</strong><span>The player is written and tested on a computer. It has not been tried with a real speaker yet.</span></div></div>
+<div class="shots one"><figure><img src="pic:img/d1/sim/media.png" width="512" height="256" alt="The first screen: the speaker, what is playing, and three choices." loading="lazy" decoding="async"><figcaption>The first screen: the speaker, what is playing, and three choices.</figcaption></figure></div>
+<h2 id="get-your-music-ready">Get your music ready</h2>
+<p>It plays <strong>WAV files only</strong>: 16-bit, 44.1 kHz, mono or stereo. <a href="https://ffmpeg.org" target="_blank" rel="noopener">FFmpeg</a>, a free program, converts other files on your computer:</p>
+<pre><code>ffmpeg -i song.mp3 -ar 44100 -sample_fmt s16 song.wav</code></pre>
+<p>Put them in <code>/nova/music</code>. A folder works as a playlist. WAV files are big, about 10 MB for each minute in stereo, and the board has less than 2 MB, so music really needs a <a href="guide:d1/mod-sd">microSD card</a>. To use a folder on the card, type this once in a terminal:</p>
+<pre><code>reg set Apps.NovaD1_Music /sd/music</code></pre>
+<h2 id="connect-and-play">Connect and play</h2>
+<ol><li>Put the speaker in pairing mode.</li><li>Open <strong>Media</strong>, then <strong>Speaker</strong>, then <strong>Scan for speakers</strong>. It takes about twelve seconds.</li><li>Press on your speaker to connect. It is remembered for next time.</li><li>Go back, open <strong>Music</strong>, and press on a song. To play a whole folder, hold the knob on it.</li></ol>
+<h2 id="while-it-plays">While it plays</h2>
+<p><strong>Now Playing</strong> has four buttons: previous, play or stop, next, and volume. Turn the knob to pick one and press to use it. Holding the knob always stops the music.</p>
+<p>There is no pause. <strong>Stop</strong> goes back to the start of the song.</p>

@@ -1,0 +1,32 @@
+<h1 id="apps-and-tools">Apps and tools</h1>
+<p>These apps need no extra parts. They are in the <strong>Tools</strong> folder, except where it says otherwise.</p>
+<h2 id="two-factor-codes-totp">Two-factor codes (TOTP)</h2>
+<p>Many websites ask for a six-digit code when you sign in. <strong>TOTP</strong> shows those codes, like an authenticator app on a phone.</p>
+<div class="shots one"><figure><img src="pic:img/d1/sim/totp.png" width="512" height="256" alt="Before the first account is added." loading="lazy" decoding="async"><figcaption>Before the first account is added.</figcaption></figure></div>
+<ol><li>On the website, choose to set up an authenticator app, and look for "enter the key by hand". You need that key.</li><li>Open <strong>TOTP</strong> and press the knob.</li><li>Type a name, then the key. Hold the knob to finish each one.</li></ol>
+<p>Turn the knob to switch between accounts. Hold it to delete one.</p>
+<p>It can be easier to do this from a computer. Put a text file with the key in <code>/nova/codes/totp</code>, for example <code>github.txt</code>. See <a href="guide:d1/files">Files and saved codes</a>.</p>
+<blockquote><p><strong>The clock must be right</strong>, or the codes will be wrong. And the keys are saved as plain text, so anybody who has the device can read them. Keep another copy of anything important.</p></blockquote>
+<h2 id="small-apps">Small apps</h2>
+<div class="tbl-wrap"><table><thead><tr><th>App</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Timer</strong></td><td>Counts down from 15 seconds to an hour, then beeps. Keep it open while it runs.</td></tr><tr><td><strong>Torch</strong></td><td>Makes the whole screen white. Turn the knob to set how bright.</td></tr><tr><td><strong>Dice</strong></td><td>Rolls a die with 4 to 100 sides</td></tr><tr><td><strong>Counter</strong></td><td>Counts up when you press. Hold to start again at zero.</td></tr><tr><td><strong>Base Conv</strong></td><td>Shows a number in decimal, hex and binary</td></tr><tr><td><strong>Clock</strong></td><td>The time. Turn the knob for a stopwatch, which keeps running when you leave. In <strong>Sensors</strong>.</td></tr></tbody></table></div>
+<h2 id="messages-from-the-device">Messages from the device</h2>
+<p>When something happens, such as a timer or a new message, a banner shows for three seconds. With a <a href="guide:d1/mod-buzzer">buzzer or motor</a> you hear or feel it too.</p>
+<ul><li><strong>Alerts</strong> keeps the last 20, until the next restart.</li><li><strong>Logs</strong> keeps the last 60 lines, even after a restart.</li></ul>
+<p>You can send one yourself from a terminal: <code>d1 notify Tea is ready</code></p>
+<h2 id="commands-without-typing">Commands without typing</h2>
+<p><strong>Commands</strong> is a list of twelve ready-made questions, such as memory, storage and pins. Every one of them only looks. None of them changes anything.</p>
+<h2 id="the-shell">The shell</h2>
+<p><strong>Shell</strong> is the RPCortex command line on the small screen. Hold the knob to type a command, then press to run it. Pressing with nothing typed shows your last commands.</p>
+<p>For more than a few words, use a computer. <a href="guide:d1/commands">Commands</a> lists what you can type.</p>
+<h2 id="scripts">Scripts</h2>
+<p>A script is a text file with one command on each line. Put it in <code>/nova/scripts</code> with a name that ends in <code>.rps</code>. It appears in <strong>Scripts</strong>, where you can run it, read it or delete it.</p>
+<pre><code># morning.rps
+ntp sync
+wifi status
+df</code></pre>
+<h2 id="the-app-store">The App Store</h2>
+<p><strong>App Store</strong> lists the packages for RPCortex and installs them over Wi-Fi. A <strong>\</strong>* marks what you have, and a <strong>^</strong> marks one with a different version online. Hold the knob to fetch the list again.</p>
+<p>Most of these packages are commands for the terminal, not apps with a picture on the home screen. You can also <a href="https://rpc.phylaxlabs.app/packages" target="_blank" rel="noopener">browse them on the web</a>. To add your own icon to the home screen, see <a href="guide:d1/own-app">Make your own app</a>.</p>
+<h2 id="when-you-want-to-look-inside">When you want to look inside</h2>
+<p>These are in <strong>System</strong>, except Resources.</p>
+<div class="tbl-wrap"><table><thead><tr><th>App</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Resources</strong></td><td>Network, memory and how busy the board is. In <strong>Tools</strong>.</td></tr><tr><td><strong>Hardware</strong></td><td>Every supported part, and whether it answered</td></tr><tr><td><strong>Sys Check</strong></td><td>Nine quick tests of the whole device</td></tr><tr><td><strong>Repair</strong></td><td>Simple fixes: look for parts again, reset the screen, rejoin Wi-Fi</td></tr><tr><td><strong>Tasks</strong></td><td>What is running, and what starts by itself</td></tr></tbody></table></div>

@@ -1,5 +1,36 @@
 {
-  "title": "Guides",
+  "front": {
+    "title": "Guides",
+    "heading": "Guides for RPCortex and Phylax",
+    "description": "Guides for RPCortex, and for the Phylax D1 and D2 that run it: install it, use it, build one, and fix a problem.",
+    "lede": "Start with RPCortex, or pick the device you have.",
+    "order": [
+      "rpcortex",
+      "d1",
+      "d2"
+    ],
+    "wide": "rpcortex",
+    "try": "wifi or sudo",
+    "more": [
+      {
+        "href": "site:try.html",
+        "title": "Try RPCortex",
+        "text": "RPCortex itself, running in your browser."
+      },
+      {
+        "href": "site:tool.html",
+        "title": "RPC Studio",
+        "text": "Work with your board from the browser."
+      },
+      {
+        "href": "site:packages.html",
+        "title": "Packages",
+        "text": "Everything you can install, in one list."
+      }
+    ]
+  },
+  "title": "RPCortex",
+  "card": "The system on the board. Install it, use it, add packages, and write your own.",
   "heading": "RPCortex guides",
   "description": "Guides for RPCortex v2: put it on a Raspberry Pi Pico or an ESP32-S3, use it, install packages, write your own, and fix a problem.",
   "lede": "Everything about RPCortex, in the order you need it. New here? Start at step 1.",

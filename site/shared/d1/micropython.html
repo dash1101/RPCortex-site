@@ -1,0 +1,27 @@
+<h1 id="the-older-micropython-build">The older MicroPython build</h1>
+<p>There are two lines of the Phylax D1's software. The guides on this site are about the new one, for RPCortex v2. This page is about the older one, written in MicroPython for RPCortex v1. Its last version is 0.88.0.</p>
+<blockquote><p><strong>This build is archived.</strong> It gets no more updates or fixes. This page stays for people who still run it.</p></blockquote>
+<p><strong>Building a Phylax D1 today? Use a Pico 2 W and the new software.</strong> The new D1 software does not run on an <strong>ESP32-S3</strong> yet.</p>
+<blockquote><p><strong>They do not mix.</strong> Files such as <code>.sub</code> and <code>.nfc</code> work in both. Settings and Python apps do not.</p></blockquote>
+<h2 id="what-only-the-older-build-has">What only the older build has</h2>
+<ul><li>Learning and sending infrared remotes, with <code>.ir</code> files</li><li>Encrypted LoRa messages that other devices pass on (a mesh)</li><li>A control panel in the browser of your phone</li><li>Apps written in Python, and a small store for them</li><li>A random network address, and watching for Bluetooth devices in the background</li><li>Saving to a microSD card</li></ul>
+<p>On real hardware, people have used its screen, controls, Wi-Fi and Bluetooth. The add-on parts were first tried on an ESP32-S3. On a Pico 2 W they have not been confirmed.</p>
+<h2 id="boards">Boards</h2>
+<div class="tbl-wrap"><table><thead><tr><th>Name</th><th>Board</th></tr></thead><tbody><tr><td><code>esp32s3</code></td><td>An ESP32-S3 devkit with 16 MB flash and 8 MB PSRAM (N16R8)</td></tr><tr><td><code>pico2w</code></td><td>Raspberry Pi Pico 2 W</td></tr><tr><td><code>picoplus2w</code></td><td>Pimoroni Pico Plus 2 W</td></tr></tbody></table></div>
+<p>It finds out by itself which one you have. The <a href="guide:d1/wiring#the-boards">pin maps</a> list the pins.</p>
+<blockquote><p><strong>On a Pico 2 W, this build starts with other pins:</strong> the screen on GPIO 4 and 5, and the GPS on 0 and 1. To use the wiring from these guides, type: <code>d1 pins set sda 0</code>, <code>d1 pins set scl 1</code>, <code>d1 pins set gps_tx 4</code> and <code>d1 pins set gps_rx 5</code>.</p></blockquote>
+<h2 id="install-it">Install it</h2>
+<ol><li>Put <a href="https://rpc.phylaxlabs.app/install" target="_blank" rel="noopener">RPCortex v1</a> on the board from your browser.</li><li>Join your Wi-Fi.</li><li>In the terminal, type:<pre><code>pkg update
+pkg install PhylaxD1</code></pre></li></ol>
+<h2 id="set-it-up">Set it up</h2>
+<ol><li><strong>Choose the screen.</strong> This build starts with the SH1106. For the 2.42 inch one:<pre><code>d1 display ssd1309</code></pre></li><li><strong>Check the pins</strong> with <code>d1 pins</code>, and change them with <code>d1 pins set &lt;name&gt; &lt;gpio&gt;</code>.</li><li><strong>Look for parts</strong> with <code>d1 scan</code>. It finds the screen, the clock module and the NFC reader. Test the others from <strong>System Check</strong> on the device.</li><li><strong>Turn it on:</strong><pre><code>d1 setup</code></pre></li><li><strong>Restart the board.</strong> It now starts with the screen on.</li></ol>
+<p>To try it first, without starting at every power-on, type <code>d1 gui --bg</code>.</p>
+<h2 id="other-commands">Other commands</h2>
+<div class="tbl-wrap"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>d1 status</code>, <code>d1 logs</code></td><td>What is set up, and what happened</td></tr><tr><td><code>d1 web on</code></td><td>The control panel for your phone</td></tr><tr><td><code>d1 store</code></td><td>The Python apps</td></tr><tr><td><code>d1 pins set battery &lt;gpio&gt;</code></td><td>The battery pin. Leave it out if nothing is connected.</td></tr><tr><td><code>reg set Apps.PhylaxD1_BattDiv 2.0</code></td><td>What the battery resistors divide by</td></tr><tr><td><code>autonomy off</code>, then <code>service remove novagui --bg</code></td><td>Stops it from starting by itself</td></tr></tbody></table></div>
+<p>Its files are in <code>/Vela/nova</code>, or in <code>/sd/nova</code> when there is a card.</p>
+<h2 id="apps-for-this-build">Apps for this build</h2>
+<p>There are two kinds, and both install from the <strong>App Store</strong> on the device:</p>
+<ul><li><strong>A page of buttons</strong>: a text file with a title and lines like <code>Lamp = ir livingroom lamp_on</code>. The commands are <code>ir</code>, <code>subghz</code>, <code>lora</code>, <code>ble</code>, <code>run</code>, <code>notify</code>, <code>sleep</code> and <code>log</code>.</li><li><strong>A Python app</strong>: a file with a function <code>app()</code> that returns a screen. It can do anything the device can, so only install ones you trust.</li></ul>
+<p>The <a href="https://github.com/dash1101/RPCortex-repo/tree/main/repo/novad1-apps" target="_blank" rel="noopener">apps and their format</a> are on GitHub.</p>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<ul><li><strong>Blank screen</strong>: is it the right kind (<code>d1 display</code>)? Does it answer (<code>d1 scan</code>)? Are SDA and SCL on the pins from <code>d1 pins</code>?</li><li><strong>Shifted picture</strong>: the wrong kind of screen.</li><li><strong>A part is missing</strong>: check its pins and its 3.3 V, then test it again in <strong>System Check</strong>.</li><li><strong>Nothing answers after you moved a pin</strong>: restart the screen, or the board.</li></ul>

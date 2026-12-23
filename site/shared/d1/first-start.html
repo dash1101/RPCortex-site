@@ -1,0 +1,31 @@
+<h1 id="first-start">First start</h1>
+<p>Your screen, knob and buttons are wired and the software is installed. Now turn the screen on.</p>
+<h2 id="turn-on-the-screen">Turn on the screen</h2>
+<pre><code>d1 service start</code></pre>
+<p>A ring opens on the screen, then the name <strong>Phylax D1</strong>, then a short list of checks. After about five seconds you see the home screen.</p>
+<div class="shots"><figure><img src="pic:img/d1/sim/boot.png" width="512" height="256" alt="The checks at the start. A plus is good, a minus is &quot;not there, and that is fine&quot;." loading="lazy" decoding="async"><figcaption>The checks at the start. A plus is good, a minus is "not there, and that is fine".</figcaption></figure><figure><img src="pic:img/d1/sim/home.png" width="512" height="256" alt="The home screen." loading="lazy" decoding="async"><figcaption>The home screen.</figcaption></figure></div>
+<p>A minus next to <strong>Power</strong> or <strong>Network</strong> is not a fault. It means there is nothing to report.</p>
+<p><strong>Still dark?</strong> Read what the terminal said.</p>
+<ul><li><strong>No panel answered on I2C</strong> means that the board cannot find the screen. That is a wire. Go to <a href="guide:d1/fix#the-screen-is-dark">the screen is dark</a>.</li><li><strong>Panel</strong> and a name means that the wires are right, and the setting for the kind of screen is probably wrong.</li></ul>
+<p>There are three kinds of screen, and the software cannot tell which one you have. Run this and watch it:</p>
+<pre><code>d1 service stop
+d1 display test</code></pre>
+<p>It tries each kind for four seconds and shows its name. Then tell it which one you could read, for example:</p>
+<pre><code>d1 display sh1106
+d1 service start</code></pre>
+<p>If nothing shows at all, go to <a href="guide:d1/fix#the-screen-is-dark">the screen is dark</a>.</p>
+<h2 id="try-the-knob">Try the knob</h2>
+<p>Turn it. The big picture in the middle changes. Press the knob to open a folder, and press <strong>Back</strong> to leave again. If it turns the wrong way inside the menus, open <strong>System</strong>, then <strong>Display</strong>, and press on <strong>Encoder</strong> to flip it.</p>
+<p><a href="guide:d1/controls">Find your way around</a> explains the rest of the controls.</p>
+<h2 id="start-by-itself">Start by itself</h2>
+<p>This makes the screen come on every time the board has power, without a computer:</p>
+<pre><code>sudo d1 setup
+reboot</code></pre>
+<p>It also makes the folders for your files, and puts three harmless example scripts in place for <a href="guide:d1/badusb">BadUSB</a>. Running it again later is safe.</p>
+<p>You can unplug the board now and use any USB charger.</p>
+<h2 id="set-the-clock">Set the clock</h2>
+<p>The Pico 2 W forgets the time when it loses power. With Wi-Fi, set it from the internet:</p>
+<ul><li>On the device: <strong>System</strong>, <strong>Settings</strong>, <strong>Clock</strong>, <strong>Sync Clock</strong>.</li><li>Or in the terminal: <code>ntp sync</code></li></ul>
+<p>If the hour is wrong, change <strong>Timezone</strong> on the same screen. To join Wi-Fi by itself at each start, turn on <strong>Join at boot</strong> in <strong>System</strong>, <strong>Network</strong>.</p>
+<h2 id="next">Next</h2>
+<ul><li><a href="guide:d1/controls">Find your way around</a>: the controls, the home screen and typing.</li><li><a href="guide:d1/modules">Add a part</a>: a radio, NFC, GPS and more.</li></ul>

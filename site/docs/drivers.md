@@ -19,7 +19,7 @@ RPCortex can show things on a small OLED screen. A **driver** does the work. It 
 | SCL | GPIO 5 |
 
 > Building a **Phylax D1**? It has its own screen software, and other pins. On a Pico 2 W its screen is on GPIO 0 and 1. Use the
-> [Phylax guides](https://phylaxlabs.app/docs/).
+> [Phylax guides](../d1/).
 
 ## Turn it on
 

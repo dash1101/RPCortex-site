@@ -64,4 +64,4 @@ The standard versions for the **Pico 2** and **Pico 2 W** have commands for thes
 - Which frequencies you may send on depends on your country.
 - `subghz` only repeats simple remotes with a fixed code. Use it on your own.
 
-For a handheld device with all of these and a screen, see the [Phylax D1](https://phylaxlabs.app/d1).
+For a handheld device with all of these and a screen, see the [Phylax D1](../d1/intro.md).

@@ -1,0 +1,24 @@
+<h1 id="settings-lock-and-radios-off">Settings, lock and radios off</h1>
+<p>The settings are apps in the <strong>System</strong> folder. A change is saved when you press <strong>Back</strong>.</p>
+<div class="shots"><figure><img src="pic:img/d1/sim/display.png" width="512" height="256" alt="Display" loading="lazy" decoding="async"><figcaption>Display</figcaption></figure><figure><img src="pic:img/d1/sim/home-settings.png" width="512" height="256" alt="Home" loading="lazy" decoding="async"><figcaption>Home</figcaption></figure><figure><img src="pic:img/d1/sim/security.png" width="512" height="256" alt="Security" loading="lazy" decoding="async"><figcaption>Security</figcaption></figure></div>
+<h2 id="display">Display</h2>
+<div class="tbl-wrap"><table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Brightness</strong></td><td>How bright the screen is</td></tr><tr><td><strong>Dim After</strong></td><td>Seconds until it goes dim. The default is 30.</td></tr><tr><td><strong>Screen Off</strong></td><td>Seconds until it goes dark. The default is 120.</td></tr><tr><td><strong>Invert</strong></td><td>Swaps light and dark</td></tr><tr><td><strong>Encoder</strong></td><td>Flips the direction of the knob</td></tr><tr><td><strong>Panel</strong></td><td>The kind of <a href="guide:d1/mod-screen">screen</a>. It needs a restart of the screen: <code>d1 service restart</code></td></tr></tbody></table></div>
+<h2 id="home">Home</h2>
+<p><strong>Layout</strong>, <strong>Manage Apps</strong>, <strong>Favourites</strong> and <strong>Name</strong> shape the <a href="guide:d1/controls#the-home-screen">home screen</a>. <strong>Notify</strong> turns messages on or off. <strong>Alert LED</strong> and <strong>Buzz</strong> choose <a href="guide:d1/mod-buzzer">how you notice them</a>.</p>
+<h2 id="network">Network</h2>
+<p><strong>WiFi</strong> and <strong>Saved</strong> open the <a href="guide:d1/wifi">Wi-Fi apps</a>. <strong>Radio</strong> turns <a href="#turn-wi-fi-and-bluetooth-off">Wi-Fi and Bluetooth off</a>. <strong>Join at boot</strong> connects by itself at every start.</p>
+<h2 id="settings">Settings</h2>
+<div class="tbl-wrap"><table><thead><tr><th>Row</th><th>What is in it</th></tr></thead><tbody><tr><td><strong>Clock</strong></td><td>Set the time, the time zone, 24-hour time and the processor speed, or <strong>Sync Clock</strong> from the internet</td></tr><tr><td><strong>Versions</strong></td><td>Which board, which RPCortex and which Phylax D1 you have</td></tr><tr><td><strong>Device ID</strong> and <strong>Owner</strong></td><td>The names you see in the terminal</td></tr><tr><td><strong>Reboot</strong></td><td>Restarts the board</td></tr><tr><td><strong>Reset settings</strong></td><td>Puts every setting back to its default and restarts. Your files stay.</td></tr></tbody></table></div>
+<p>The time zone is in whole hours, so a zone like UTC+5:30 cannot be set exactly.</p>
+<h2 id="lock-the-screen">Lock the screen</h2>
+<ol><li>Open <strong>System</strong>, then <strong>Security</strong>.</li><li>Press on <strong>Lock type</strong> until it says <strong>pin</strong> or <strong>password</strong>.</li><li>Choose <strong>Change code</strong>. For a PIN, turn to each of the six digits and press for the next one. Hold the knob when you are done.</li><li>Set <strong>Auto-Lock</strong> if it should lock by itself after a while.</li></ol>
+<p>To lock it right away, hold <strong>Home</strong> and choose <strong>Lock</strong>.</p>
+<p>The same from a terminal:</p>
+<pre><code>d1 pin set 482915
+d1 pin auto 300
+d1 pin clear</code></pre>
+<blockquote><p><strong>What the lock is good for:</strong> it keeps curious hands off the screen. It does not protect the files or the terminal, and it is not on right after a restart. Somebody with a USB cable can still get in. If you forget the code, <code>d1 pin clear</code> removes it.</p></blockquote>
+<h2 id="turn-wi-fi-and-bluetooth-off">Turn Wi-Fi and Bluetooth off</h2>
+<p><strong>Incognito</strong> switches Wi-Fi and Bluetooth off and keeps them off, even after a restart. Nothing on the device can turn them on again until you do.</p>
+<ul><li>On the device: hold <strong>Home</strong>, then <strong>Incognito</strong>. Or use <strong>Radio</strong> in <strong>System</strong>, <strong>Network</strong>.</li><li>In a terminal: <code>d1 incognito on</code> and <code>d1 incognito off</code></li></ul>
+<p>It covers the two radios on the Pico itself. The add-on radios and the NFC reader only send when you tell them to, and Incognito does not block them.</p>

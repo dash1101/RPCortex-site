@@ -1,0 +1,24 @@
+<h1 id="install-the-software">Install the software</h1>
+<p>There are two steps. First you put RPCortex, the operating system, on the Pico 2 W. Then you add the Phylax D1 with one command. It takes about ten minutes.</p>
+<h2 id="1-put-rpcortex-on-the-board">1. Put RPCortex on the board</h2>
+<ol><li>Open <a href="https://rpc.phylaxlabs.app/get" target="_blank" rel="noopener">Get RPCortex</a>. Choose version 2 and the <strong>Pico 2 W</strong>, and download the file. Its name ends in <code>.uf2</code>.</li><li>Hold down the <strong>BOOTSEL</strong> button on the Pico 2 W while you plug it into your computer. Then let go.</li><li>A small drive appears on your computer. Drag the <code>.uf2</code> file onto it.</li><li>The drive goes away and the board restarts. That is normal.</li></ol>
+<p>You need RPCortex <strong>2.0.1217 or newer</strong> for this version of the Phylax D1.</p>
+<h2 id="2-open-a-terminal">2. Open a terminal</h2>
+<p>The board talks to you as text, over the USB cable. Any of these works:</p>
+<ul><li><a href="https://rpc.phylaxlabs.app/tool" target="_blank" rel="noopener">RPC Studio</a>, in Chrome or Edge. There is nothing to install.</li><li><strong>PuTTY</strong> on Windows. Choose Serial, your board's COM port, and a speed of 115200.</li><li><code>screen</code> or <code>picocom</code> on Linux or a Mac.</li></ul>
+<p><a href="guide:rpcortex/terminal">Open a terminal</a> shows each one step by step, and how to find your port.</p>
+<p>Press Enter if you see nothing.</p>
+<h2 id="3-answer-five-questions">3. Answer five questions</h2>
+<p>The first start asks you for:</p>
+<ol><li><strong>A password</strong> for the main account, called <code>root</code>. Don't lose it. You need it to install things.</li><li><strong>Your name</strong>, if you like.</li><li><strong>A name for the board.</strong> It is <code>vela</code> if you leave it blank.</li><li><strong>Wi-Fi.</strong> Say yes, pick your network and type its password. Say yes to reconnecting at every start, too.</li><li><strong>Your time zone</strong>, as hours from UTC. New York in winter is <code>-5</code>.</li></ol>
+<h2 id="4-install-the-phylax-d1">4. Install the Phylax D1</h2>
+<p>Type these two lines, one after the other:</p>
+<pre><code>pkg update
+sudo pkg install phylaxd1</code></pre>
+<p><code>pkg update</code> fetches the list of packages. <code>sudo</code> means "I'm allowed to change this device", so it asks for the password you just chose. The download is about 350 KB.</p>
+<p>That's it. You now have a command called <code>phylaxd1</code>. Its short name is <code>d1</code>, and that is what these guides use. To check, type:</p>
+<pre><code>d1 status</code></pre>
+<p>It should name your board and say that the pin map is valid.</p>
+<p>Next: the <a href="guide:d1/first-start">first start</a>.</p>
+<h2 id="if-it-did-not-work">If it did not work</h2>
+<ul><li><strong>"changes the system. Run it with sudo"</strong>: put <code>sudo</code> in front of the command.</li><li><strong>It cannot reach the network</strong>: check with <code>wifi status</code>. Join with <code>wifi connect</code>, and it asks for the network and the password.</li><li><strong>It says your RPCortex is too old</strong>: run <code>sudo update install</code>, let it restart, and try again.</li><li><strong>More help</strong> is in <a href="guide:d1/fix">Something is wrong</a>.</li></ul>

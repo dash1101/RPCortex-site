@@ -1,0 +1,24 @@
+<h1 id="screen">Screen</h1>
+<p>The Phylax D1 uses a small OLED screen with 128 x 64 dots. The best one is the big <strong>2.42 inch</strong> kind, because you can read it at arm's length.</p>
+<div class="g-status" data-tone="ok"><i aria-hidden="true"></i><div><strong>Works on a real board</strong><span>The screen has run on a Pico 2 W with this software.</span></div></div>
+<h2 id="which-one-to-buy">Which one to buy</h2>
+<p>It must be the <strong>I2C</strong> kind, with four pins. The chip on the screen matters too, because each needs a different setting:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Chip</th><th>Usual size</th><th>Setting</th></tr></thead><tbody><tr><td><strong>SSD1309</strong></td><td>2.42 inch</td><td><code>ssd1309</code>, the default</td></tr><tr><td><strong>SH1106</strong></td><td>1.3 inch</td><td><code>sh1106</code></td></tr><tr><td><strong>SSD1306</strong></td><td>0.96 inch</td><td><code>ssd1306</code></td></tr></tbody></table></div>
+<h2 id="wires">Wires</h2>
+<div class="wires"><table><thead><tr><th scope="col">On the module</th><td></td><th scope="col">On the Pico 2 W</th><th scope="col"><span class="vh">Note</span></th></tr></thead><tbody><tr style="--w:#6b7280"><td><span class="w-end">GND</span></td><td class="w-line" aria-hidden="true"><i></i></td><td><b>GND</b> <span class="w-pin">any GND pin</span></td><td class="w-note"></td></tr><tr style="--w:#ef4444"><td><span class="w-end">VCC</span></td><td class="w-line" aria-hidden="true"><i></i></td><td><b>3V3</b> <span class="w-pin">pin 36</span></td><td class="w-note"></td></tr><tr style="--w:#fbbf24"><td><span class="w-end">SCL</span></td><td class="w-line" aria-hidden="true"><i></i></td><td><b>GPIO 1</b> <span class="w-pin">pin 2</span></td><td class="w-note">May be printed SCK</td></tr><tr style="--w:#60a5fa"><td><span class="w-end">SDA</span></td><td class="w-line" aria-hidden="true"><i></i></td><td><b>GPIO 0</b> <span class="w-pin">pin 1</span></td><td class="w-note"></td></tr></tbody></table></div>
+<p>Read the letters on your module before you connect it. Some have power and ground the other way round.</p>
+<h2 id="pick-the-right-kind">Pick the right kind</h2>
+<p>The three chips look the same to the software, so it cannot find out by itself which one you have. A wrong setting gives you a dark, torn or shifted picture. It does no harm.</p>
+<p>Let the screen tell you:</p>
+<pre><code>d1 service stop
+d1 display test</code></pre>
+<p>Each kind is tried for four seconds, with its name in big letters. If two of them work, take the one that is not shifted sideways. Then set it:</p>
+<pre><code>d1 display ssd1309
+d1 service start</code></pre>
+<p>You can also change it on the device, with <strong>Panel</strong> in <strong>System</strong>, <strong>Display</strong>.</p>
+<h2 id="if-it-stays-dark">If it stays dark</h2>
+<p><code>d1 service start</code> says <strong>No panel answered on I2C</strong> when it cannot find the screen at all. Then it is a wire, not a setting:</p>
+<ul><li>Are SDA and SCL swapped? This is the most common mistake.</li><li>Does the screen have 3.3 V and ground?</li><li>Is it really an I2C screen? One with seven pins is usually set to SPI.</li></ul>
+<p>If the screen is found but shows nothing, go back to the test above.</p>
+<h2 id="good-to-know">Good to know</h2>
+<ul><li>The software looks for the screen at address 0x3C, and then at 0x3D. You do not have to set that.</li><li>It shares its two data wires with the <a href="guide:d1/mod-nfc">NFC reader</a>.</li></ul>

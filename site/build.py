@@ -9,7 +9,8 @@
 SOURCES
 -------
   site/pages/*.html     one page each: a front-matter block, then the body
-  site/docs/*.md        the guides (RPCortex v2), rendered to docs/*.html by site/guides.py
+  site/docs/*.md        the guides (RPCortex v2), rendered to docs/*.html by site/guides.py and site/shared_guides.py
+  site/shared/          the Phylax D1 and D2 guides, copied from phylaxlabs.app by site/shared_guides.py
   site/data/guides.json the guides' groups, order, names and descriptions, and where the headings of
                         the old long pages have gone
   site/data/commands.json  the commands of the newest release, written by site/commands.py
@@ -29,6 +30,7 @@ broken link, a missing anchor or a placeholder left unfilled.
 """
 
 import argparse
+import hashlib
 import html
 import json
 import os
@@ -41,7 +43,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import guides  # noqa: E402
+import shared_guides  # noqa: E402
 
+SIBLING = os.path.join("..", "phylax-site")         # where the other site's repository usually is, from this one
 ASSETS = ("ds", "js", "css", "img", "data", "releases", "studio", "vela-tool", "sim", "logo.svg", "favicon.svg", "CNAME", ".nojekyll")
 
 
@@ -136,13 +140,22 @@ def short_links(text):
 
 def file_version(rel):
     """?v=<a hash of the file>, so a browser that kept an old copy under the same name fetches the new one."""
-    import hashlib
     with open(os.path.join(ROOT, rel), "rb") as f:
         return "?v=" + hashlib.sha1(f.read()).hexdigest()[:10]
 
 
 def fix_links(body, root):
     return re.sub(r'\b(href|src)="([^"]*)"', lambda m: '%s="%s"' % (m.group(1), fix_href(m.group(2), root)), body)
+
+
+def home_sections():
+    """The guides that are edited here, for site/shared_guides.py."""
+    return [guides.section(load("site.json")["url"])]
+
+
+def guide_pages():
+    return shared_guides.Pages(load("site.json")["name"], load("guides.json")["front"], home_sections() + shared_guides.copied(),
+                               {guides.ID: guides.AT}, file_version)
 
 
 class Site:
@@ -152,6 +165,7 @@ class Site:
         if releases_base:
             self.site["releases_base"] = releases_base
         self.noindex = set()
+        self.elsewhere = set()
         self.social = ""
         if status_override is not None:
             self.site["status"] = {"text": status_override, "tone": "warn"}
@@ -226,7 +240,9 @@ class Site:
             scripts += '<script src="%s%s%s"></script>' % (root, s, file_version(s) if s == "js/docs.js" else "")
         body = body.replace("<main>", '<main id="main">', 1)
         path = meta.get("path", "")
-        url = self.site["url"] + page_url(path)
+        url = meta.get("canonical") or self.site["url"] + page_url(path)
+        if meta.get("canonical"):                      # a copy: the original is the one for search engines
+            self.elsewhere.add(path)
         desc = html.escape(meta.get("description", ""), quote=True)
         ttl = html.escape(title, quote=True)
         social = (
@@ -286,29 +302,29 @@ class Site:
 
     # ---- the guides, and the long pages of the older versions ----------------
     def guide_pages(self, write):
-        """docs/*.html from site/docs/*.md, docs/search.json, and the front page at docs/."""
-        g = guides.Guides()
-        write("docs/search.json", g.search_index())
-        import hashlib
-        g.v = "?v=" + hashlib.sha1(g.search_index().encode()).hexdigest()[:10]
-        for i, p in enumerate(g.order):
-            meta = {"title": guides.plain(p["title"]), "description": guides.plain(p["desc"]), "nav": "docs", "guide": "1",
-                    "path": "docs/%s.html" % p["id"], "scripts": "js/docs.js"}
-            write("docs/%s.html" % p["id"], self.page(meta, g.page(i), "../"))
-        # The front page also answers the old addresses /docs?v=v1.0.0 and /docs?v=v2.0.0#a-heading.
-        old = {d["version"]: d["slug"] for d in self.docs_cfg}
-        _, v2 = g.moved("docs/v2.html")
-        jump = ('<script>(function(){var q=/[?&]v=([^&#]+)/.exec(location.search);if(!q)return;var v=decodeURIComponent(q[1]),o=%s,m=%s;'
-                'if(o[v])location.replace(o[v]+location.hash);else if(location.hash.length>1&&m[location.hash.slice(1)])location.replace(m[location.hash.slice(1)]);})();</script>'
-                % (json.dumps(old, separators=(",", ":")), v2))
-        cfg = g.cfg
-        write("docs/index.html", self.page({"title": cfg["title"], "description": cfg["description"], "nav": "docs", "guide": "1",
-                                            "path": "docs/index.html", "scripts": "js/docs.js"}, jump + g.home(), "../"))
+        """docs/: the RPCortex guides and the copied Phylax ones, docs/search.json, and the front page."""
+        g = guide_pages()
+        index = g.search_index()
+        write("docs/search.json", index)
+        g.index_version = "?v=" + hashlib.sha1(index.encode()).hexdigest()[:10]
+        for path, meta, body in g.pages():
+            if path == "docs/index.html":
+                body = self.old_guide_links() + body
+            write(path, self.page(meta, body, rel_root(path)))
         # docs.html only matters where /docs is not the folder: it goes to the folder, with what came after it
-        write("docs.html", self.page({"title": cfg["title"], "description": cfg["description"], "nav": "docs", "path": "docs.html", "noindex": "1"},
+        write("docs.html", self.page({"title": g.front["title"], "description": g.front["description"], "nav": "docs", "path": "docs.html", "noindex": "1"},
                                      '<main><section class="wrap page-head"><h1>Guides</h1><p class="lede"><a href="docs/index.html">Open the guides</a></p></section></main>'
                                      '<script>location.replace("docs/"+location.search+location.hash)</script>', "./"))
-        return g
+
+    def old_guide_links(self):
+        """The front page also answers the old addresses /docs?v=v1.0.0 and /docs?v=v2.0.0#a-heading, and /docs/#use from
+        when it was the first page of the RPCortex guides."""
+        old = {d["version"]: d["slug"] for d in self.docs_cfg}
+        groups = [x["id"] for x in load("guides.json")["groups"]]
+        return ('<script>(function(){var h=location.hash.slice(1),q=/[?&]v=([^&#]+)/.exec(location.search);'
+                'if(!q){if(%s.indexOf(h)>=0)location.replace("rpcortex/#"+h);return}var v=decodeURIComponent(q[1]),o=%s,m=%s;'
+                'if(o[v])location.replace(o[v]+location.hash);else if(h&&m[h])location.replace(m[h]);})();</script>'
+                % (json.dumps(groups, separators=(",", ":")), json.dumps(old, separators=(",", ":")), guides.moved("docs/v2.html")[1]))
 
     def docs_pages(self, write):
         """The older versions: one long page each, as they were."""
@@ -323,7 +339,7 @@ class Site:
             links = re.findall(r'<a href="(#[^"]+)">(.*?)</a>', toc.group(1), re.S) if toc else []
             nav = '<nav class="docs-nav" aria-label="On this page"><div class="tag">On this page</div>%s</nav>' % "".join(
                 '<a href="%s">%s</a>' % (h, t) for h, t in links)
-            pills = '<a class="pill" href="./">v2 Vela II</a>' + "".join('<a class="pill%s" href="%s">%s%s</a>' % (
+            pills = '<a class="pill" href="rpcortex/index.html">v2 Vela II</a>' + "".join('<a class="pill%s" href="%s">%s%s</a>' % (
                 " on" if x["slug"] == d["slug"] else "", x["slug"], x["label"],
                 (' <small>%s</small>' % x["tag"]) if x.get("tag") else "") for x in cfg)
             main = ('<main><section class="wrap page-head"><div class="eyebrow"><span class="stripes" aria-hidden="true">'
@@ -355,11 +371,11 @@ OLD_PAGE = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>T
             '<body><p>This page moved to <a href="%s">%s</a>.</p></body></html>\n')
 
 
-def write_old_pages(site, g, out_dir):
+def write_old_pages(site, out_dir):
     """The long pages the guides replaced (guides.json, "moved"): every heading forwards to its new place."""
     base = site["url"] + "docs/"
-    for old in g.cfg["moved"]:
-        first, table = g.moved(old)
+    for old in load("guides.json")["moved"]:
+        first, table = guides.moved(old)
         url = base + page_url(first.partition("#")[0]) if first else base
         with open(os.path.join(out_dir, old), "w", encoding="utf-8") as f:
             f.write(OLD_PAGE % (url, table, json.dumps(base), url, url, url))
@@ -398,15 +414,15 @@ def build(out_dir, status=None, releases_base=None):
                 body2 = fix_links(body2, r2)
             write(m2["path"], s.page(m2, body2, r2))
             s.noindex.add(m2["path"])
-    g = s.guide_pages(write)
+    s.guide_pages(write)
     s.docs_pages(write)
-    write_old_pages(s.site, g, out_dir)
+    write_old_pages(s.site, out_dir)
     # the older-releases data the browser reads: one source (site/data), one published copy
     os.makedirs(os.path.join(out_dir, "data"), exist_ok=True)
     shutil.copy(os.path.join(HERE, "data", "legacy.json"), os.path.join(out_dir, "data", "legacy.json"))
     # the files a crawler asks for
     base = s.site["url"]
-    urls = [base + page_url(r) for r in written if r.endswith(".html") and r not in s.noindex]
+    urls = [base + page_url(r) for r in written if r.endswith(".html") and r not in s.noindex | s.elsewhere]
     with open(os.path.join(out_dir, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n'
                 % "".join("  <url><loc>%s</loc></url>\n" % u for u in sorted(urls)))
@@ -426,7 +442,8 @@ def check(out_dir, written):
             with open(os.path.join(out_dir, rel), encoding="utf-8") as fh:
                 pages[rel] = fh.read()
     ids = {p: set(re.findall(r'\bid="([^"]+)"', t)) for p, t in pages.items()}
-    problems += guides.Guides().moved_problems({p[len("docs/"):]: i for p, i in ids.items() if p.startswith("docs/")})
+    problems += guide_pages().notice_problems(pages)
+    problems += guides.moved_problems({p[len("docs/"):]: i for p, i in ids.items() if p.startswith("docs/")})
     for old, new in load("site.json").get("redirects", {}).items():
         if new + ".html" not in pages or old in pages:
             problems.append("site.json: the old address %s forwards to %s, which is not a page" % (old, new))
@@ -460,8 +477,7 @@ def check(out_dir, written):
 
 def ds_drift():
     """Warn when ds/ differs from the other site's copy; the two are meant to be identical."""
-    import hashlib
-    mine, theirs = os.path.join(ROOT, "ds"), os.path.join(os.path.dirname(ROOT), "phylax-site", "ds")
+    mine, theirs = os.path.join(ROOT, "ds"), os.path.join(ROOT, SIBLING, "ds")
     if not os.path.isdir(theirs):
         return []
     out = []
@@ -472,6 +488,14 @@ def ds_drift():
             if not os.path.exists(b) or hashlib.sha256(open(a, "rb").read()).hexdigest() != hashlib.sha256(open(b, "rb").read()).hexdigest():
                 out.append(os.path.relpath(a, ROOT))
     return out
+
+
+def copy_drift():
+    """Warn when the other site's copy of these guides is not what is here."""
+    other = os.path.join(ROOT, SIBLING)
+    if not os.path.isdir(os.path.join(other, "site", "shared")):
+        return 0
+    return len(shared_guides.stale(home_sections(), other))
 
 
 def main():
@@ -494,6 +518,8 @@ def main():
                 shutil.copy(src, dst)
     for f in ds_drift():
         print("  ~ %s differs from the other site's copy (see ds/README.md)" % f)
+    if copy_drift():
+        print("  ~ the other site's copy of these guides is out of date: python3 site/shared_guides.py")
     written = build(out, a.status, a.releases_base)
     # the browser tool is copied in by tools/sync-studio.sh, not generated; its links are checked too
     tool = [p for p in ("studio/index.html",) if os.path.exists(os.path.join(out, p))]
