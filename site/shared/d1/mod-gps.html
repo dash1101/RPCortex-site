@@ -1,6 +1,7 @@
 <h1 id="gps">GPS</h1>
 <p>A GPS module knows where it is, how high it is, how fast it moves, and the exact time. It needs no network.</p>
 <div class="g-status" data-tone="wait"><i aria-hidden="true"></i><div><strong>Not tried on a board yet</strong><span>The software is written and tested on a computer. It has not been tried with the real part wired up yet.</span></div></div>
+<blockquote><p><strong>This version may miss much of what a GPS sends.</strong> Then it says <strong>No GPS</strong>, although the module is fine. We saw this in a test on a computer, and nobody has tried a GPS on a real board with this version yet. Do not buy one only for this today.</p></blockquote>
 <h2 id="which-one-to-buy">Which one to buy</h2>
 <p>A <strong>NEO-M8N</strong>, or the cheaper <strong>NEO-6M</strong>. The software listens at 9600 baud, which is what these modules use when they are new.</p>
 <h2 id="wires">Wires</h2>
@@ -9,7 +10,7 @@
 <h2 id="test-it">Test it</h2>
 <p>Open <strong>GPS</strong> in <strong>Sensors</strong>.</p>
 <div class="shots one"><figure><img src="pic:img/d1/sim/gps.png" width="512" height="256" alt="With a position. The simulator always says 0, 0." loading="lazy" decoding="async"><figcaption>With a position. The simulator always says 0, 0.</figcaption></figure></div>
-<ul><li><strong>No GPS</strong>: nothing readable is coming in. Check the wires, and try swapping RX and TX.</li><li><strong>Searching for a fix</strong>: it works, but it cannot see enough satellites. Go outside, or to a window. The first time can take a minute or more.</li><li><strong>FIX</strong>: you have a position.</li></ul>
+<ul><li><strong>No GPS</strong>: nothing readable is coming in. Check the wires, and try swapping RX and TX. If both are right, it can be the software: see the top of this page.</li><li><strong>Searching for a fix</strong>: it works, but it cannot see enough satellites. Go outside, or to a window. The first time can take a minute or more.</li><li><strong>FIX</strong>: you have a position.</li></ul>
 <h2 id="save-a-place">Save a place</h2>
 <p>Press the knob to save where you are. Each place becomes one line in <code>/nova/waypoints.txt</code>, with the position, the height and the time.</p>
 <h2 id="set-the-clock">Set the clock</h2>
