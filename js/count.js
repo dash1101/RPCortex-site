@@ -19,6 +19,11 @@
     send({ k: 'view', r: document.referrer ? host(document.referrer) : '' });
     setInterval(function () { if (!document.hidden) send({ k: 'ping' }); }, 45000);
   }
+  // one guide took the place of another without a page load (js/docs.js): a view all the same
+  document.addEventListener('guidechange', function () {
+    page = location.pathname.replace(/(index)?\.html$/, '').replace(/(.)\/$/, '$1') || '/';
+    send({ k: 'view', r: location.hostname });
+  });
   if (document.prerendering) document.addEventListener('prerenderingchange', begin, { once: true }); else begin();
   function click(e) {
     var a = e.target.closest && e.target.closest('a[href]');

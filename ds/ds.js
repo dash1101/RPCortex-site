@@ -93,44 +93,50 @@
 })();
 
 // What is further down the page rises in when it is reached. Only what is below the window when the page opens is
-// hidden first, so nothing blinks; and each part is let go of once it is in.
+// hidden first, so nothing blinks; and each part is let go of once it is in. siteRise() looks again, for new content.
 (function () {
+  window.siteRise = function () {};
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var main = document.getElementById('main');
   if (!main) return;
-  var parts = main.querySelectorAll('.g-body > :not(nav, script, .g-toc), .g-front > :not(nav, script), section > .wrap > *, section.wrap > *, section.wrap > .cards > *, section.wrap > .road > *, section.wrap > .inside > *, section.wrap > .facts4 > *, section.wrap > .cmds > *, .link-card, .contact-card, .faq-q');
-  var low = innerHeight * 1.02;
-  // read every place first, then write: one layout, however long the page is
-  var wait = [].filter.call(parts, function (el) {
-    return !el.closest('.reveal, .chapter, .d3-box, dialog, form') && !el.querySelector('.reveal, .d3-box, canvas, iframe, form, [hidden], .is-hidden') && el.getBoundingClientRect().top > low;
-  });
-  wait = wait.filter(function (el) { return !wait.some(function (o) { return o !== el && el.contains(o); }); });
   function free(el) { el.classList.remove('rise', 'in'); el.style.removeProperty('--late'); }
   var see = new IntersectionObserver(function (es) {
     var n = 0;
     es.forEach(function (e) {
       if (!e.isIntersecting) return;
       see.unobserve(e.target);
-      e.target.style.setProperty('--late', Math.min(n++, 5) * .05 + 's');
+      e.target.style.setProperty('--late', Math.min(n++, 4) * .06 + 's');
       e.target.classList.add('in');
     });
-  }, { rootMargin: '0px 0px -5% 0px' });
+  }, { rootMargin: '0px 0px -9% 0px' });
+  window.siteRise = function () {
+    see.disconnect();
+    var parts = main.querySelectorAll('.g-body > :not(nav, script, .g-toc), .g-front > :not(nav, script), section > .wrap > *, section.wrap > *, section.wrap > .cards > *, section.wrap > .road > *, section.wrap > .inside > *, section.wrap > .facts4 > *, section.wrap > .cmds > *, .link-card, .contact-card, .faq-q');
+    var low = innerHeight * 1.02;
+    // read every place first, then write: one layout, however long the page is
+    var wait = [].filter.call(parts, function (el) {
+      return !el.closest('.reveal, .chapter, .d3-box, dialog, form') && !el.querySelector('.reveal, .d3-box, canvas, iframe, form, [hidden], .is-hidden') && el.getBoundingClientRect().top > low;
+    });
+    wait = wait.filter(function (el) { return !wait.some(function (o) { return o !== el && el.contains(o); }); });
+    wait.forEach(function (el) { el.classList.add('rise'); see.observe(el); });
+  };
   main.addEventListener('animationend', function (e) { if (e.animationName === 'rise') free(e.target); });
-  wait.forEach(function (el) { el.classList.add('rise'); see.observe(el); });
   // the keyboard may get somewhere before the window does
   main.addEventListener('focusin', function (e) { var el = e.target.closest('.rise:not(.in)'); if (el) { see.unobserve(el); free(el); } });
+  siteRise();
 })();
 
 // The next page is fetched when a link to it is pointed at or touched, so it is there at the click. This site only.
 (function () {
   var c = navigator.connection;
   if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return;
-  var not = { not: { href_matches: ['/*sim*', '/*.zip', '/*.uf2', '/*.json'] } };
+  // inside the guides js/docs.js does this itself
+  var own = document.querySelector('.guide') ? location.pathname.replace(/[^\/]*$/, '') : '';
+  var not = { not: { href_matches: ['/*sim*', '/*.zip', '/*.uf2', '/*.json'].concat(own ? own + '*' : []) } };
   if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
     var s = document.createElement('script');
     s.type = 'speculationrules';
     s.textContent = JSON.stringify({
-      prerender: [{ where: { and: [{ href_matches: '/docs/*' }, not] }, eagerness: 'moderate' }],
       prefetch: [{ where: { and: [{ href_matches: '/*' }, not] }, eagerness: 'moderate' }]
     });
     document.head.appendChild(s);
@@ -139,7 +145,7 @@
   var had = {};
   function early(e) {
     var a = e.target.closest && e.target.closest('a[href]');
-    if (!a || a.origin !== location.origin || a.pathname === location.pathname || had[a.pathname] || /sim|\.(zip|uf2|json)$/.test(a.pathname)) return;
+    if (!a || a.origin !== location.origin || a.pathname === location.pathname || (own && a.pathname.indexOf(own) === 0) || had[a.pathname] || /sim|\.(zip|uf2|json)$/.test(a.pathname)) return;
     had[a.pathname] = true;
     var l = document.createElement('link');
     l.rel = 'prefetch'; l.href = a.pathname + a.search;

@@ -12,8 +12,9 @@
 
   // ---- the menu ---------------------------------------------------------------
   var menu = document.querySelector('.g-menu');
+  var narrow = null;
   if (menu && window.matchMedia) {
-    var narrow = window.matchMedia('(max-width: 900px)');
+    narrow = window.matchMedia('(max-width: 900px)');
     var fold = function () { menu.open = !narrow.matches; };
     if (narrow.addEventListener) narrow.addEventListener('change', fold);
     var here = menu.querySelector('[aria-current="page"]');
@@ -39,11 +40,14 @@
   }
 
   // ---- "On this page": light the section being read -----------------------------
-  var toc = document.querySelector('.g-toc');
-  if (toc && 'IntersectionObserver' in window) {
+  var see = null;
+  function headings() {
+    if (see) see.disconnect();
+    var toc = document.querySelector('.g-toc');
+    if (!toc || !('IntersectionObserver' in window)) return;
     var links = {}, on = null;
     toc.querySelectorAll('a').forEach(function (a) { links[a.hash.slice(1)] = a; });
-    var see = new IntersectionObserver(function (es) {
+    see = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting || !links[e.target.id]) return;
         if (on) on.removeAttribute('aria-current');
@@ -53,6 +57,90 @@
     }, { rootMargin: '-90px 0px -65% 0px' });
     document.querySelectorAll('.g-body h2[id]').forEach(function (h) { see.observe(h); });
   }
+  headings();
+
+  // ---- from one guide to the next in the same section ---------------------------
+  // Only the guide itself is changed; the bar, the menu and the search box stay. Its page is fetched when a link to it
+  // is pointed at. Whatever is not a plain guide of this section, or does not come, is opened the ordinary way.
+  (function () {
+    var frame = document.querySelector('.guide');
+    if (!frame || !menu || !window.fetch || !window.DOMParser || !window.Promise || !history.pushState) return;
+    var dir = location.pathname.replace(/[^\/]*$/, ''), shown = location.pathname, got = {}, turn = 0;
+    var link = navigator.connection || {};
+
+    function mine(u) { return u.origin === location.origin && u.pathname.indexOf(dir) === 0 && !/[\/.]/.test(u.pathname.slice(dir.length)); }
+    function get(path) {
+      if (!got[path]) got[path] = fetch(path).then(function (r) {
+        if (!r.ok || r.redirected && new URL(r.url).pathname !== path) throw new Error('not here');
+        return r.text();
+      }).then(function (t) {
+        var d = new DOMParser().parseFromString(t, 'text/html');
+        if (!d.querySelector('.guide > .g-body') || !d.querySelector('.g-menu')) throw new Error('not a guide');
+        return d;
+      });
+      got[path].catch(function () { delete got[path]; });
+      return got[path];
+    }
+    function keepPlace() { history.replaceState({ guide: shown, y: scrollY }, ''); }
+
+    function put(d, path, hash, y) {
+      var next = d.querySelector('.guide');
+      frame.className = next.className;
+      var body = document.importNode(next.querySelector('.g-body'), true);
+      body.classList.add('fresh');
+      body.addEventListener('animationend', function (e) { if (e.target === body) body.classList.remove('fresh'); });
+      frame.replaceChild(body, frame.querySelector('.g-body'));
+      document.title = d.title;
+      ['meta[name="description"]', 'link[rel="canonical"]'].forEach(function (q) {
+        var a = document.head.querySelector(q), b = d.head.querySelector(q), k = q[0] === 'm' ? 'content' : 'href';
+        if (a && b) a.setAttribute(k, b.getAttribute(k));
+      });
+      menu.querySelectorAll('[aria-current="page"]').forEach(function (a) { a.removeAttribute('aria-current'); });
+      menu.querySelectorAll('a').forEach(function (a) { if (!a.closest('.g-switch') && !a.classList.contains('g-home') && a.pathname === path) a.setAttribute('aria-current', 'page'); });
+      if (narrow && narrow.matches) menu.open = false;
+      shown = path;
+      headings();
+      var to = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (to) to.scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: y || 0, behavior: 'instant' });
+      if (window.siteRise) siteRise();
+      var h = body.querySelector('h1');               // where a screen reader and the Tab key go on from
+      if (h) { h.tabIndex = -1; h.style.outline = 'none'; h.focus({ preventScroll: true }); }
+      document.dispatchEvent(new Event('guidechange'));
+    }
+
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || a.target && a.target !== '_self' || a.hasAttribute('download') || !mine(a) || a.pathname === shown) return;
+      e.preventDefault();
+      var me = ++turn, path = a.pathname, hash = a.hash, all = a.href;
+      get(path).then(function (d) {
+        if (me !== turn) return;
+        keepPlace();
+        history.scrollRestoration = 'manual';
+        history.pushState({ guide: path, y: 0 }, '', path + hash);
+        put(d, path, hash, 0);
+      }).catch(function () { if (me === turn) location.href = all; });
+    });
+    addEventListener('popstate', function (e) {
+      var path = location.pathname, me = ++turn;
+      if (path === shown) {
+        var to = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (history.scrollRestoration === 'manual' && to) to.scrollIntoView({ behavior: 'instant' });
+        return;
+      }
+      get(path).then(function (d) { if (me === turn) put(d, path, e.state ? '' : location.hash, e.state && e.state.y); }).catch(function () { if (me === turn) location.reload(); });
+    });
+    // the place to come back to, also after a visit to another page
+    var later = 0;
+    addEventListener('scroll', function () { clearTimeout(later); later = setTimeout(function () { if (location.pathname === shown) keepPlace(); }, 150); }, { passive: true });
+    addEventListener('pagehide', function () { history.scrollRestoration = 'auto'; });
+    addEventListener('pageshow', function (e) { if (e.persisted) history.scrollRestoration = 'manual'; });
+
+    if (link.saveData || /2g/.test(link.effectiveType || '')) return;
+    function early(e) { var a = e.target.closest && e.target.closest('a[href]'); if (a && mine(a) && a.pathname !== shown) get(a.pathname).catch(function () {}); }
+    ['mouseover', 'touchstart', 'focusin'].forEach(function (t) { document.addEventListener(t, early, { passive: true }); });
+  })();
 
   // ---- search -------------------------------------------------------------------
   if (!box || !window.fetch) return;
