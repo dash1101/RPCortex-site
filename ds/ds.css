@@ -398,3 +398,34 @@ a.contact-card .more { font: 500 13.5px/1.4 var(--mono); color: var(--accent); m
 .foot-links a { color: var(--dim); text-decoration: none; font-size: .92rem; min-height: 36px; display: inline-flex; align-items: center; }
 .foot-links a:hover { color: var(--text); }
 .foot small { display: block; width: 100%; color: var(--faint); font: 400 12.5px/1.5 var(--mono); }
+
+/* ---- motion ----
+   Only for people who have not asked their device for less of it, and nothing waits for it: without script, or in a
+   browser that lacks a part, the page is simply there. ds.js works the theme circle, .rise and the early fetching. */
+@media (prefers-reduced-motion: no-preference) {
+  /* from one page to the next: the bar and the guides' menu stay, the rest changes over */
+  @view-transition { navigation: auto; }
+  .nav { view-transition-name: site-nav; }
+  ::view-transition-old(root) { animation: page-out .14s ease-in both; }
+  ::view-transition-new(root) { animation: page-in .3s cubic-bezier(.2, .7, .1, 1) both; }
+  ::view-transition-group(*) { animation-duration: .28s; animation-timing-function: cubic-bezier(.2, .7, .1, 1); }
+  ::view-transition-group(site-nav) { z-index: 3; }
+  @media (min-width: 901px) {
+    .g-side { view-transition-name: guide-side; }
+    .g-switch a[aria-current] { view-transition-name: guide-section; }
+  }
+  /* the theme: the new one grows out of its button, over the old one (html.theming while it does) */
+  html.theming * { view-transition-name: none !important; }
+  html.theming::view-transition-old(root) { animation: none; z-index: 1; }
+  html.theming::view-transition-new(root) { animation: none; z-index: 2; }
+  html.theming::view-transition-old(root), html.theming::view-transition-new(root) { mix-blend-mode: normal; }
+  /* what is further down the page comes in when it is reached */
+  .rise { opacity: 0; }
+  .rise.in { animation: rise .5s cubic-bezier(.2, .7, .1, 1) var(--late, 0s) both; }
+  .theme-pop:not([hidden]) { animation: pop-in .16s cubic-bezier(.2, .7, .1, 1); transform-origin: 100% 0; }
+}
+@media print { .rise { opacity: 1 !important; animation: none !important; } }
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(-6px) scale(.97); } }

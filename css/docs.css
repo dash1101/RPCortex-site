@@ -2,7 +2,7 @@
    Made by site/shared_guides.py from site/docs/*.md and the copied Phylax guides. The layout and
    the pieces are the ones phylaxlabs.app has in phylax.css (change both), in this site's colours. */
 .vh { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-.guide { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: clamp(28px, 4vw, 60px); padding-block: clamp(24px, 4vw, 44px) 48px; }
+.guide { display: grid; grid-template-columns: 284px minmax(0, 1fr); gap: clamp(28px, 4vw, 60px); padding-block: clamp(24px, 4vw, 44px) 48px; }
 .g-side { position: sticky; z-index: 5; top: 76px; align-self: start; max-height: calc(100vh - 88px); overflow-y: auto; padding: 4px 8px 16px 4px; scrollbar-width: thin; scrollbar-color: var(--line-hi) transparent; }
 .g-menu > summary { display: none; }
 .g-menu nav { font-size: .92rem; }
@@ -42,7 +42,7 @@
 .g-toc a:hover { color: var(--text); }
 .g-toc code { background: none; padding: 0; }
 @media (min-width: 1280px) {
-  .guide.has-toc { grid-template-columns: 236px minmax(0, 1fr) 0; }
+  .guide.has-toc { grid-template-columns: 284px minmax(0, 1fr) 0; }
   .guide.has-toc .g-body { max-width: none; padding-right: 246px; position: relative; }
   .guide.has-toc .g-toc { position: absolute; right: 0; top: 0; bottom: 0; width: 200px; border: 0; padding: 0; background: none; }
   .g-toc > h2, .g-toc > ul { position: sticky; }
@@ -69,8 +69,8 @@
 .g-path a::before { content: counter(s); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 600 13px/1 var(--mono); margin-bottom: 10px; }
 .g-path strong { display: block; font: 600 1.1rem/1.3 var(--display); }
 .g-path span { display: block; margin-top: 4px; color: var(--dim); font-size: .92rem; line-height: 1.5; }
-.g-switch { display: flex; gap: 2px; padding: 3px; margin: 0 0 10px; border: 1px solid var(--line-hi); border-radius: 11px; }
-.g-menu .g-switch a { flex: 1 1 auto; text-align: center; padding: 7px 3px; font-size: .81rem; font-weight: 600; white-space: nowrap; }
+.g-switch { display: flex; gap: 4px; padding: 5px; margin: 0 0 14px; border: 1px solid var(--line-hi); border-radius: 11px; }
+.g-menu .g-switch a { flex: 1 1 auto; text-align: center; padding: 9px 6px; font-size: .84rem; font-weight: 600; white-space: nowrap; }
 .g-menu .g-switch a[aria-current] { color: var(--text); background: rgb(var(--acc) / .18); }
 .g-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
 .g-card { padding: 24px 26px; border: 1px solid var(--line-hi); border-radius: 16px; background: var(--ink-2); }

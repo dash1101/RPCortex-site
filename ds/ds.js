@@ -1,5 +1,5 @@
-// Shared behaviour for both sites: the mobile menu, and the notice for visitors sent here from the old
-// novalabs.app addresses. Everything else works without script.
+// Shared behaviour for both sites: the mobile menu, the notice for visitors sent here from the old novalabs.app
+// addresses, the theme button, and the motion. The pages work without any of it.
 (function () {
   var btn = document.querySelector('.nav-toggle');
   var menu = document.getElementById('menu');
@@ -44,13 +44,41 @@
   function open(on, focus) {
     pop.hidden = !on;
     btn.setAttribute('aria-expanded', on ? 'true' : 'false');
-    if (focus) btn.focus();
+    if (focus) btn.focus({ preventScroll: true });
   }
   function mark() {
     picks.forEach(function (b) { b.setAttribute('aria-pressed', b.value === siteTheme.choice ? 'true' : 'false'); });
   }
   btn.addEventListener('click', function () { open(pop.hidden); });
-  picks.forEach(function (b) { b.addEventListener('click', function () { siteTheme.set(b.value); open(false, true); }); });
+  picks.forEach(function (b) { b.addEventListener('click', function () { open(false, true); change(b.value); }); });
+  // The new theme grows as a circle out of the button. Where the browser cannot do that, or the person wants less
+  // motion, or the page would look the same, it just changes.
+  function change(v) {
+    var root = document.documentElement, was = siteTheme.theme;
+    var next = v === 'auto' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : v;
+    if (!document.startViewTransition || !root.animate || next === was || matchMedia('(prefers-reduced-motion: reduce)').matches) return siteTheme.set(v);
+    var r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    var far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.classList.add('theming');
+    var t = document.startViewTransition(function () { siteTheme.set(v); });
+    t.ready.then(function () {
+      root.animate({ clipPath: ['circle(0 at ' + x + 'px ' + y + 'px)', 'circle(' + far + 'px at ' + x + 'px ' + y + 'px)'] },
+        { duration: 520, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'both', pseudoElement: '::view-transition-new(root)' });
+    }).catch(function () { /* skipped, by a second click for one: the theme is set all the same */ });
+    var done = function () { if (now === t) root.classList.remove('theming'); };
+    now = t;
+    t.finished.then(done, done);
+  }
+  var now = null;
+  // while it grows the page itself cannot be hit: a click ends it at once, and then goes where it was meant to
+  addEventListener('click', function (e) {
+    if (!now || !e.isTrusted || !document.documentElement.classList.contains('theming')) return;
+    e.preventDefault(); e.stopPropagation();
+    var x = e.clientX, y = e.clientY, t = now;
+    t.skipTransition();
+    var go = function () { var el = document.elementFromPoint(x, y); if (el && el.click) el.click(); else if (el && el.closest('button, a')) el.closest('button, a').click(); };
+    t.finished.then(go, go);
+  }, true);
   document.addEventListener('click', function (e) { if (!box.contains(e.target)) open(false); });
   box.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !pop.hidden) { e.stopPropagation(); open(false, true); return; }
@@ -62,4 +90,61 @@
   box.addEventListener('focusout', function (e) { if (e.relatedTarget && !box.contains(e.relatedTarget)) open(false); });
   document.addEventListener('themechange', mark);
   mark();
+})();
+
+// What is further down the page rises in when it is reached. Only what is below the window when the page opens is
+// hidden first, so nothing blinks; and each part is let go of once it is in.
+(function () {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var main = document.getElementById('main');
+  if (!main) return;
+  var parts = main.querySelectorAll('.g-body > :not(nav, script, .g-toc), .g-front > :not(nav, script), section > .wrap > *, section.wrap > *, section.wrap > .cards > *, section.wrap > .road > *, section.wrap > .inside > *, section.wrap > .facts4 > *, section.wrap > .cmds > *, .link-card, .contact-card, .faq-q');
+  var low = innerHeight * 1.02;
+  // read every place first, then write: one layout, however long the page is
+  var wait = [].filter.call(parts, function (el) {
+    return !el.closest('.reveal, .chapter, .d3-box, dialog, form') && !el.querySelector('.reveal, .d3-box, canvas, iframe, form, [hidden], .is-hidden') && el.getBoundingClientRect().top > low;
+  });
+  wait = wait.filter(function (el) { return !wait.some(function (o) { return o !== el && el.contains(o); }); });
+  function free(el) { el.classList.remove('rise', 'in'); el.style.removeProperty('--late'); }
+  var see = new IntersectionObserver(function (es) {
+    var n = 0;
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      see.unobserve(e.target);
+      e.target.style.setProperty('--late', Math.min(n++, 5) * .05 + 's');
+      e.target.classList.add('in');
+    });
+  }, { rootMargin: '0px 0px -5% 0px' });
+  main.addEventListener('animationend', function (e) { if (e.animationName === 'rise') free(e.target); });
+  wait.forEach(function (el) { el.classList.add('rise'); see.observe(el); });
+  // the keyboard may get somewhere before the window does
+  main.addEventListener('focusin', function (e) { var el = e.target.closest('.rise:not(.in)'); if (el) { see.unobserve(el); free(el); } });
+})();
+
+// The next page is fetched when a link to it is pointed at or touched, so it is there at the click. This site only.
+(function () {
+  var c = navigator.connection;
+  if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return;
+  var not = { not: { href_matches: ['/*sim*', '/*.zip', '/*.uf2', '/*.json'] } };
+  if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+    var s = document.createElement('script');
+    s.type = 'speculationrules';
+    s.textContent = JSON.stringify({
+      prerender: [{ where: { and: [{ href_matches: '/docs/*' }, not] }, eagerness: 'moderate' }],
+      prefetch: [{ where: { and: [{ href_matches: '/*' }, not] }, eagerness: 'moderate' }]
+    });
+    document.head.appendChild(s);
+    return;
+  }
+  var had = {};
+  function early(e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.origin !== location.origin || a.pathname === location.pathname || had[a.pathname] || /sim|\.(zip|uf2|json)$/.test(a.pathname)) return;
+    had[a.pathname] = true;
+    var l = document.createElement('link');
+    l.rel = 'prefetch'; l.href = a.pathname + a.search;
+    document.head.appendChild(l);
+  }
+  document.addEventListener('mouseover', early, { passive: true });
+  document.addEventListener('touchstart', early, { passive: true });
 })();

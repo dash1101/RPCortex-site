@@ -6,6 +6,10 @@
 (function () {
   'use strict';
 
+  // the search box first: it takes room above the menu, which is put in its place next
+  var box = document.querySelector('.g-search');
+  if (box && window.fetch) box.hidden = false;
+
   // ---- the menu ---------------------------------------------------------------
   var menu = document.querySelector('.g-menu');
   if (menu && window.matchMedia) {
@@ -14,8 +18,24 @@
     if (narrow.addEventListener) narrow.addEventListener('change', fold);
     var here = menu.querySelector('[aria-current="page"]');
     var side = document.querySelector('.g-side');
-    if (here && side && !narrow.matches && side.scrollHeight > side.clientHeight)
-      side.scrollTop = here.offsetTop - side.clientHeight / 2;
+    if (side && !narrow.matches && side.scrollHeight > side.clientHeight) {
+      // where it was on the page before, if that was in the same section and the page being read is in view there
+      var key = 'guide-menu', sect = location.pathname.replace(/[^\/]*$/, '');
+      var place = function () {
+        var kept = null;
+        try { kept = JSON.parse(sessionStorage.getItem(key)); } catch (e) { /* storage is off */ }
+        if (kept && kept.s === sect) side.scrollTop = kept.y;
+        if (!here) return;
+        var y = here.offsetTop - side.scrollTop;
+        if (y < 60 || y > side.clientHeight - 40) side.scrollTop = here.offsetTop - side.clientHeight / 2;
+      };
+      var keep = function () { if (!document.prerendering) try { sessionStorage.setItem(key, JSON.stringify({ s: sect, y: side.scrollTop })); } catch (e) { /* storage is off */ } };
+      place();
+      // fetched and built ahead of the click: the menu may have moved since
+      if (document.prerendering) document.addEventListener('prerenderingchange', place, { once: true });
+      side.addEventListener('scroll', keep, { passive: true });
+      addEventListener('pagehide', keep);
+    }
   }
 
   // ---- "On this page": light the section being read -----------------------------
@@ -35,9 +55,7 @@
   }
 
   // ---- search -------------------------------------------------------------------
-  var box = document.querySelector('.g-search');
   if (!box || !window.fetch) return;
-  box.hidden = false;
   var input = box.querySelector('input'), hits = box.querySelector('#g-hits'), say = box.querySelector('[role=status]');
   var pages = null, loading = null, at = -1;
 

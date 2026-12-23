@@ -5,7 +5,7 @@ The stylesheet, fonts and menu script shared by phylaxlabs.app and rpc.phylaxlab
 | File | What |
 |---|---|
 | `ds.css` | Tokens, the night-sky background, the nav, type, buttons, panels, tables, steps, release list, docs prose, footer |
-| `ds.js` | The mobile menu, and the one-time notice for visitors the old novalabs.app addresses send here with `?from=novalabs` (its wording is each site's `moved` entry in `site/data/site.json`, written into a `<template id="moved-t">` by the build). It also works the theme button. Nothing else needs script |
+| `ds.js` | The mobile menu, and the one-time notice for visitors the old novalabs.app addresses send here with `?from=novalabs` (its wording is each site's `moved` entry in `site/data/site.json`, written into a `<template id="moved-t">` by the build). It also works the theme button (the new theme grows out of it), lets parts further down a page rise in, and fetches the next page early. No page needs any of it |
 | `theme-head.js` | Picks the theme before the first paint. Each build writes it into the `<head>` of every page, ahead of the stylesheets. `siteTheme.set('dark' \| 'light' \| 'auto')` changes it, and `themechange` fires on `document`. The choice is kept in the browser as `site-theme` |
 | `theme.html` | The theme button in the nav and its three choices, written into the header by each build; `ds.js` works it. Hidden without script |
 | `fonts/` | Bricolage Grotesque, Instrument Sans and JetBrains Mono, latin subset, self-hosted (SIL Open Font License) |
