@@ -9,22 +9,22 @@
 .g-menu h2 { font: 600 12px/1.3 var(--mono); color: var(--faint); margin: 20px 0 6px; padding: 0 10px; }
 .g-menu ul { list-style: none; margin: 0; padding: 0; }
 .g-menu a { display: block; color: var(--dim); text-decoration: none; padding: 5px 10px; border-radius: 8px; line-height: 1.4; }
-.g-menu a:hover { color: var(--text); background: rgba(255,255,255,.04); }
-.g-menu a[aria-current="page"] { color: var(--text); background: rgba(91,155,255,.12); box-shadow: inset 2px 0 0 var(--accent); }
+.g-menu a:hover { color: var(--text); background: rgb(var(--hi) / .04); }
+.g-menu a[aria-current="page"] { color: var(--text); background: rgb(var(--acc) / .12); box-shadow: inset 2px 0 0 var(--accent); }
 
 .g-search { position: sticky; top: 0; z-index: 2; margin-bottom: 12px; background: var(--ink-1); border-radius: 10px; box-shadow: 0 0 0 5px var(--ink-1); }
 .g-search[hidden] { display: none; }
-.g-search input { width: 100%; min-height: 42px; padding: 0 40px 0 13px; background: var(--ink-0); color: var(--text); border: 1px solid var(--line-hi); border-radius: 10px; font: 400 16px/1.2 var(--body); }
+.g-search input { width: 100%; min-height: 42px; padding: 0 40px 0 13px; background: var(--field); color: var(--text); border: 1px solid var(--field-line); border-radius: 10px; font: 400 16px/1.2 var(--body); }
 .g-search input::placeholder { color: var(--faint); opacity: 1; }
 .g-search input::-webkit-search-cancel-button { filter: grayscale(1) invert(.7); }
 .g-search > kbd { position: absolute; right: 9px; top: 9px; min-width: 24px; text-align: center; color: var(--faint); pointer-events: none; }
 .g-search input:focus ~ kbd, .g-search input:not(:placeholder-shown) ~ kbd { display: none; }
-#g-hits { position: fixed; z-index: 30; width: min(460px, calc(100vw - 32px)); max-height: min(70vh, 560px); overflow-y: auto; margin-top: 6px; padding: 6px; background: var(--ink-2); border: 1px solid var(--line-hi); border-radius: 12px; box-shadow: 0 18px 50px rgba(0,0,0,.6); }
+#g-hits { position: fixed; z-index: 30; width: min(460px, calc(100vw - 32px)); max-height: min(70vh, 560px); overflow-y: auto; margin-top: 6px; padding: 6px; background: var(--ink-2); border: 1px solid var(--line-hi); border-radius: 12px; box-shadow: 0 18px 50px rgb(var(--lo) / calc(.6 * var(--shade))); }
 #g-hits[hidden] { display: none; }
 #g-hits a { display: block; padding: 9px 12px; border-radius: 8px; color: var(--dim); text-decoration: none; font-size: .88rem; line-height: 1.45; }
 #g-hits a strong { display: block; color: var(--text); font-size: .97rem; font-weight: 600; }
 #g-hits a small { display: block; margin-bottom: 1px; color: var(--faint); font: 500 11.5px/1.5 var(--mono); }
-#g-hits a:hover, #g-hits a[aria-selected="true"] { background: rgba(91,155,255,.14); }
+#g-hits a:hover, #g-hits a[aria-selected="true"] { background: rgb(var(--acc) / .14); }
 #g-hits mark { background: none; color: var(--accent-hover); font-weight: 600; }
 #g-hits p { margin: 0; padding: 10px 12px; color: var(--dim); }
 
@@ -35,7 +35,7 @@
 .g-crumb { font: 500 13px/1.4 var(--mono); color: var(--faint); margin: 0; }
 .g-crumb a { color: var(--dim); }
 .g-body li > pre { margin: 8px 0; }
-.g-toc { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; background: rgba(255,255,255,.015); }
+.g-toc { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; background: rgb(var(--hi) / .015); }
 .g-body .g-toc h2 { font: 600 12px/1.3 var(--mono); color: var(--faint); margin: 0 0 8px; padding: 0; border: 0; }
 .g-body .g-toc ul { list-style: none; padding: 0; gap: 0; columns: 2; column-gap: 28px; display: block; }
 .g-toc a { display: block; padding: 4px 0; color: var(--dim); text-decoration: none; font-size: .93rem; line-height: 1.4; break-inside: avoid; }
@@ -54,7 +54,7 @@
 .g-applies { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .88rem; color: var(--faint); }
 .g-around { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
 .g-around a { display: block; padding: 13px 18px; border: 1px solid var(--line-hi); border-radius: 12px; color: var(--text); text-decoration: none; font-weight: 600; line-height: 1.4; }
-.g-around a:hover { border-color: rgba(91,155,255,.45); background: rgba(255,255,255,.03); }
+.g-around a:hover { border-color: rgb(var(--acc) / .45); background: rgb(var(--hi) / .03); }
 .g-around small { display: block; color: var(--faint); font: 400 12px/1.5 var(--mono); }
 .g-next { text-align: right; grid-column: 2; }
 .g-prev { grid-column: 1; }
@@ -64,22 +64,22 @@
 .g-front .lede { margin: 8px 0 26px; }
 .g-path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: s; }
 .g-path a { display: block; height: 100%; padding: 16px 18px; border: 1px solid var(--line-hi); border-radius: 14px; background: var(--ink-2); color: var(--text); text-decoration: none; }
-.g-path a:hover { border-color: rgba(91,155,255,.45); background: var(--ink-3); }
+.g-path a:hover { border-color: rgb(var(--acc) / .45); background: var(--ink-3); }
 .g-path li { counter-increment: s; }
 .g-path a::before { content: counter(s); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 600 13px/1 var(--mono); margin-bottom: 10px; }
 .g-path strong { display: block; font: 600 1.1rem/1.3 var(--display); }
 .g-path span { display: block; margin-top: 4px; color: var(--dim); font-size: .92rem; line-height: 1.5; }
 .g-switch { display: flex; gap: 2px; padding: 3px; margin: 0 0 10px; border: 1px solid var(--line-hi); border-radius: 11px; }
 .g-menu .g-switch a { flex: 1 1 auto; text-align: center; padding: 7px 3px; font-size: .81rem; font-weight: 600; white-space: nowrap; }
-.g-menu .g-switch a[aria-current] { color: var(--text); background: rgba(91,155,255,.18); }
+.g-menu .g-switch a[aria-current] { color: var(--text); background: rgb(var(--acc) / .18); }
 .g-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
 .g-card { padding: 24px 26px; border: 1px solid var(--line-hi); border-radius: 16px; background: var(--ink-2); }
 .g-card h2 { font-size: 1.6rem; margin: 0 0 6px; }
 .g-card h2 a { color: var(--text); text-decoration: none; }
-.g-card h2 a:hover { text-decoration: underline; text-decoration-color: rgba(91,155,255,.45); }
+.g-card h2 a:hover { text-decoration: underline; text-decoration-color: rgb(var(--acc) / .45); }
 .g-card > p:not(.fcc-note) { color: var(--dim); margin: 0 0 14px; }
 .g-card ul { list-style: none; margin: 0 0 16px; padding: 0; }
-.g-card li a { display: block; padding: 8px 0; border-top: 1px solid var(--line); color: var(--text); text-decoration-color: rgba(91,155,255,.45); }
+.g-card li a { display: block; padding: 8px 0; border-top: 1px solid var(--line); color: var(--text); text-decoration-color: rgb(var(--acc) / .45); }
 .g-wide { grid-column: 1 / -1; }
 .g-wide ul { columns: 2; column-gap: 40px; }
 .g-wide li { break-inside: avoid; }
@@ -92,7 +92,7 @@
 .g-body .g-list, .g-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
 .g-list li { padding: 9px 0; border-top: 1px solid var(--line); }
 .g-list a { font-weight: 600; }
-.g-front .g-list a { color: var(--text); text-decoration-color: rgba(91,155,255,.45); }
+.g-front .g-list a { color: var(--text); text-decoration-color: rgb(var(--acc) / .45); }
 .g-list span { display: block; color: var(--dim); font-size: .92rem; line-height: 1.5; }
 
 /* one line that says whether a part has run on a board */
@@ -136,7 +136,7 @@
 .g-body pre { position: relative; }
 .g-body pre[data-l] { padding-top: 36px; }
 .g-l { user-select: none; position: absolute; left: 18px; top: 11px; font: 500 11.5px/1.3 var(--mono); color: var(--faint); }
-.g-body pre[data-l="computer"] { border-left: 3px solid #a78bfa; } .g-body pre[data-l="board"] { border-left: 3px solid var(--accent); }
+.g-body pre[data-l="computer"] { border-left: 3px solid var(--from-pc); } .g-body pre[data-l="board"] { border-left: 3px solid var(--accent); }
 .g-body pre[data-l="output"] { background: var(--ink-1); color: var(--dim); }
 .g-pic { margin: 0; } .g-pic img { display: block; width: 100%; height: auto; border: 1px solid var(--line-hi); border-radius: 12px; }
 .g-pic figcaption { margin-top: 8px; color: var(--faint); font-size: .88rem; }
@@ -155,9 +155,9 @@ a.g-who:hover { border-color: var(--accent); }
 .g-body code, .g-body pre { font-variant-ligatures: none; }   /* the mono face would join -- and <- into one sign */
 
 /* ---- the pieces of the Phylax D1 and D2 guides, as in phylax.css ---- */
-.fcc-note { margin: clamp(20px, 3vw, 32px) 0 0; max-width: 78ch; padding-left: 12px; border-left: 2px solid var(--line); font: 400 12px/1.6 var(--mono); color: var(--faint); }
+.fcc-note { margin: clamp(20px, 3vw, 32px) 0 0; max-width: 78ch; padding-left: 12px; border-left: 2px solid var(--line); font: 400 12px/1.6 var(--mono); color: var(--fcc, var(--faint)); }
 /* which wire goes where */
-.wires { border: 1px solid var(--line-hi); border-radius: 14px; background: var(--ink-0); padding: 6px 16px 10px; overflow-x: auto; }
+.wires { border: 1px solid var(--line-hi); border-radius: 14px; background: var(--field); padding: 6px 16px 10px; overflow-x: auto; }
 .prose .wires table { font-size: .94rem; }
 .prose .wires th, .prose .wires td { background: none; border: 0; padding: 7px 0; vertical-align: middle; }
 .prose .wires th { color: var(--faint); font: 500 12px/1.4 var(--mono); text-align: left; white-space: nowrap; }
@@ -179,15 +179,18 @@ a.g-who:hover { border-color: var(--accent); }
 .pico .g { font: 600 10.5px/1 var(--mono); }
 .pico .r { font-size: 11.5px; fill: var(--text); }
 .pico .r.f { fill: var(--faint); }
-.pico .k-bus, .pico-key .k-bus { fill: #60a5fa; background: #60a5fa; }
-.pico .k-spi, .pico-key .k-spi { fill: #fbbf24; background: #fbbf24; }
-.pico .k-ctl, .pico-key .k-ctl { fill: #c084fc; background: #c084fc; }
-.pico .k-io, .pico-key .k-io { fill: #4ade80; background: #4ade80; }
-.pico .k-v3, .pico-key .k-v3 { fill: #ef4444; background: #ef4444; }
-.pico .k-v5, .pico-key .k-v5 { fill: #f97316; background: #f97316; }
-.pico .k-gnd, .pico-key .k-gnd { fill: #6b7280; background: #6b7280; }
-.pico .k-free, .pico-key .k-free { fill: #e5e7eb; background: #e5e7eb; }
+.pico .k-bus, .pico-key .k-bus { fill: var(--w-blue); background: var(--w-blue); }
+.pico .k-spi, .pico-key .k-spi { fill: var(--w-yellow); background: var(--w-yellow); }
+.pico .k-ctl, .pico-key .k-ctl { fill: var(--w-violet); background: var(--w-violet); }
+.pico .k-io, .pico-key .k-io { fill: var(--w-green); background: var(--w-green); }
+.pico .k-v3, .pico-key .k-v3 { fill: var(--w-red); background: var(--w-red); }
+.pico .k-v5, .pico-key .k-v5 { fill: var(--w-orange); background: var(--w-orange); }
+.pico .k-gnd, .pico-key .k-gnd { fill: var(--w-gray); background: var(--w-gray); }
+.pico .k-free, .pico-key .k-free { fill: var(--w-free); background: var(--w-free); }
 .pico .k-none { fill: #3f5a48; }
+/* the board is dark on both pages, so its pins and their key keep the bright colours */
+[data-theme="light"] .pico { --w-red: #ef4444; --w-orange: #f97316; --w-yellow: #fbbf24; --w-green: #4ade80; --w-blue: #60a5fa; --w-violet: #c084fc; --w-gray: #6b7280; --w-free: #e5e7eb; }
+[data-theme="light"] .pico-key i { box-shadow: 0 0 0 1px rgb(var(--hi) / .45); }
 .pico figcaption { margin-top: 14px; font-size: .9rem; color: var(--faint); }
 .pico-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 8px; color: var(--dim); }
 .pico-key span { display: inline-flex; align-items: center; gap: 7px; }
@@ -197,7 +200,7 @@ a.g-who:hover { border-color: var(--accent); }
 .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap: 14px; }
 .shots figure { margin: 0; }
 .shots.one { max-width: 420px; }
-.shots img { display: block; width: 100%; height: auto; image-rendering: pixelated; border-radius: 10px; border: 1px solid var(--line-hi); padding: 6px; background: var(--ink-0); }
+.shots img { display: block; width: 100%; height: auto; image-rendering: pixelated; border-radius: 10px; border: 1px solid var(--line-hi); padding: 6px; background: var(--screen); }
 .shots figcaption { margin-top: 6px; color: var(--faint); font-size: .87rem; line-height: 1.45; }
 @media (max-width: 560px) {
   /* a wire's note goes under it, so the pins keep the width */

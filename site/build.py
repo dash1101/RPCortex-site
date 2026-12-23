@@ -144,6 +144,19 @@ def file_version(rel):
         return "?v=" + hashlib.sha1(f.read()).hexdigest()[:10]
 
 
+# The theme switch, shared with the other site: the script that picks the theme before the first paint, written into
+# every page's <head> ahead of the stylesheets, and the button in the nav (ds/theme-head.js, ds/theme.html).
+def theme_head():
+    with open(os.path.join(ROOT, "ds", "theme-head.js"), encoding="utf-8") as f:
+        code = re.sub(r"^/\*.*?\*/\s*", "", f.read(), flags=re.S)
+    return "<script>%s</script>" % re.sub(r"\n\s*", "\n", re.sub(r"\s+// .*", "", code)).strip()
+
+
+def theme_button():
+    with open(os.path.join(ROOT, "ds", "theme.html"), encoding="utf-8") as f:
+        return f.read().strip()
+
+
 def fix_links(body, root):
     return re.sub(r'\b(href|src)="([^"]*)"', lambda m: '%s="%s"' % (m.group(1), fix_href(m.group(2), root)), body)
 
@@ -176,7 +189,10 @@ class Site:
         uses the one-letter mark alone, because the wordmark is already in the header."""
         img = self.site.get(key)
         if img:
-            return '<img class="wordmark" src="%s%s" alt="%s">' % (root, img, self.site["name"])
+            # the letters are white, so a light ground has its own file, beside it with "-dark" in the name
+            light = re.sub(r"\.png$", "-dark.png", img)
+            return ('<img class="wordmark on-dark-only" src="%s%s" alt="%s"><img class="wordmark on-light-only" src="%s%s" alt="%s" loading="lazy">'
+                    % (root, img, self.site["name"], root, light, self.site["name"]))
         return '<img src="%slogo.svg" alt="">%s' % (root, self.site["name"])
 
     def statusbars(self, root):
@@ -201,8 +217,8 @@ class Site:
         return ('<header class="nav"><div class="wrap nav-in">'
                 '<a class="brand" href="%s">%s</a>'
                 '<button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>'
-                '<nav id="menu" class="menu" aria-label="Main">%s</nav></div></header>'
-                % (root, self.brand(root, "brand_image_sm"), links))
+                '<nav id="menu" class="menu" aria-label="Main">%s</nav>%s</div></header>'
+                % (root, self.brand(root, "brand_image_sm"), links, theme_button()))
 
     def moved(self):
         """The notice for visitors the old domain redirected here (?from=novalabs); ds/ds.js shows it."""
@@ -224,16 +240,16 @@ class Site:
             ext = ' target="_blank" rel="noopener"' if n["href"].startswith("http") else ""
             links += '<a href="%s"%s>%s</a>' % (resolve(n["href"], root), ext, n["label"])
         return ('<footer class="foot"><div class="wrap foot-in">'
-                '<a class="brand" href="%s"><img src="%slogo.svg" alt="%s"></a>'
+                '<a class="brand" href="%s"><img class="on-dark-only" src="%slogo.svg" alt="%s"><img class="on-light-only" src="%simg/logo-dark.svg" alt="%s" loading="lazy"></a>'
                 '<div class="foot-links">%s</div><small>%s</small></div></footer>'
-                % (root, root, self.site["name"], links, self.site["copyright"]))
+                % (root, root, self.site["name"], root, self.site["name"], links, self.site["copyright"]))
 
     def page(self, meta, body, root):
         title = meta.get("window_title") or (meta["title"] if meta["title"] == self.site["name"]
                                              else "%s | %s" % (meta["title"], self.site["name"]))
         head_scripts = "".join('<script src="%s"></script>' % s for s in
                                filter(None, [x.strip() for x in meta.get("head_scripts", "").split(",")]))
-        scripts = '<script src="%sds/ds.js"></script><script src="%sjs/count.js" defer></script>' % (root, root)
+        scripts = '<script src="%sds/ds.js%s"></script><script src="%sjs/count.js" defer></script>' % (root, file_version("ds/ds.js"), root)
         if self.site.get("release_bar") or meta.get("needs_releases"):
             scripts += '<script src="%sjs/releases.js"></script>' % root
         for s in filter(None, [x.strip() for x in meta.get("scripts", "").split(",")]):
@@ -257,21 +273,21 @@ class Site:
             social += '<meta name="robots" content="noindex">'
             self.noindex.add(path)
         self.social = social
-        legacy = '<link rel="stylesheet" href="%scss/legacy.css">' % root if meta.get("legacy") else ""
+        legacy = '<link rel="stylesheet" href="%scss/legacy.css%s">' % (root, file_version("css/legacy.css")) if meta.get("legacy") else ""
         if meta.get("guide"):
             legacy += '<link rel="stylesheet" href="%scss/docs.css%s">' % (root, file_version("css/docs.css"))
         return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
                 '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
-                '<title>%s</title><meta name="description" content="%s">%s'
+                '<title>%s</title><meta name="description" content="%s">%s%s'
                 '<meta name="releases-base" content="%s">'
                 '<link rel="icon" type="image/svg+xml" href="%sfavicon.svg">'
                 '<link rel="preload" as="font" type="font/woff2" crossorigin href="%sds/fonts/BricolageGrotesque-latin.woff2">'
                 '<link rel="preload" as="font" type="font/woff2" crossorigin href="%sds/fonts/InstrumentSans-latin.woff2">'
-                '<link rel="stylesheet" href="%sds/ds.css"><link rel="stylesheet" href="%scss/rpc.css">%s%s'
+                '<link rel="stylesheet" href="%sds/ds.css%s"><link rel="stylesheet" href="%scss/rpc.css%s">%s%s'
                 '</head><body><a class="skip" href="#main">Skip to content</a>%s%s%s%s%s%s</body></html>\n'
-                % (html.escape(title), html.escape(meta.get("description", ""), quote=True), self.social,
+                % (html.escape(title), html.escape(meta.get("description", ""), quote=True), self.social, theme_head(),
                    html.escape(self.site.get("releases_base", ""), quote=True),
-                   root, root, root, root, root, legacy, head_scripts,
+                   root, root, root, root, file_version("ds/ds.css"), root, file_version("css/rpc.css"), legacy, head_scripts,
                    self.statusbars(root), self.nav(meta.get("nav", ""), root), body,
                    self.footer(root), self.moved(), scripts))
 

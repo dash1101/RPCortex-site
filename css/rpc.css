@@ -4,10 +4,10 @@
 
    The one exception is the three stripes: they echo each brand's own mark, so on this site they
    are the RPCortex wordmark's colours (blue, violet, magenta) and on phylaxlabs.app the Phylax mark's. */
-.stripes i:nth-child(1) { background: #0066ff; } .stripes i:nth-child(2) { background: #6a00ff; } .stripes i:nth-child(3) { background: #c800ff; }
+.stripes i:nth-child(1) { background: var(--stripe-1); } .stripes i:nth-child(2) { background: var(--stripe-2); } .stripes i:nth-child(3) { background: var(--stripe-3); }
 
 /* ---- neutral graphite with blue accents, as on phylaxlabs.app (kept in step by hand) ---- */
-:root {
+:root, .on-dark {
   --ink-0: #07080a;
   --ink-1: #0b0c0f;      /* page */
   --ink-2: #131418;      /* solid panels */
@@ -26,41 +26,60 @@
   --glass-solid: rgba(20, 21, 25, .94);
   --glass-line: rgba(255, 255, 255, .085);
   --glass-hi: rgba(255, 255, 255, .16);
+  --acc: 91 155 255;
+  --glow: 140 150 175; --star-1: 215 228 255; --star-2: 225 230 245;
+  --nav-solid: rgba(11,12,15,.94); --nav-glass: rgba(11,12,15,.6);
+  --card-on: rgba(34,37,44,.8);
+  --stripe-1: #0066ff; --stripe-2: #6a00ff; --stripe-3: #c800ff;   /* the wordmark's bars, the same on both grounds */
+  /* the Phylax colours, for its name in the footer and the move notice */
+  --phylax: #f87171; --phylax-1: #fca5a5; --phylax-2: #ef4444; --phylax-3: #b91c1c;
+  --phylax-btn: #b91c1c; --phylax-btn-hi: #dc2626; --phylax-btn-lo: #991b1b; --on-phylax: #ffffff; --phylax-edge: rgba(248,113,113,.35); --phylax-rgb: 185 28 28;
+}
+:root[data-theme="light"] {
+  --blue: #2563eb; --indigo: #4f46e5;
+  --accent: #1a5bd0;     /* 5.6:1 on the page */
+  --on-accent: #ffffff; --accent-hover: #12459f;
+  --glass: rgba(255,255,255,.8); --glass-solid: #ffffff;
+  --glass-line: rgba(21,23,28,.11); --glass-hi: rgba(21,23,28,.24);
+  --acc: 26 91 208; --cy: 26 91 208; --cyan: #1a5bd0; --glow: 106 0 255;
+  --card-on: #eef4ff;
+  --fcc: var(--dim); --ghost: rgba(255,255,255,.9);
+  --phylax: #b91c1c;
 }
 html { background: var(--ink-1); }
 /* the sky, recoloured: the same stars, the glows pulled back to a faint blue */
 body::before {
   background-image:
-    radial-gradient(1100px 620px at 12% -8%, rgba(91,155,255,.075), transparent 70%),
-    radial-gradient(900px 640px at 94% 82%, rgba(140,150,175,.06), transparent 70%),
-    radial-gradient(1px 1px at 23px 41px, rgba(255,255,255,.8), transparent),
-    radial-gradient(1px 1px at 131px 17px, rgba(255,255,255,.55), transparent),
-    radial-gradient(1.4px 1.4px at 77px 118px, rgba(215,228,255,.75), transparent),
-    radial-gradient(1px 1px at 181px 96px, rgba(255,255,255,.5), transparent),
-    radial-gradient(1px 1px at 52px 190px, rgba(255,255,255,.65), transparent),
-    radial-gradient(1.2px 1.2px at 204px 171px, rgba(225,230,245,.65), transparent);
+    radial-gradient(1100px 620px at 12% -8%, rgb(var(--acc) / .075), transparent 70%),
+    radial-gradient(900px 640px at 94% 82%, rgb(var(--glow) / .06), transparent 70%),
+    radial-gradient(1px 1px at 23px 41px, rgb(var(--hi) / .8), transparent),
+    radial-gradient(1px 1px at 131px 17px, rgb(var(--hi) / .55), transparent),
+    radial-gradient(1.4px 1.4px at 77px 118px, rgb(var(--star-1) / .75), transparent),
+    radial-gradient(1px 1px at 181px 96px, rgb(var(--hi) / .5), transparent),
+    radial-gradient(1px 1px at 52px 190px, rgb(var(--hi) / .65), transparent),
+    radial-gradient(1.2px 1.2px at 204px 171px, rgb(var(--star-2) / .65), transparent);
 }
-.nav { background: rgba(11,12,15,.94); }
+.nav { background: var(--nav-solid); }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .nav { background: rgba(11,12,15,.6); }
+  .nav { background: var(--nav-glass); }
 }
 @media (max-width: 820px) { .menu { background: var(--ink-1); } }
 /* frosted glass, the nav's material, for panels and cards */
 .panel, .cap-grid, a.link-card, a.contact-card, .info, .get-card, .card {
   background: var(--glass-solid); border: 1px solid var(--glass-line);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 18px 48px rgba(0,0,0,.28);
+  box-shadow: inset 0 1px 0 rgb(var(--shine) / .05), 0 18px 48px rgb(var(--lo) / calc(.28 * var(--shade)));
 }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .panel, .cap-grid, a.link-card, a.contact-card, .info, .get-card, .card { background: var(--glass); -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25); }
 }
-.get-card[aria-pressed="true"] { background: rgba(34,37,44,.8); border-color: var(--accent); }
-.pill.on { background: rgba(91,155,255,.08); }
+.get-card[aria-pressed="true"] { background: var(--card-on); border-color: var(--accent); }
+.pill.on { background: rgb(var(--acc) / .08); }
 
 /* version pills on documentation pages */
 .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 .pill { font: 500 13px/1 var(--mono); color: var(--dim); text-decoration: none; border: 1px solid var(--line-hi); border-radius: 999px; padding: 10px 14px; min-height: 40px; display: inline-flex; align-items: center; gap: 8px; }
 .pill:hover { color: var(--text); border-color: var(--accent); }
-.pill.on { color: var(--text); border-color: var(--accent); background: rgba(56,189,248,.08); }
+.pill.on { color: var(--text); border-color: var(--accent); background: rgb(var(--cy) / .08); }
 .pill small { color: var(--faint); font-size: 11px; }
 .docs-nav a.active { color: var(--text); border-left-color: var(--accent); }
 
@@ -69,6 +88,7 @@ body::before {
 .get-card { text-align: left; display: grid; gap: 6px; padding: 18px 20px; background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--r); cursor: pointer; color: var(--text); font: inherit; transition: border-color .18s, background .18s; }
 .get-card:hover { border-color: var(--line-hi); }
 .get-card[aria-pressed="true"] { border-color: var(--accent); background: var(--ink-3); }
+[data-theme="light"] .get-card[aria-pressed="true"] { background: var(--card-on); }
 .get-card b { font: 700 1.1rem/1.2 var(--display); }
 .get-card small { color: var(--dim); font-size: .88rem; }
 .get-card { align-content: start; }
@@ -108,7 +128,7 @@ body::before {
 .bar { height: 10px; border-radius: 999px; background: var(--ink-3); border: 1px solid var(--line); overflow: hidden; margin-top: 18px; max-width: 560px; }
 .bar-fill { height: 100%; width: 0; background: var(--accent); transition: width .15s linear; }
 .log { margin: 14px 0 0; padding: 14px 16px; background: var(--ink-0); border: 1px solid var(--line); border-radius: 12px; max-width: 74ch; max-height: 240px; overflow: auto; font: 400 12.5px/1.6 var(--mono); color: var(--dim); white-space: pre-wrap; }
-.log .ok { color: var(--ok); } .log .bad { color: #f87171; }
+.log .ok { color: var(--ok); } .log .bad { color: var(--bad); }
 
 /* the tool page: the launch box shows one state at a time. js/tool.js sets data-tool-state to
    "ready" once vela-tool/ holds the tool, or "pending" while it does not; "checking" shows neither */
@@ -119,22 +139,22 @@ body::before {
 
 /* ---- the move notice: shown once to visitors the old rpc.novalabs.app address sent here (ds/ds.js).
    The one place this site wears the Phylax colours: the mark's three red stripes and its red button. ---- */
-.by-phylax { color: #f87171; }   /* 7:1 on the page */
+.by-phylax { color: var(--phylax); }   /* 7:1 on the page */
 .moved { width: min(440px, calc(100vw - 32px)); max-width: none; padding: 0; border: 1px solid var(--line-hi); border-radius: 18px; color: var(--text);
-  background: var(--ink-2); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 30px 80px rgba(0,0,0,.55); overflow: hidden; }
-.moved::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, #fca5a5, #ef4444 50%, #b91c1c); }
-.moved::backdrop { background: rgba(5,6,8,.62); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  background: var(--ink-2); box-shadow: inset 0 1px 0 rgb(var(--shine) / .06), 0 30px 80px rgb(var(--lo) / calc(.55 * var(--shade))); overflow: hidden; }
+.moved::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, var(--phylax-1), var(--phylax-2) 50%, var(--phylax-3)); }
+.moved::backdrop { background: var(--backdrop); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 .moved-in { position: relative; padding: 26px 26px 24px; }
-.moved-k { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font: 500 11.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #f87171; }
-.moved .stripes i:nth-child(1) { background: #fca5a5; } .moved .stripes i:nth-child(2) { background: #ef4444; } .moved .stripes i:nth-child(3) { background: #b91c1c; }
+.moved-k { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font: 500 11.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--phylax); }
+.moved .stripes i:nth-child(1) { background: var(--phylax-1); } .moved .stripes i:nth-child(2) { background: var(--phylax-2); } .moved .stripes i:nth-child(3) { background: var(--phylax-3); }
 /* its button is Phylax red, like the buttons on phylaxlabs.app (white on #b91c1c 6.5:1, on #dc2626 4.8:1); the rest of this site keeps its own */
-.moved .btn-primary { background: #b91c1c; color: #fff; border-color: rgba(248,113,113,.35); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 8px 24px rgba(185,28,28,.32); }
-.moved .btn-primary:hover { background: #dc2626; color: #fff; }
-.moved .btn-primary:active { background: #991b1b; transform: none; }
+.moved .btn-primary { background: var(--phylax-btn); color: var(--on-phylax); border-color: var(--phylax-edge); box-shadow: inset 0 1px 0 rgb(var(--shine) / .14), 0 8px 24px rgb(var(--phylax-rgb) / .32); }
+.moved .btn-primary:hover { background: var(--phylax-btn-hi); color: var(--on-phylax); }
+.moved .btn-primary:active { background: var(--phylax-btn-lo); transform: none; }
 .moved h2 { font-size: 1.5rem; margin: 0 40px 10px 0; }
 .moved p:not(.moved-k) { margin: 0 0 20px; color: var(--dim); }
 .moved-x { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; cursor: pointer;
-  color: var(--dim); background: rgba(255,255,255,.04); border: 1px solid var(--glass-line); }
+  color: var(--dim); background: rgb(var(--hi) / .04); border: 1px solid var(--glass-line); }
 .moved-x:hover { color: var(--text); border-color: var(--line-hi); }
 @media (prefers-reduced-motion: no-preference) {
   .moved[open] { animation: moved-in .32s cubic-bezier(.2, .7, .1, 1); }

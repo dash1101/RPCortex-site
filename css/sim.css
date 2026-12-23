@@ -1,20 +1,20 @@
 /* the Try it page: RPCortex itself in a terminal (js/vela-sim.js). Uses the site's tokens only. */
 .sim { padding-bottom: 48px; }
-.sim-frame { background: var(--ink-0); border: 1px solid var(--line-hi); border-radius: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.55); overflow: hidden; max-width: 920px; }
+.sim-frame { background: var(--ink-0); border: 1px solid var(--line-hi); border-radius: 16px; box-shadow: 0 30px 80px rgb(var(--lo) / calc(.55 * var(--shade))); overflow: hidden; max-width: 920px; }
 .sim-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--line); font: 500 12px/1 var(--mono); color: var(--faint); min-width: 0; }
 .sim-bar > i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-hi); flex: none; }
 .sim-bar .sim-where { margin-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .sim-bar .sim-state { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
 .sim-state::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
 .sim-frame[data-state="running"] .sim-state::before { background: var(--ok); }
-.sim-frame[data-state="stopped"] .sim-state::before { background: #f87171; }
-.sim-again { font: 500 12px/1 var(--mono); color: var(--dim); background: rgba(255,255,255,.03); border: 1px solid var(--line-hi); border-radius: 8px; padding: 0 10px; min-height: 30px; cursor: pointer; flex: none; }
+.sim-frame[data-state="stopped"] .sim-state::before { background: var(--bad); }
+.sim-again { font: 500 12px/1 var(--mono); color: var(--dim); background: rgb(var(--hi) / .03); border: 1px solid var(--line-hi); border-radius: 8px; padding: 0 10px; min-height: 30px; cursor: pointer; flex: none; }
 .sim-again:hover { color: var(--text); border-color: var(--accent); }
 /* the terminal's own box: xterm fills it, and js/vela-sim.js picks the columns and rows that fit */
-.sim-term { height: min(600px, 68vh); min-height: 320px; padding: 10px 6px 6px 12px; background: #07080a; overflow: hidden; }
+.sim-term { height: min(600px, 68vh); min-height: 320px; padding: 10px 6px 6px 12px; background: var(--screen); overflow: hidden; }
 .sim-term.is-empty { height: 120px; min-height: 0; }
 .sim-term .xterm { height: 100%; }
-.sim-term .xterm-viewport { background: #07080a !important; }
+.sim-term .xterm-viewport { background: var(--screen) !important; }
 
 /* the keys a phone keyboard does not have; shown where the pointer is a finger */
 .sim-keys { display: none; gap: 6px; padding: 8px 10px; border-top: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
@@ -28,7 +28,7 @@
 
 /* commands to try: each one types itself into the terminal */
 .sim-try { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; max-width: 920px; }
-.sim-try button { font: 500 13px/1 var(--mono); color: var(--dim); background: rgba(255,255,255,.03); border: 1px solid var(--line-hi); border-radius: 999px; padding: 0 14px; min-height: 38px; cursor: pointer; }
+.sim-try button { font: 500 13px/1 var(--mono); color: var(--dim); background: rgb(var(--hi) / .03); border: 1px solid var(--line-hi); border-radius: 999px; padding: 0 14px; min-height: 38px; cursor: pointer; }
 .sim-try button:hover { color: var(--text); border-color: var(--accent); }
 .sim-try button:disabled { opacity: .5; cursor: default; }
 

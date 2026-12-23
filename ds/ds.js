@@ -34,3 +34,32 @@
   d.addEventListener('close', function () { d.remove(); });
   d.showModal();
 })();
+
+// The theme button: it opens its three choices; ds/theme-head.js keeps the choice and marks the page with it.
+(function () {
+  var box = document.querySelector('.theme');
+  if (!box || !window.siteTheme) return;
+  var btn = box.querySelector('.theme-btn'), pop = box.querySelector('.theme-pop');
+  var picks = [].slice.call(pop.querySelectorAll('button'));
+  function open(on, focus) {
+    pop.hidden = !on;
+    btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (focus) btn.focus();
+  }
+  function mark() {
+    picks.forEach(function (b) { b.setAttribute('aria-pressed', b.value === siteTheme.choice ? 'true' : 'false'); });
+  }
+  btn.addEventListener('click', function () { open(pop.hidden); });
+  picks.forEach(function (b) { b.addEventListener('click', function () { siteTheme.set(b.value); open(false, true); }); });
+  document.addEventListener('click', function (e) { if (!box.contains(e.target)) open(false); });
+  box.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !pop.hidden) { e.stopPropagation(); open(false, true); return; }
+    if (pop.hidden || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
+    e.preventDefault();
+    var i = picks.indexOf(document.activeElement);
+    picks[(i + (e.key === 'ArrowDown' ? 1 : i < 0 ? 0 : -1) + picks.length) % picks.length].focus();
+  });
+  box.addEventListener('focusout', function (e) { if (e.relatedTarget && !box.contains(e.relatedTarget)) open(false); });
+  document.addEventListener('themechange', mark);
+  mark();
+})();

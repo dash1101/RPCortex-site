@@ -56,6 +56,7 @@ To change which boards show as run on hardware, edit `releases/boards.json` in t
 | The nav, the footer, a one-line notice on every page | `site/data/site.json` (`status.text`; empty hides it) |
 | Releases older than the OS repository's history | `data/legacy.json` |
 | Look and feel | `ds/` (shared with phylaxlabs.app, see `ds/README.md`) and `css/rpc.css` |
+| The light theme | `ds/theme-head.js` and `ds/theme.html` (shared), the `[data-theme="light"]` values in `ds/ds.css`, `css/rpc.css` and `css/legacy.css`. Terminals and logs keep the dark look with the class `on-dark`. The mark and wordmark with near-black letters are `img/logo-dark.svg` and `img/rpcortex-wordmark-sm-dark.png` (`site/wordmark_dark.py` makes the second) |
 | RPC Studio, the browser tool | nothing here: `web/` in the rpcortex-studio repository, then `tools/sync-studio.sh` |
 
 ## The guides
