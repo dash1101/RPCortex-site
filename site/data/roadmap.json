@@ -365,7 +365,7 @@
           "type": "items",
           "items": [
             {
-              "html": "<strong>The stable v2.0.</strong> One more release candidate, then the first release with no label, planned for the end of December 2026. It is the first release on the stable channel",
+              "html": "<strong>The stable v2.0.</strong> One more release candidate, then the first release with no label, out when it is ready, with the Phylax D1 in it. It is the first release on the stable channel",
               "done": false
             },
             {
@@ -381,7 +381,7 @@
               "done": false
             },
             {
-              "html": "<strong>v2.1</strong>, the next step after v2.0, with a name of its own. Phylax D1 work moves there, with the display on a real panel, native packages on the ESP32-S3, and the tailnet node&rsquo;s exit nodes and subnet routes",
+              "html": "<strong>Phylax D1 in v2.0</strong>: its package and display tested on real hardware before the stable release. <strong>After v2.0</strong>: the Phylax D2, native packages on the ESP32-S3, and the tailnet node&rsquo;s exit nodes and subnet routes",
               "done": false
             },
             {
