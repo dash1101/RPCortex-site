@@ -11,7 +11,7 @@ A start counts as failed if the board never gets to the prompt. Then it tries to
 | 2 | It starts with nothing extra: no packages, no services, no startup commands |
 | 3 or more | It goes back to the older version, if one is kept |
 
-It never deletes your files to fix a start.
+It does not delete files that it can still read. Only if the storage itself is broken and can't be opened at all, it makes a new, empty one.
 
 If you get a prompt after the first step, something you added is the reason. Take away the last thing you put in:
 

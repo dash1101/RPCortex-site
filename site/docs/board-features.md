@@ -12,7 +12,7 @@ This is about the standard version for each board. [Add or remove features](feat
 | Uses your computer's internet | yes | yes | yes | yes | not yet |
 | Log in over the network | yes | through a computer | yes | through a computer | yes |
 | Bluetooth for RPC Studio | yes | no | yes | no | not yet |
-| Bluetooth speaker | yes | no | special version | no | no |
+| Bluetooth speaker | yes | no | build your own | no | no |
 | Packages | yes | yes | yes | yes | WebAssembly only |
 | WebAssembly apps | yes | yes | no | yes | yes |
 | Fenced packages | yes | yes | no | no | no |

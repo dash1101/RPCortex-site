@@ -35,7 +35,7 @@ and [install it](install.md) over the old one. Your files stay.
 | File name has | What is different |
 |---|---|
 | `pico_w-nobt` | No Bluetooth. More free memory |
-| `pico_w-btc-nosd` | Can find Bluetooth speakers. No memory card |
+| `pico_w-btc-nosd` | Can find Bluetooth speakers, but not play to them. No memory card |
 | `pico-nosd-drv` | Screen support. No memory card |
 | `pico2_w-nobt` | No Bluetooth. More free memory |
 | `pico2_w-nobtc` | Bluetooth for RPC Studio, but not for speakers |

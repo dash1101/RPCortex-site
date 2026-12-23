@@ -31,6 +31,8 @@ ls
 
 ## Install something
 
+A **Pico** or a **Pico 2** has no Wi-Fi, so it [uses your computer's internet](no-wifi.md) for this. Set that up first.
+
 This installs a small example and runs it:
 
 ```board

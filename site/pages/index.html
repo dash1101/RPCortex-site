@@ -58,7 +58,7 @@ PID  NAME       STATE  CORE  STACK       CPU
     <div><h3>Accounts</h3><p>Salted SHA-256 passwords, roles, per-user home directories, and a guided first run.</p></div>
     <div><h3>Wi-Fi and the network</h3><p>Scan, connect, saved networks with sealed passwords, autoconnect. <code>wget</code>, <code>curl</code>, <code>ping</code>, <code>nslookup</code>, HTTPS.</p></div>
     <div><h3>Packages</h3><p>Install by name from a repository, upgrade, remove. Compiled <code>.app</code> files that load at runtime, sandboxed on the RP2350.</p></div>
-    <div><h3>Recovery</h3><p>A black box that survives a reset. <code>safeboot</code> loads nothing. After two failed starts the board loads nothing extra, and after three it goes back to the older firmware if one is kept. It never deletes your files to fix a start.</p></div>
+    <div><h3>Recovery</h3><p>A black box that survives a reset. <code>safeboot</code> loads nothing. After two failed starts the board loads nothing extra, and after three it goes back to the older firmware if one is kept. It does not delete files it can still read.</p></div>
   </div>
 </section>
 

@@ -51,17 +51,20 @@ The Picos need the runtime first. The ESP32-S3 has it built in.
 sudo pkg install wasm
 ```
 
-Then send your app. After that it is a command like any other:
+Send the file to the board:
 
 ```computer
-rpc install hey.wasm
+rpc put hey.wasm /tmp/
 ```
 
+Install it at the board's own prompt. After that it is a command like any other:
+
 ```board
+sudo pkg install /tmp/hey.wasm
 hey
 ```
 
-On a Pico, run it at the board's own prompt. There is too little memory for it through `rpc exec`.
+On an ESP32-S3, `rpc install hey.wasm` does both steps at once. A Pico has too little free memory for that.
 
 To run a file without installing it, and see how much memory it takes:
 

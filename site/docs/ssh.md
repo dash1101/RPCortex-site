@@ -83,10 +83,10 @@ This direction is tested on a computer, not on a board yet.
 ## A board without Wi-Fi
 
 A Pico or a Pico 2 can use the network of the computer it is plugged into. That computer needs an SSH server and
-[RPC Studio](rpc-command.md). Add one line to `~/.ssh/authorized_keys` on it, with your board's serial number and your own key:
+[RPC Studio](rpc-command.md). Add one line to `~/.ssh/authorized_keys` on it, with your board's serial number and your own key in the right places:
 
 ```file
-command="rpc gateway E665983523988936",restrict,pty ssh-ed25519 AAAA... sam@laptop
+command="rpc gateway your-board-serial",restrict,pty ssh-ed25519 AAAA... sam@laptop
 ```
 
 `rpc ports` shows the serial number. Now anyone who logs in with that key gets the board, and nothing else on that computer:

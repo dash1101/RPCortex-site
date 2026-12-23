@@ -44,7 +44,7 @@ extern "C" int app_main(int arg) {
 ## 3. Build it
 
 ```computer
-RPCortex/tools/pkgbuild.py hi
+python3 RPCortex/tools/pkgbuild.py hi
 ```
 
 It builds the package for every Pico at once, and checks it. The file to use is `hi/build/hi.app`.

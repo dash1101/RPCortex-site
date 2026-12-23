@@ -44,7 +44,7 @@ You can also browse them on [the packages page](https://rpc.phylaxlabs.app/packa
 The board checks this for you, before it downloads anything. `pkg search` marks a package that does not fit.
 
 - The four Picos run nearly all of them.
-- `tailnet` and `phylaxd1` need a Pico 2 or Pico 2 W.
+- `tailnet` needs a Pico 2 W. `phylaxd1` is made for the Pico 2 W too.
 - Some need a newer version of RPCortex. `pkg info` says so.
 
 ### The ESP32-S3

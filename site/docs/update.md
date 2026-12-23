@@ -50,7 +50,8 @@ The first shows what is kept. The second goes back to it and restarts.
 | Pico | Only if you turn on **Keep rollback** in `settings`, and there is room |
 | Pico W | Nothing. Flash the older file instead |
 
-If a new version can't start at all, a board that kept the old one [returns to it by itself](recovery.md#what-the-board-does-by-itself).
+If the new version keeps failing to start, a board that kept the old one [goes back to it by itself](recovery.md#what-the-board-does-by-itself). On a Pico, that only
+works if the new version gets far enough to notice. If not, [install it again](install.md) from the computer.
 
 ## Which versions you are offered
 
