@@ -15,7 +15,7 @@
 <p>The light on the Pico 2 W belongs to its Wi-Fi chip, so the Phylax D1 cannot blink it. You can add an LED of your own. Connect it from a free pin to GND, with a 330 ohm resistor in between, and tell the software where it is:</p>
 <pre><code>d1 pins set led 11
 d1 service restart</code></pre>
-<p>The longer leg of the LED goes towards the pin.</p>
+<p>The longer leg of the LED goes towards the pin. With a <a href="guide:d1/wiring#a-d-pad-instead-of-the-knob">D-pad</a>, GPIO 11 is Right: use GPIO 2 (pin 4) for the light instead.</p>
 <h2 id="test-them">Test them</h2>
 <pre><code>d1 notify Hello</code></pre>
 <p>You should see a banner on the screen, and hear or feel the rest.</p>

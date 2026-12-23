@@ -17,7 +17,7 @@
 d1 pins set battery 28
 d1 pins check
 d1 service restart</code></pre>
-<p>If you have a vibration motor, move its wire to GPIO 10 (pin 14) too.</p>
+<p>If you have a vibration motor, move its wire to GPIO 10 (pin 14) too. With a <a href="guide:d1/wiring#a-d-pad-instead-of-the-knob">D-pad</a>, GPIO 10 is Left: use GPIO 2 (pin 4) for the motor instead, in the line above as well. An iButton reader then has no free pin.</p>
 <h3 id="use-it">Use it</h3>
 <p><strong>Battery</strong> in <strong>Sensors</strong> shows the percentage and the voltage. The top line of every screen shows it as well.</p>
 <p>If you used other resistors, tell the software how much they divide by. It has to be a whole number. For two equal resistors it is 2, which is already set:</p>
