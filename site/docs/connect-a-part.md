@@ -14,7 +14,7 @@ gpio read 14
 gpio temp
 ```
 
-`gpio list` shows which pins are free on your board. `gpio write 15 1` turns GPIO 15 on, and `0` turns it off. `gpio temp` reads the
+`gpio list` shows which pins belong to the board itself. Leave those alone. `gpio write 15 1` turns GPIO 15 on, and `0` turns it off. `gpio temp` reads the
 temperature of the chip.
 
 ## Find out what is connected

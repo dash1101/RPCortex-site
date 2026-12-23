@@ -114,7 +114,7 @@
     if (note) {
       note.textContent = osDetected
         ? 'Detected ' + osLabel + '. Showing packages for it.'
-        : 'Showing the v2 catalogue. Connect a device to match it automatically.';
+        : 'Showing the v2 catalog. Connect a device to match it automatically.';
     }
   }
 

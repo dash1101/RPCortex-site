@@ -170,7 +170,7 @@
           "id": "wifi",
           "nav": "Join Wi-Fi",
           "desc": "Join a network, and join it at every start.",
-          "words": "wireless password ssid static ip address radio offline airplane"
+          "words": "wifi wireless connect password ssid static ip address radio offline airplane"
         },
         {
           "id": "no-wifi",
@@ -227,7 +227,7 @@
           "id": "write-a-package",
           "nav": "Your first package",
           "desc": "A new command in four steps.",
-          "words": "tutorial hello compiler build pkgbuild c++"
+          "words": "create make write package app tutorial hello compiler build pkgbuild c++"
         },
         {
           "id": "package-hardware",

@@ -23,7 +23,9 @@
     var name = isLegacy ? esc(r.display + ' ' + r.codename) : esc(r.display);
     var meta = isLegacy ? badge(r) : badge(r) + '<br>build ' + esc(r.build);
     var links = [];
-    if (r.notes_page) links.push('<a href="' + esc(r.notes_page) + '">Full release notes</a>');
+    // this page is served at /releases/, and the notes pages sit one level up
+    var up = /\/releases\/(index\.html)?$/.test(location.pathname) ? '../' : '';
+    if (r.notes_page) links.push('<a href="' + esc(up + r.notes_page) + '">Full release notes</a>');
     if (r.url) links.push('<a href="' + esc(r.url) + '" target="_blank" rel="noopener">GitHub release</a>');
     var details = (notes || links.length) ?
       '<details><summary>Notes</summary><div class="notes">' + notes + (links.length ? '<p style="margin-top:14px">' + links.join(' &middot; ') + '</p>' : '') + '</div></details>' : '';

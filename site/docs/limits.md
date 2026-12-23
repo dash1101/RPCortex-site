@@ -29,7 +29,7 @@ What does not work yet, or not as you might expect. This is the list for `{relea
 
 ## Not tried with real parts yet
 
-Bluetooth speakers, the memory card, small screens, and the add-on readers and radios. The software for them is written and tested on a computer.
+Bluetooth speakers, the memory card, and the add-on readers and radios. The software for them is written and tested on a computer.
 
 ## Logins over the network
 

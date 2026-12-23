@@ -2,7 +2,7 @@
 
 RPCortex can show things on a small OLED screen. A **driver** does the work. It is a package that knows one kind of part.
 
-{{status:desk|The driver is written and tested on a computer. It has not been seen on a real screen yet.}}
+{{status:board|A 128 by 64 OLED screen has worked with this driver on a Pico W. The three kinds of chip have not all been tried.}}
 
 ## What you need
 

@@ -58,6 +58,8 @@ rpc install hi/build/hi.app
 rpc exec "hi Sam"
 ```
 
+`rpc install` asks for the password you chose on the board, because it changes the system. The second line runs the new command:
+
 ```output
 Hi, Sam!
 ```
