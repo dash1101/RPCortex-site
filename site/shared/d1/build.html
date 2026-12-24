@@ -24,6 +24,6 @@
 <p>That is enough for a first start. Next: <a href="guide:d1/install">install the software</a>.</p>
 <h2 id="adding-more-parts">Adding more parts</h2>
 <p>Come back here once the screen works. Each part has <a href="guide:d1/modules">its own page</a> with its wires and a test. Two groups of parts share wires, and that is how it should be:</p>
-<ul><li><strong>The screen and the NFC reader</strong> share GPIO 0 and 1. Both wires of the NFC reader go to the same places as the screen's.</li><li><strong>The CC1101, the LoRa radio and the card slot</strong> share GPIO 16, 18 and 19. Each one also has a wire of its own, called CS, that tells it when it is being spoken to.</li></ul>
+<ul><li><strong>The screen and the NFC reader</strong>, if you add one, share GPIO 0 and 1. Both data wires of the reader go to the same places as the screen's.</li><li><strong>The CC1101, the LoRa radio and the card slot</strong> share GPIO 16, 18 and 19. Each one also has a wire of its own, called CS, that tells it when it is being spoken to.</li></ul>
 <h2 id="power-in-short">Power, in short</h2>
 <ul><li><strong>USB</strong> is the easiest, and it is all you need on the bench.</li><li><strong>The 3.3 V pin is not endless.</strong> Raspberry Pi recommends staying under 300 mA on it. If the board restarts when a radio sends, power is the first thing to look at.</li><li><strong>For a battery</strong>, see <a href="guide:d1/mod-battery">Battery</a>. Never connect a battery to a GPIO pin or to 3V3.</li></ul>

@@ -1,6 +1,12 @@
 <h1 id="nfc-reader-pn532">NFC reader (PN532)</h1>
 <p>NFC is the short-range radio in tap cards, key tags and phone stickers. With a <strong>PN532</strong> module you can see what kind of card you have, and save what is on it.</p>
-<div class="g-status" data-tone="wait"><i aria-hidden="true"></i><div><strong>Not tried on a board yet</strong><span>The software is written and tested on a computer. It has not been tried with the real part wired up yet.</span></div></div>
+<p>The reader is optional. The recommended parts do without it, and you can add it at any time.</p>
+<div class="g-status" data-tone="wait"><i aria-hidden="true"></i><div><strong>Tried with newer software</strong><span>It has run on a Pico 2 W with software that is newer than version 1.9.0 and that you cannot install yet. We have not measured it with 1.9.0.</span></div></div>
+<h2 id="what-to-expect">What to expect</h2>
+<p>We measured this on our own breadboard in December 2026, with that newer software:</p>
+<ul><li><strong>Finding a card:</strong> a card that lay still on the reader was found 150 times out of 150.</li><li><strong>Reading and saving:</strong> a whole MIFARE Classic 1K card with well-known keys takes about 4 to 5 seconds.</li><li><strong>Hold the card still for all of that time.</strong> A card that moves may be read only in part, or not at all.</li><li><strong>It reads and saves, and that is all.</strong> It cannot imitate a MIFARE Classic card, so it does not replace the card.</li></ul>
+<h2 id="before-you-buy-one">Before you buy one</h2>
+<p>Elechouse, the maker of the common red board, warns that there are copies which perform badly. Buy from a shop that takes parts back.</p>
 <h2 id="set-the-switches-first">Set the switches first</h2>
 <p>The PN532 can talk in three ways, and it has two tiny switches to choose one. The Phylax D1 needs <strong>I2C</strong>. The setting is usually printed next to the switches. On most red "V3" boards it is switch 1 on and switch 2 off. Go by what is printed on yours.</p>
 <h2 id="wires">Wires</h2>
@@ -14,11 +20,11 @@
 <ol><li>Open <strong>NFC</strong> in <strong>Wireless</strong>.</li><li>Hold the card flat on the antenna, the big square on the module.</li><li>Choose <strong>Read</strong>. It waits up to five seconds.</li></ol>
 <p>You see the card's number, called the UID, and what kind of card it is.</p>
 <h2 id="save-a-card">Save a card</h2>
-<p><strong>Dump &amp; save</strong> reads the memory as well, and writes a file. Keep the card still until it says <strong>Saved</strong>. A big card takes a while.</p>
-<ul><li><strong>NTAG and Mifare Ultralight</strong> tags are read in full.</li><li><strong>Mifare Classic</strong> cards are locked in blocks. The app tries the well-known factory keys. Blocks with another key stay unread, and the file marks them with <code>??</code>.</li><li><strong>Other cards</strong>, such as bank cards, only give their number.</li></ul>
+<p><strong>Dump &amp; save</strong> reads the memory as well, and writes a file. Keep the card still until it says <strong>Saved</strong>.</p>
+<ul><li><strong>NTAG and MIFARE Ultralight</strong> tags are read in full.</li><li><strong>MIFARE Classic</strong> cards are locked in blocks. The app tries the well-known factory keys. Blocks with another key stay unread, and the file marks them with <code>??</code>.</li><li><strong>Other cards</strong>, such as bank cards, only give their number.</li></ul>
 <p>The files are in <code>/nova/codes/nfc</code>, with names like <code>card_04a1b2c3.nfc</code>. It is the Flipper Zero format.</p>
 <h2 id="what-it-cannot-do">What it cannot do</h2>
-<ul><li>It cannot write to a card, and it cannot pretend to be one.</li><li>The app has no list of saved cards. Look in <strong>Files</strong>.</li><li>It cannot read 125 kHz fobs, the older kind of building key. That is a different radio.</li></ul>
+<ul><li>It cannot write to a card, and it cannot imitate one.</li><li>The app has no list of saved cards. Look in <strong>Files</strong>.</li><li>It cannot read 125 kHz fobs, the older kind of building key. That is a different radio.</li></ul>
 <p>Only read cards that are yours.</p>
 <h2 id="if-it-does-not-work">If it does not work</h2>
-<ul><li><strong>no reader</strong>: check the switches, then the wires. Unplug the board after you change a switch, because the PN532 only looks at them when it gets power.</li><li><strong>No card</strong>: hold it flat and closer. Metal behind the module makes it worse.</li></ul>
+<ul><li><strong>no reader</strong>: check the switches, then the wires. Unplug the board after you change a switch, because the PN532 only looks at them when it gets power.</li><li><strong>No card</strong>, or only part of it was read: lay the card flat on the reader and do not move it. Metal behind the module makes it worse.</li></ul>
