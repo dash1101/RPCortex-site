@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- The picture shown when somebody shares a link, img/og.png. It is not a page of the site: site/og.py photographs it. -->
+<html lang="en"><head><meta charset="utf-8"><title>Link preview picture</title>
+<link rel="stylesheet" href="../ds/ds.css"><link rel="stylesheet" href="../css/rpc.css">
+<style>
+  body { width: 1200px; height: 630px; min-height: 0; overflow: hidden; }
+  body::after { animation: none; }
+  .og { position: relative; box-sizing: border-box; width: 1200px; height: 630px; padding: 74px 80px; display: flex; flex-direction: column; }
+  .og img { width: 800px; height: auto; margin-left: -9px; }   /* the picture has a clear edge */
+  .og h1 { margin: 58px 0 0; max-width: 15em; font-size: 70px; line-height: 1.08; }
+  .og p { margin: auto 0 0; font: 600 44px/1 var(--mono); color: var(--text); }
+</style></head>
+<body><div class="og">
+  <img src="../img/rpcortex-wordmark.png" alt="RPCortex">
+  <h1>An operating system for microcontrollers.</h1>
+  <p>rpc.phylaxlabs.app</p>
+</div></body></html>

@@ -63,8 +63,8 @@
 .g-front { max-width: 900px; }
 .g-front .lede { margin: 8px 0 26px; }
 .g-path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: s; }
-.g-path a { display: block; height: 100%; padding: 16px 18px; border: 1px solid var(--line-hi); border-radius: 14px; background: var(--ink-2); color: var(--text); text-decoration: none; }
-.g-path a:hover { border-color: rgb(var(--acc) / .45); background: var(--ink-3); }
+.g-path a { display: block; height: 100%; padding: 16px 18px; border: 1px solid var(--glass-line); border-radius: 14px; background: var(--card-bg); -webkit-backdrop-filter: var(--card-fx); backdrop-filter: var(--card-fx); box-shadow: var(--card-shadow); color: var(--text); text-decoration: none; }
+.g-path a:hover { border-color: rgb(var(--acc) / .55); background: var(--card-hover); }
 .g-path li { counter-increment: s; }
 .g-path a::before { content: counter(s); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 600 13px/1 var(--mono); margin-bottom: 10px; }
 .g-path strong { display: block; font: 600 1.1rem/1.3 var(--display); }
@@ -73,7 +73,7 @@
 .g-menu .g-switch a { flex: 1 1 auto; text-align: center; padding: 9px 6px; font-size: .84rem; font-weight: 600; white-space: nowrap; }
 .g-menu .g-switch a[aria-current] { color: var(--text); background: rgb(var(--acc) / .18); }
 .g-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
-.g-card { padding: 24px 26px; border: 1px solid var(--line-hi); border-radius: 16px; background: var(--ink-2); }
+.g-card { padding: 24px 26px; border: 1px solid var(--glass-line); border-radius: 16px; background: var(--card-bg); -webkit-backdrop-filter: var(--card-fx); backdrop-filter: var(--card-fx); box-shadow: var(--card-shadow); }
 .g-card h2 { font-size: 1.6rem; margin: 0 0 6px; }
 .g-card h2 a { color: var(--text); text-decoration: none; }
 .g-card h2 a:hover { text-decoration: underline; text-decoration-color: rgb(var(--acc) / .45); }
