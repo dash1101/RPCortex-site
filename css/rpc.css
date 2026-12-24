@@ -190,3 +190,8 @@ a.link-card:hover, a.contact-card:hover { background: var(--card-hover); border-
 }
 @keyframes moved-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
 @keyframes moved-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* by day the small status words sit on the dotted page: a step darker than the shared hues, to stay readable there */
+[data-theme="light"] .b-done { color: #0e5529; }
+[data-theme="light"] .b-part { color: #6b4000; }
+[data-theme="light"] .b-late { color: #3f4658; }
