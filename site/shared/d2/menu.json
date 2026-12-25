@@ -35,7 +35,7 @@
   {
    "id": "everyday",
    "title": "Everyday use",
-   "text": "Power menu, sounds, themes, browser, PDFs and pictures."
+   "text": "Power menu, music, directions, sounds, themes, browser and PDFs."
   }
  ],
  "home": "https://phylaxlabs.app/",
@@ -104,8 +104,8 @@
     {
      "id": "everyday",
      "nav": "Everyday use",
-     "desc": "Power menu, safe mode, sounds, themes, browser, PDFs and pictures.",
-     "words": "sleep restart off volume clicks quiet dark light color wallpaper web javascript pdf photo jpeg",
+     "desc": "Power menu, favorites, music, voice notes, directions, sounds, themes, browser and PDFs.",
+     "words": "sleep restart off volume clicks quiet dark light color wallpaper web javascript pdf photo jpeg music mp3 song alarm flashlight torch favorites voice note navigation",
      "title": "Everyday use",
      "applies": ""
     }

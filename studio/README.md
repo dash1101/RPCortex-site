@@ -68,11 +68,11 @@ open in one program at a time, so close any other terminal on it first.
 |---|---|
 | Connect | Choose the device, log in if it asks, see background messages, reset to BOOTSEL. |
 | Terminal | The console, keys straight through. xterm.js when it can be loaded, a plain terminal when it cannot. |
-| Files | Browse folders, upload by picker or by dropping files on the list, download, rename, delete, make folders. Every transfer is SHA-256 checked. |
+| Files | Works like a file manager: double-click (or Enter) opens a folder, or a text file in an editor under the list (a file that is not text, or over 256 KB, is offered for download); a path bar takes a typed path (Ctrl+L); right-click (or Shift+F10) gives open, edit, download, rename, delete, new file and new folder; files dropped on the list, or on a folder in it, are uploaded. Replacing anything (an upload onto a name that is there, a rename onto a file, a save over a file that changed on the board) and deleting ask first. Every transfer is SHA-256 checked. |
 | Run | Run a command line through the device's shell and see its output and exit status. Stop sends Ctrl+C. |
 | Packages | What is installed against the repository, with Update all, Update, Remove and Install; each package's architecture and ABI; a `.app` file from this computer. |
 | Firmware | The device's version against the latest release, the release notes and which boards have run it, and three ways to update. |
-| Device | Firmware, board and account, memory, storage, tasks, the log, and a restart. |
+| Device | Firmware, board and account, memory, storage, tasks, the log, and a restart; an encrypted backup, and putting one back; on a Phylax D2, being a computer it trusts. |
 
 Terminal and the other tabs share one port. The terminal shows the console as
 a person sees it; Files, Run, Packages and Device use link mode
@@ -98,6 +98,26 @@ with no Wi-Fi is kept up to date the same way.
 
 - **Update all** asks for the password once, first, then updates each package in
   turn. One that fails is reported and the rest still go.
+- **Install...** opens a picker: the repository, searchable, or a `.app` file from
+  this computer. Each package says whether this board can run it, before anything
+  is downloaded, and what it lacks if not (see below); the ones it cannot run are
+  greyed out.
+- **Compatibility** is `js/pkgcompat.js`, the firmware's `os/core/pkgcompat.cpp`
+  ported with the same test cases (`test/pkgcompat.test.js`). The processor is
+  checked first, then the entry's `minos` (the oldest RPCortex it runs on), its
+  `needs` (features the image must have; the board's come from the `Features:` line
+  of `ver`) and its `abi`. A newer version of an installed package that the board
+  cannot take yet is shown as waiting, with the reason. What the board has not said
+  is not guessed: no firmware shows its package API to a host yet, so the `abi` check
+  is left to the device's loader, and a board that lists no features is not checked
+  for `needs`.
+
+Where the index lists several builds of a package (armv6m, armv8m, WebAssembly),
+the one this board runs best is downloaded and checked against its own SHA-256,
+as `pkg install` on the device chooses. A fat `.app` picked with *Install a file*
+is cut down to that one build in the page, checked against the hash the file
+carries for it, and only that is sent; a file with nothing for the board, or a
+thin armv8m `.app` for a Pico or Pico W, is refused before anything is sent.
 - **Architecture.** `armv8m` packages run only on an RP2350 (Pico 2, Pico 2 W),
   and the page offers them only there; `armv6m` ones run on every board. The board
   says which it runs in HELLO's `arch`.
@@ -186,8 +206,16 @@ css/style.css      light and dark, from prefers-color-scheme
 js/link.js         the protocol client; no DOM, also runs in Node and Deno
 js/version.js      the device's version comparison, and where a device stands against a release
 js/updates.js      the Firmware tab: release files, the three ways to update, then the pane
+js/install.js      the Install box on the Firmware tab: what a USB id is, and what to offer for what is plugged in; no DOM
+js/files.js        the Files tab's logic: typed paths, what a double-click opens, the menu, and every write that asks before it replaces; no DOM
+js/themes.js       custom themes: the fourteen colour roles, copying a theme, which one is drawn; no DOM
+js/icons.js        the icon set: SVG path data for the rail and the Home tiles, in one place; drawn for this project
+js/motion.js       reads the motion tokens, and how long notices stay
+css/tokens.css     every duration, stagger step and easing curve the page moves with
 js/pkgs.js         the Packages tab: installed against the index, upgrades, then the pane
 js/repo.js         the package index: architecture rules and verification
+js/pkgcompat.js    what a package needs of the firmware (minos, needs, abi), as the board's pkg checks it
+js/fatapp.js       fat packages: reading one, choosing and checking the board's build
 js/serial.js       one Web Serial port shared by the terminal and link mode
 js/terminal.js     xterm.js 5.5.0 from jsDelivr (pinned, with integrity hashes) or the plain fallback
 js/app.js          the page itself
@@ -214,15 +242,26 @@ No dependencies and no browser. `os/host/run_all.sh` runs every file here.
 - `version.test.js`: every case in `os/host/repoindex_test.cpp`, the device's
   version string from each era's HELLO, and where a device stands against a
   release, including the v2.01 to v2.05 case and v2.00-beta, which needs no force.
+- `install.test.js`: what each USB id is, and the plan for no board, an older build, a Pico in
+  BOOTSEL, a Pico running something else, an RPCortex console, and an ESP32-S3. `tests/test_usb_ids.py`
+  keeps the ids equal to the command line tool's.
 - `updates.test.js`: the release files; checksums; which chip an image or a
   BOOTSEL drive is for; writing a `.uf2` to a pretend drive; over the air (sudo
   once, `--yes`, the restart, the version after it, the force case, no radio, no
   network, a failed download, a wrong password); from the page (the PUT to
   `/os/update.bin`, making room, `from-file` at the prompt, an image the device
   refuses); and why EXEC cannot be used for either question.
+- `files.test.js`: typed paths, names, text against binary, the right-click menu for each kind of entry, opening a path, saving over a file that changed, and an upload, a new file, a new folder and a rename each refusing to replace what is there without asking.
+- `design.test.js`: the icon set is path data on the 24 grid and a wrong name is an error; CSS times read in milliseconds. `tests/test_design_tokens.py` keeps icon paths and durations from being written anywhere but `js/icons.js` and `css/tokens.css`.
+- `themes.test.js`: the colour roles, what a custom theme may be (the same cases as the app's `config.rs` tests), copying a theme, and which one is drawn when another program has chosen a built-in since.
 - `pkgs.test.js`: reading what is installed, the plan against the index, Update
   all with a wrong password and a lapsed grace, a bad download among good ones, an
   RP2040 never being sent an `armv8m` package, and removing.
+- `fatapp.test.js`: a fat file written by the Python module (`fatapp-vectors.js`,
+  from `tests/test_multiarch.py --write-vectors`), choosing its slice for each
+  board, a damaged slice, a thin armv8m `.app` refused for a Pico, only the
+  board's slice sent; and choosing a build from a format-2 index, with the cases
+  of `os/host/repoindex_test.cpp`.
 - `bridge.test.js`: the network bridge against a pretend device with no network
   and an HTTP server on 127.0.0.1 (the only network it needs, hence
   `--allow-net=127.0.0.1` under Deno): the offer, `wget` and `curl` mid-EXEC, `sudo

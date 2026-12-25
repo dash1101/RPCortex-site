@@ -7,11 +7,21 @@
 // The app opens only a path its own port list returned, so the page cannot use
 // this to open anything else on the computer.
 
+import { openFailureName } from "./porterror.js";
+import { mark } from "./startup.js";
+
 export function tauriPresent() {
   return typeof window !== "undefined" && !!(window.__TAURI__ && window.__TAURI__.core);
 }
 
 const core = () => window.__TAURI__.core;
+
+// Linux: install the udev rule that lets the logged in account open the boards'
+// serial ports, through the system's password window (desktop/src-tauri/src/access.rs).
+// Resolves to a line to show; rejects with what went wrong.
+export async function fixSerialAccess() {
+  return core().invoke("fix_serial_access");
+}
 
 function notFound(msg) { return new DOMException(msg, "NotFoundError"); }
 
@@ -46,9 +56,10 @@ class TauriPort {
     try {
       id = await invoke("serial_open", { path: this.path, baud: baudRate, onData: data, onState: state });
     } catch (e) {
-      // The page explains a NetworkError as "another program has this port open".
+      // A port this account may not open is told apart from one another program
+      // holds (the page explains a NetworkError as "another program has this port open").
       const s = String(e);
-      throw new DOMException(s, /busy|denied|in use|resource/i.test(s) ? "NetworkError" : "InvalidStateError");
+      throw new DOMException(s, openFailureName(s));
     }
     this.id = id;
     this.readable = new ReadableStream({
@@ -132,9 +143,11 @@ function choose(ports) {
 
 export function tauriSerial() {
   const listeners = {};
+  let firstScan = false;
   const known = new Map();      // path -> TauriPort, so getPorts() hands back the same objects
   const serial = {
     async _list() {
+      if (!firstScan) { firstScan = true; mark("first port scan started"); }
       const infos = await core().invoke("serial_list");
       return infos.map((info) => {
         let p = known.get(info.path);
@@ -167,6 +180,6 @@ export function tauriSerial() {
     for (const p of ports) if (!seen.has(p.path)) serial.fire("connect", p);
     seen = now;
   }, 1500);
-  serial._list().then((ps) => { seen = new Set(ps.map((p) => p.path)); }).catch(() => {});
+  serial._list().then((ps) => { mark("first port scan done"); seen = new Set(ps.map((p) => p.path)); }).catch(() => {});
   return serial;
 }

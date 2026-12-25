@@ -201,6 +201,9 @@ export class FrameReader {
 
 // --- the client --------------------------------------------------------------
 
+// sudo as a command word: at the start of the line or after ; & | ( .
+const SUDO_WORD = /(?:^|[;&|(]\s*)sudo(?:\s|$)/;
+
 export class LinkClient {
   constructor(stream, { reader, onNoise, timing } = {}) {
     this.s = stream;
@@ -227,6 +230,26 @@ export class LinkClient {
   // BRIDGE on: this host will answer the device's fetches. The offer outlives
   // BYE (it belongs to the USB connection), which is what lets the terminal
   // keep answering after link mode.
+  // The board's clock from this computer's, when HELLO says it is more than a
+  // minute out (time=<Unix seconds>; older firmware does not say, and is left
+  // alone). Boards have no battery-backed clock. UTC is sent: the board applies
+  // its own offset on display. Resolves to the seconds it was off by, 0 when it
+  // was close enough, or null when unknown or refused. Never throws.
+  async syncClock(now = Date.now()) {
+    const board = parseInt(this.hello.time || "", 10);
+    if (!Number.isFinite(board)) return null;
+    const secs = Math.floor(now / 1000);
+    const skew = secs - board;
+    if (Math.abs(skew) <= 60) return 0;
+    const stamp = new Date(secs * 1000).toISOString().replace("T", " ").slice(0, 19);
+    try {
+      const r = await this.exec("date set " + stamp, { timeout: 10000 });
+      return r && r.rc === 0 ? skew : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
   async bridgeOn() {
     if (!this.canBridge) return false;
     const { final } = await this.request("BRIDGE on");
@@ -421,9 +444,21 @@ export class LinkClient {
   }
 
   // Run a shell line. After `timeout` ms, or when `signal` is aborted, a
-  // Ctrl+C is sent and the result comes back with stopped set. A line the
-  // device says needs sudo is run again after AUTH.
-  exec(line, opts = {}) { return this._withSudo(() => this._exec(line, opts)); }
+  // Ctrl+C is sent and the result comes back with stopped set. A line that
+  // says sudo itself gets AUTH first: asked for after, what came before the
+  // sudo would have run already and the retry would run it again. A line the
+  // device says needs sudo anyway is run again after AUTH.
+  async exec(line, opts = {}) {
+    if (this.hasSudo && this._sudoKnown === null && SUDO_WORD.test(line)) {
+      try {
+        await this.authenticate();
+      } catch (e) {
+        // An account that cannot use sudo: run it, and the device says why.
+        if (!(e instanceof LinkError) || e.code !== "perm") throw e;
+      }
+    }
+    return this._withSudo(() => this._exec(line, opts));
+  }
 
   async _exec(line, { timeout, signal } = {}) {
     const data = LinkClient.encode("EXEC " + line);
@@ -703,6 +738,7 @@ function indexOfSeq(hay, needle) {
 // is at its login prompt.
 export async function enterLink(stream, { user, password, credentials, timing, onNoise, bridge } = {}) {
   const r = await enterLinkMode(stream, { user, password, credentials, timing, onNoise });
+  if (r.mode === "link") await r.link.syncClock();
   if (r.mode === "link" && bridge) {
     r.link.bridge = bridge;
     try { await r.link.bridgeOn(); } catch (e) { /* the commands still run, without a network */ }

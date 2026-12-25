@@ -1,5 +1,6 @@
 // Firmware updates: what the latest release is, where this device stands
-// against it, and the three ways of getting it onto the board.
+// against it, the three ways of getting it onto the board, and the install box that
+// says which of them fits what is plugged in.
 //
 //   over the air     `sudo update online --yes` through link's EXEC; the
 //                    device downloads, checks and writes the image itself
@@ -13,6 +14,7 @@
 
 import { LinkError, RpcError, DigestError, sha256hex, stripAnsi } from "./link.js";
 import { verdict, deviceVersion, buildOf, versionCmp } from "./version.js";
+import { planInstall, FLASH_COMMAND } from "./install.js";
 
 export const RELEASES_DEFAULT = "https://raw.githubusercontent.com/dash1101/RPCortex/main/releases/";
 
@@ -22,9 +24,14 @@ export const RELEASES_DEFAULT = "https://raw.githubusercontent.com/dash1101/RPCo
 export const IMAGE_PATH = "/os/update.bin";
 export const ROLLBACK_IMG = "/os/rollback.img";
 
-export const CHIP = { pico2_w: "RP2350", pico2: "RP2350", pico_w: "RP2040", pico: "RP2040" };
-export const RADIO = { pico2_w: true, pico_w: true, pico2: false, pico: false };
-export const BOARD_NAMES = { pico2_w: "Pico 2 W", pico2: "Pico 2", pico_w: "Pico W", pico: "Pico" };
+export const CHIP = { pico2_w: "RP2350", pico2: "RP2350", pico_w: "RP2040", pico: "RP2040", esp32s3: "ESP32-S3", phylax_d2: "RP2350" };
+export const RADIO = { pico2_w: true, pico_w: true, pico2: false, pico: false, esp32s3: true, phylax_d2: true };
+export const BOARD_NAMES = { pico2_w: "Pico 2 W", pico2: "Pico 2", pico_w: "Pico W", pico: "Pico", esp32s3: "ESP32-S3", phylax_d2: "Phylax D2" };
+
+// An ESP32 board has no BOOTSEL drive. From a computer it is written with esptool:
+// the release's whole-flash image (<board>.factory.bin, for offset 0, beside the
+// app .bin that over-the-air updates use). `rpc flash latest` does that, checked.
+export const isEsp = (board) => /^esp32/i.test(String(board || ""));
 
 const enc = new TextEncoder();
 const dec = new TextDecoder();
@@ -76,9 +83,9 @@ export function releaseFor(history, build) {
 export function imageUrl(base, board, kind) { return `${base}rpcortex-v2-${board}.${kind}`; }
 
 // What the .uf2 must hash to: the release whose build latest.json names.
-export function uf2Expect(history, board, build) {
+export function uf2Expect(history, board, build, kind = "uf2") {
   const r = releaseFor(history, build);
-  const a = r && (r.assets || []).find((x) => x.board === board && x.kind === "uf2");
+  const a = r && (r.assets || []).find((x) => x.board === board && x.kind === kind);
   return a ? { sha256: String(a.sha256 || "").toLowerCase(), size: Number(a.size || 0), release: r } : null;
 }
 
@@ -125,7 +132,20 @@ export async function fetchBytes(url, { sha256, size, progress, signal, fetchFn 
 // RP2350, after the 256-byte second stage at 0x100 on RP2040. update.cpp
 // accepts both places, so an image for the other chip would pass its check
 // and leave the board needing BOOTSEL. The page checks first.
+// An ESP image (magic 0xE9) names its chip in its extended header: byte 12, 16
+// bits. `full` when a partition table sits at 0x8000: a whole flash for offset 0
+// (the release's .factory.bin), not an app.
+const ESP_CHIPS = { 0x0000: "ESP32", 0x0002: "ESP32-S2", 0x0005: "ESP32-C3", 0x0009: "ESP32-S3", 0x000c: "ESP32-C2", 0x000d: "ESP32-C6", 0x0010: "ESP32-H2" };
+export function espImage(data) {
+  if (!data || data.length < 24 || data[0] !== 0xe9) return null;
+  const id = data[12] | (data[13] << 8);
+  const full = data.length > 0x8002 && data[0x8000] === 0xaa && data[0x8001] === 0x50;
+  return { chip: ESP_CHIPS[id] || "an unknown ESP chip", full };
+}
+
 export function binChip(data) {
+  const e = espImage(data);
+  if (e) return e.full ? null : e.chip;          // an app; a whole flash is not sent to a board
   if (!data || data.length < 0x108) return null;
   const v = new DataView(data.buffer, data.byteOffset, data.byteLength);
   const sane = (off) => {
@@ -142,7 +162,7 @@ export function sniffImage(data) {
   const n = Math.min(data.length, 2 << 20);
   let text = "";
   for (let i = 0; i < n; i += 0x8000) text += String.fromCharCode.apply(null, data.subarray(i, Math.min(n, i + 0x8000)));
-  const v = /v2\.\d+(?:\.\d+)?(?:-[a-z0-9]+)?/.exec(text);
+  const v = /v2\.\d+(?:\.\d+)?(?:-[a-z0-9]+(?:\.[0-9]+)*)?/.exec(text);
   const k = /rpcimage:([a-z0-9-]+)/.exec(text);
   return { version: v ? v[0] : null, variant: k ? k[1] : null, chip: binChip(data) };
 }
@@ -150,9 +170,10 @@ export function sniffImage(data) {
 const UF2_MAGIC = [0x0a324655, 0x9e5d5157];
 const FAMILY = { 0xe48bff56: "RP2040", 0xe48bff59: "RP2350", 0xe48bff5a: "RP2350", 0xe48bff5b: "RP2350" };
 
-// The chip a .uf2 is for, from its blocks' family IDs. The first block of an
-// RP2350 image is an "absolute" one (0xe48bff57) that both chips accept, so
-// that one is skipped.
+// The chip a .uf2 is for, from its blocks' family IDs. An "absolute" block
+// (0xe48bff57) says nothing by itself; RPCortex's RP2350 images are absolute
+// from end to end and start with a partition table at the start of flash, which
+// only an RP2350 has (the same rule as rpctool/flash.py).
 export function uf2Chip(data) {
   if (!data || data.length < 512 || data.length % 512) return null;
   const v = new DataView(data.buffer, data.byteOffset, data.byteLength);
@@ -162,6 +183,8 @@ export function uf2Chip(data) {
     if (!(flags & 0x2000)) continue;
     const chip = FAMILY[v.getUint32(o + 28, true)];
     if (chip) return chip;
+    if (v.getUint32(o + 28, true) === 0xe48bff57 && v.getUint32(o + 12, true) === 0x10000000 &&
+        v.getUint32(o + 32, true) === 0xffffded3) return "RP2350";
   }
   return null;
 }
@@ -474,6 +497,15 @@ function consoleView(pre) {
   };
 }
 
+// A release's .factory.bin for an ESP32 board: an ESP image of that chip, whole
+// (a partition table at 0x8000), or it is refused.
+export function checkFactory(data, board) {
+  const e = espImage(data);
+  if (!e || !e.full) throw new RpcError(`The release's ${board} image is not a whole-flash ESP image.`);
+  if (CHIP[board] && e.chip !== CHIP[board]) throw new RpcError(`The release's ${board} image is built for the ${e.chip}, not the ${CHIP[board]}.`);
+  return e;
+}
+
 export function firmwarePane(ctx) {
   const { el, ask, human, explain } = ctx;
   const $ = (s) => document.querySelector(s);
@@ -556,9 +588,12 @@ export function firmwarePane(ctx) {
     $("#fw-send").dataset.off = !h || !entry ? "1" : "0";
     $("#fw-send-file").dataset.off = !h ? "1" : "0";
     $("#fw-uf2").dataset.off = !entry ? "1" : "0";
-    $("#fw-uf2-write").dataset.off = !entry ? "1" : "0";
-    $("#fw-uf2-write").hidden = typeof globalThis.showDirectoryPicker !== "function";
-    $("#fw-uf2-hint").textContent = typeof globalThis.showDirectoryPicker === "function"
+    $("#fw-uf2-write").dataset.off = !entry || isEsp(b) ? "1" : "0";
+    $("#fw-uf2-write").hidden = typeof globalThis.showDirectoryPicker !== "function" || isEsp(b);
+    $("#fw-uf2").textContent = isEsp(b) ? "Save the .factory.bin" : "Save the .uf2";
+    $("#fw-uf2-hint").textContent = isEsp(b)
+      ? `The ${BOARD_NAMES[b] || b} has no BOOTSEL drive; it is written with esptool. From a computer, 'rpc flash latest' (RPC Studio's command line) downloads the release's image, checks it, backs the board up and writes it. Or save the .factory.bin here and write it at offset 0 with esptool. Files on the board are kept.`
+      : typeof globalThis.showDirectoryPicker === "function"
       ? "Reset to BOOTSEL, then choose the drive that appears and the page writes the image onto it. Or save the .uf2 and drag it there yourself."
       : globalThis.__TAURI__
         // The desktop app: its Save dialog can put the file straight onto the drive.
@@ -612,10 +647,12 @@ export function firmwarePane(ctx) {
   async function show() {
     $("#fw-board").value = board();
     renderStatus();
+    renderInstall(true).catch(() => {});
     try { await load(false); } catch (e) { error(e); }
     renderStatus();
     renderNotes();
     renderBoards();
+    renderInstall(true).catch(() => {});
   }
 
   // --- the device coming back ---------------------------------------------------
@@ -733,6 +770,8 @@ export function firmwarePane(ctx) {
     if (file) {
       data = new Uint8Array(await file.arrayBuffer());
       const s = sniffImage(data);
+      const e = espImage(data);
+      if (e && e.full) throw new RpcError(`${file.name} is a whole-flash image, for offset 0 with esptool ('rpc flash ${file.name}'); an update sends the app .bin.`);
       if (s.chip && CHIP[b] && s.chip !== CHIP[b]) {
         throw new RpcError(`${file.name} is built for the ${s.chip}, and this board is an ${CHIP[b]}. Writing it would leave the board needing BOOTSEL, so it was not sent.`);
       }
@@ -820,6 +859,7 @@ export function firmwarePane(ctx) {
     const entry = manifestFor(R.manifest, b);
     if (!entry) throw new RpcError(`The latest release has no image for the ${b} board.`);
     if (P.uf2 && P.uf2.board === b && P.uf2.ver === entry.ver) return P.uf2;
+    if (isEsp(b)) return getFactory(R, b, entry);
     const want = uf2Expect(R.history, b, buildOf(entry.ver));
     const steps = stepList(el, $("#fw-steps"), ["Download the .uf2"]);
     steps.start(0);
@@ -839,16 +879,39 @@ export function firmwarePane(ctx) {
     }
   }
 
+  // An ESP32's whole-flash image, checked against the release's "factory" asset.
+  async function getFactory(R, b, entry) {
+    const want = uf2Expect(R.history, b, buildOf(entry.ver), "factory");
+    const steps = stepList(el, $("#fw-steps"), ["Download the .factory.bin"]);
+    steps.start(0);
+    try {
+      const got = await fetchBytes(imageUrl(base, b, "factory.bin"), {
+        sha256: want && want.sha256, size: want && want.size,
+        progress: (a, t) => steps.start(0, `${human(a)} of ${human(t)}`),
+      });
+      checkFactory(got.data, b);
+      steps.done(0, `${human(got.data.length)}${got.verified ? ", SHA-256 matches the release" : ", unverified: the release notes list no checksum for it"}.`);
+      P.uf2 = { board: b, ver: entry.ver, data: got.data, name: `rpcortex-v2-${b}.factory.bin` };
+      return P.uf2;
+    } catch (e) {
+      steps.fail(0, explain(e));
+      throw e;
+    }
+  }
+
   async function saveUf2() {
     busy(true);
     try {
       const u = await getUf2();
       ctx.saveFile(u.data, u.name);
-      ctx.toast(`Saved ${u.name}. Reset the board to BOOTSEL and drag it onto the drive.`);
+      ctx.toast(isEsp(u.board)
+        ? `Saved ${u.name}. Write it at offset 0 with esptool (or run 'rpc flash latest' instead).`
+        : `Saved ${u.name}. Reset the board to BOOTSEL and drag it onto the drive.`);
     } finally { busy(false); }
   }
 
   async function writeToDrive() {
+    if (isEsp(board())) throw new RpcError("An ESP32 has no BOOTSEL drive; save the .factory.bin, or run 'rpc flash latest'.");
     busy(true);
     try {
       const u = await getUf2();
@@ -885,11 +948,150 @@ export function firmwarePane(ctx) {
     } finally { busy(false); }
   }
 
+  // An image chosen elsewhere (the Image pane's .uf2, {data, name, board}) onto the board
+  // through BOOTSEL, the way the release's goes: the desktop app finds the drive itself, a
+  // browser asks for it. Its steps are drawn in `ol`. The caller has checked the image.
+  async function writeImage(u, ol) {
+    if (P.busy) throw new RpcError("The Firmware tab is writing an image already.");
+    const chip = CHIP[u.board];
+    const core = globalThis.__TAURI__ && globalThis.__TAURI__.core;
+    busy(true);
+    try {
+      const steps = stepList(el, ol, ["Reset to BOOTSEL", "Write the .uf2", "Back again"]);
+      steps.start(0);
+      if (ctx.connected()) {
+        await ctx.bootsel();
+        await new Promise((r) => setTimeout(r, 2500));
+      }
+      let written;
+      if (core) {
+        let drive = null;
+        const end = Date.now() + 30000;
+        while (!drive) {
+          drive = ((await ctx.drives()) || []).find((d) => d.chip === chip) || null;
+          if (drive) break;
+          if (Date.now() > end) { steps.fail(0, `No ${chip} drive appeared. Hold BOOTSEL while plugging the board in, and try again.`); throw new RpcError("No BOOTSEL drive appeared."); }
+          await new Promise((r) => setTimeout(r, 700));
+        }
+        steps.done(0, `${drive.chip} at ${drive.path}`);
+        steps.start(1);
+        // DEVICE-UNCONFIRMED: the write onto a real BOOTSEL drive; the command is tested on folders.
+        try { written = await core.invoke("bootsel_write", u.data, { headers: { "x-drive": encodeURIComponent(drive.path) } }); }
+        catch (e) { steps.fail(1, explain(e)); throw e; }
+        steps.done(1, written ? "Written, and the drive went away as the board restarted." : "Written. The board restarts when it has the last block.");
+      } else {
+        steps.done(0, `Look for a drive named ${chip === "RP2040" ? "RPI-RP2" : "RP2350"}.`);
+        const pick = await ask({ title: "Choose the BOOTSEL drive",
+          body: `Look for a drive named ${chip === "RP2040" ? "RPI-RP2" : "RP2350"}. If it is not there, hold the BOOTSEL button while plugging the board in.`,
+          ok: "Choose the drive" });
+        if (!pick) { steps.fail(1, "Not written. The board waits in BOOTSEL; unplug it and plug it back in to leave."); return false; }
+        let dir;
+        try { dir = await globalThis.showDirectoryPicker({ id: "rpc-bootsel", mode: "readwrite" }); } catch (e) {
+          if (e && e.name === "AbortError") { steps.fail(1, "Not written."); return false; }
+          throw new RpcError(`The browser would not open that drive (${e.message || e.name}). Drag the .uf2 onto it instead.`);
+        }
+        steps.start(1, `to ${dir.name}`);
+        const r = await writeUf2(dir, u.data, { chip });
+        steps.done(1, r.vanished ? "Written, and the drive went away as the board restarted." : "Written. The board restarts when it has the last block.");
+      }
+      if (ctx.knownPort()) await welcomeBack(steps, 2, null);
+      else steps.done(2, "Connect to it once it has restarted.");
+      return true;
+    } finally { busy(false); }
+  }
+
+  // --- install -----------------------------------------------------------------------
+  //
+  // What is plugged in, and what to do about it (js/install.js decides; each button here is
+  // one of the ways above). Looked at again every few seconds while the tab is open, since a
+  // board in BOOTSEL comes and goes without the page being told.
+
+  async function writeToDetected(drive) {
+    const core = globalThis.__TAURI__ && globalThis.__TAURI__.core;
+    if (!core) throw new RpcError("Only the desktop app can write to a drive. Save the .uf2 and drag it there.");
+    busy(true);
+    try {
+      const u = await getUf2();
+      if (CHIP[u.board] !== drive.chip) throw new RpcError(`That drive is an ${drive.chip}, and the ${BOARD_NAMES[u.board] || u.board} image is for the ${CHIP[u.board]}. Choose the board that matches.`);
+      const go = await ask({
+        title: "Install RPCortex on this board?",
+        body: `The ${BOARD_NAMES[u.board] || u.board} image is written to the ${drive.chip} in BOOTSEL. Whatever program the board holds is replaced, and it restarts with RPCortex.`,
+        ok: "Install",
+      });
+      if (!go) return;
+      const steps = stepList(el, $("#fw-steps"), ["Write the .uf2", "Back again"]);
+      steps.start(0, "to the BOOTSEL drive");
+      // DEVICE-UNCONFIRMED: the write onto a real BOOTSEL drive; the command is tested on folders.
+      let gone;
+      try {
+        gone = await core.invoke("bootsel_write", u.data, { headers: { "x-drive": encodeURIComponent(drive.path) } });
+      } catch (e) { steps.fail(0, explain(e)); throw e; }
+      steps.done(0, gone ? "Written, and the drive went away as the board restarted." : "Written. The board restarts when it has the last block.");
+      steps.done(1, "Connect to it once it has restarted.");
+    } finally { busy(false); }
+  }
+
+  const INSTALL = { key: "", plan: null, drives: [], board: null, timer: null };
+
+  async function look() {
+    let ports = [], drives = [];
+    try { ports = (await ctx.ports()) || []; } catch (e) { /* no port list: the page says nothing is plugged in */ }
+    try { drives = (await ctx.drives()) || []; } catch (e) { /* no drive scan in a browser */ }
+    const h = hello();
+    const R = P.rel || {};
+    const entry = h ? manifestFor(R.manifest, h.board) : null;
+    return { ports, drives, hello: h, entry };
+  }
+
+  async function renderInstall(force) {
+    if (P.busy) return;
+    const seen = await look();
+    const plan = planInstall(seen);
+    const key = JSON.stringify([plan, seen.drives, INSTALL.board]);
+    if (key === INSTALL.key && !force) return;
+    INSTALL.key = key; INSTALL.plan = plan; INSTALL.drives = seen.drives;
+    const body = $("#fw-install-body");
+    body.textContent = "";
+    body.append(el("p", {}, el("strong", {}, plan.headline)), el("p", { class: "hint" }, plan.detail));
+    if (plan.boards && plan.boards.length > 1) {
+      if (!plan.boards.includes(INSTALL.board)) INSTALL.board = plan.boards[0];
+      const sel = el("select", { class: "inp", id: "in-board" },
+        ...plan.boards.map((b) => el("option", { value: b }, BOARD_NAMES[b] || b)));
+      sel.value = INSTALL.board;
+      sel.addEventListener("change", () => { INSTALL.board = sel.value; INSTALL.key = ""; P.uf2 = null; });
+      body.append(el("label", {}, "Which board is it? ", sel));
+    } else if (plan.boards && plan.boards.length === 1) INSTALL.board = plan.boards[0];
+    const row = el("div", { class: "row" });
+    for (const a of plan.actions) {
+      const b = el("button", { class: a === plan.actions[0] ? "primary" : "", "data-fw": "", title: a.note || null }, a.label);
+      b.addEventListener("click", () => { if (!P.busy) doInstall(a.id).catch(error); });
+      row.append(b);
+    }
+    if (plan.actions.length) body.append(row);
+    busy(P.busy);
+  }
+
+  async function doInstall(id) {
+    const board = INSTALL.board;
+    if (id === "update-ota") return overTheAir(false);
+    if (id === "from-computer") return fromPage(null);
+    if (id === "connect") return ctx.showPane("connect");
+    if (id === "copy-flash") {
+      try { await navigator.clipboard.writeText(FLASH_COMMAND); ctx.toast("Copied. Run it in a terminal on this computer."); }
+      catch (e) { ctx.toast(`Run ${FLASH_COMMAND} in a terminal on this computer.`); }
+      return;
+    }
+    // The image is for the board the person said it is, or the only one this chip has.
+    if (board) { $("#fw-board").value = board; P.uf2 = null; }
+    if (id === "save-uf2" || id === "save-factory") return saveUf2();
+    if (id === "write-uf2") return writeToDetected(INSTALL.drives[0]);
+  }
+
   // --- wiring ------------------------------------------------------------------------
 
   const run = (fn) => () => { if (!P.busy) fn().catch(error); };
   $("#fw-board").addEventListener("change", () => { P.uf2 = null; renderStatus(); });
-  $("#fw-refresh").addEventListener("click", run(async () => { await load(true); renderStatus(); renderNotes(); renderBoards(); }));
+  $("#fw-refresh").addEventListener("click", run(async () => { await load(true); renderStatus(); renderNotes(); renderBoards(); renderInstall(true); }));
   $("#fw-ota").addEventListener("click", run(() => overTheAir(false)));
   $("#fw-send").addEventListener("click", run(() => fromPage(null)));
   $("#fw-send-file").addEventListener("click", () => { if (!P.busy) $("#fw-bin").click(); });
@@ -897,9 +1099,12 @@ export function firmwarePane(ctx) {
   $("#fw-uf2").addEventListener("click", run(saveUf2));
   $("#fw-uf2-write").addEventListener("click", run(writeToDrive));
 
+  INSTALL.timer = setInterval(() => { if (!$("#pane-firmware").hidden) renderInstall(false).catch(() => {}); }, 2500);
+
   return {
     show,
-    refresh: renderStatus,
+    writeImage,
+    refresh: () => { renderStatus(); renderInstall(true).catch(() => {}); },
     // An update in flight expects the port to drop; the page should not call
     // that a surprise.
     expectingRestart: () => P.expecting,

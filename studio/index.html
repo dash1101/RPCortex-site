@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="tui">
+<html lang="en" data-look="rpc" data-scheme="dark" data-theme="tui" class="lk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,10 @@
 <meta name="description" content="Connect to an RPCortex v2 device over USB from the browser: a terminal, files, commands, packages and firmware updates.">
 <meta name="color-scheme" content="dark light">
 <link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/d2colors.css">
+<link rel="stylesheet" href="css/looks.css">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 </head>
 <body data-mode="off">
@@ -15,7 +18,7 @@
 <div id="shell">
   <header id="top">
     <img class="logo" src="img/mark.svg" alt="" width="22" height="22">
-    <span class="brand">[<b>rpc</b> studio]</span>
+    <span class="brand"><i class="tuic">[</i><b>RPC</b> Studio<i class="tuic">]</i></span>
     <span class="sum conn-live" aria-live="polite">
       <span class="rule" aria-hidden="true">──</span>
       <code class="conn-prompt" id="conn-prompt">no device</code>
@@ -26,19 +29,20 @@
   </header>
 
   <nav id="nav" class="box" aria-label="Sections">
-    <span class="lg" aria-hidden="true">nav</span>
+    <span class="lg lc" aria-hidden="true">Nav</span>
     <div class="tabs" role="tablist" aria-label="Sections" aria-orientation="vertical">
-      <button role="tab" id="tab-home" data-pane="home" aria-selected="true" title="Home (1)"><span class="bar"></span><span class="sq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/></svg></span><span class="nm">Home</span></button>
-      <button role="tab" id="tab-connect" data-pane="connect" title="Connect (2)"><span class="bar"></span><span class="sq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M7 8h10v4a5 5 0 0 1-10 0zM12 17v4"/></svg></span><span class="st"></span><span class="nm">Connect</span></button>
+      <button role="tab" id="tab-home" data-pane="home" aria-selected="true" title="Home (1)"><span class="bar"></span><span class="sq"><svg viewBox="0 0 24 24" aria-hidden="true" data-icon="home"></svg></span><span class="nm">Home</span></button>
+      <button role="tab" id="tab-connect" data-pane="connect" title="Connect (2)"><span class="bar"></span><span class="sq"><svg viewBox="0 0 24 24" aria-hidden="true" data-icon="connect"></svg></span><span class="st"></span><span class="nm">Connect</span></button>
       <div class="sep" role="presentation"></div>
-      <button role="tab" id="tab-terminal" data-pane="terminal" title="Terminal (3)"><span class="bar"></span><span class="sq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l5 5-5 5M11 17h9"/></svg></span><span class="st"></span><span class="nm">Terminal</span></button>
-      <button role="tab" id="tab-files" data-pane="files" data-link title="Files, in link mode (4)"><span class="bar"></span><span class="sq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg></span><span class="st"></span><span class="nm">Files</span></button>
-      <button role="tab" id="tab-run" data-pane="run" data-link title="Run, in link mode (5)"><span class="bar"></span><span class="sq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l12 8-12 8z"/></svg></span><span class="st"></span><span class="nm">Run</span></button>
-      <button role="tab" id="tab-packages" data-pane="packages" data-link title="Packages, in link mode (6)"><span class="bar"></span><span class="sq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg></span><span class="st"></span><span class="nm">Packages</span></button>
-      <button role="tab" id="tab-firmware" data-pane="firmware" title="Firmware (7)"><span class="bar"></span><span class="sq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></span><span class="nm">Firmware</span></button>
-      <button role="tab" id="tab-device" data-pane="device" data-link title="Device, in link mode (8)"><span class="bar"></span><span class="sq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 8h6M9 12h6M9 16h3"/></svg></span><span class="st"></span><span class="nm">Device</span></button>
+      <button role="tab" id="tab-terminal" data-pane="terminal" title="Terminal (3)"><span class="bar"></span><span class="sq"><svg viewBox="0 0 24 24" aria-hidden="true" data-icon="terminal"></svg></span><span class="st"></span><span class="nm">Terminal</span></button>
+      <button role="tab" id="tab-files" data-pane="files" data-link title="Files, in link mode (4)"><span class="bar"></span><span class="sq"><svg viewBox="0 0 24 24" aria-hidden="true" data-icon="files"></svg></span><span class="st"></span><span class="nm">Files</span></button>
+      <button role="tab" id="tab-run" data-pane="run" data-link title="Run, in link mode (5)"><span class="bar"></span><span class="sq"><svg viewBox="0 0 24 24" aria-hidden="true" data-icon="run"></svg></span><span class="st"></span><span class="nm">Run</span></button>
+      <button role="tab" id="tab-packages" data-pane="packages" data-link title="Packages, in link mode (6)"><span class="bar"></span><span class="sq"><svg viewBox="0 0 24 24" aria-hidden="true" data-icon="packages"></svg></span><span class="st"></span><span class="nm">Packages</span></button>
+      <button role="tab" id="tab-firmware" data-pane="firmware" title="Firmware (7)"><span class="bar"></span><span class="sq"><svg viewBox="0 0 24 24" aria-hidden="true" data-icon="firmware"></svg></span><span class="nm">Firmware</span></button>
+      <button role="tab" id="tab-device" data-pane="device" data-link title="Device, in link mode (8)"><span class="bar"></span><span class="sq"><svg viewBox="0 0 24 24" aria-hidden="true" data-icon="device"></svg></span><span class="st"></span><span class="nm">Device</span></button>
+      <button role="tab" id="tab-image" data-pane="image" data-link title="Image, in link mode (9)"><span class="bar"></span><span class="sq"><svg viewBox="0 0 24 24" aria-hidden="true" data-icon="image"></svg></span><span class="st"></span><span class="nm">Image</span></button>
       <div class="sep" role="presentation"></div>
-      <button role="tab" id="tab-settings" data-pane="settings" title="Settings (,)"><span class="bar"></span><span class="sq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6zM12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></span><span class="nm">Settings</span></button>
+      <button role="tab" id="tab-settings" data-pane="settings" title="Settings (,)"><span class="bar"></span><span class="sq"><svg viewBox="0 0 24 24" aria-hidden="true" data-icon="settings"></svg></span><span class="nm">Settings</span></button>
     </div>
   </nav>
 
@@ -46,20 +50,20 @@
     <!-- Home: the board at a glance, and a launcher (js/home.js) -->
     <section class="pane" id="pane-home" role="tabpanel" aria-labelledby="tab-home">
       <div class="pane-error" id="home-error" role="alert" hidden></div>
-      <section class="box"><h1 class="lg">board</h1>
+      <section class="box"><h1 class="lg lc">Board</h1>
         <div class="home-device" id="home-device"></div>
       </section>
-      <section class="box"><h2 class="lg">studio</h2>
+      <section class="box"><h2 class="lg lc">Studio</h2>
         <div class="launch" id="home-tools"></div>
       </section>
-      <section class="box"><h2 class="lg">on the board</h2>
+      <section class="box"><h2 class="lg lc">On the board</h2>
         <div class="launch" id="home-apps"></div>
       </section>
     </section>
 
     <!-- Connect -->
     <section class="pane" id="pane-connect" role="tabpanel" aria-labelledby="tab-connect" hidden>
-      <section class="box"><h1 class="lg">connect</h1>
+      <section class="box"><h1 class="lg lc">Connect</h1>
         <div class="notice" id="unsupported" hidden>
           <p><strong id="unsupported-why">This browser cannot open serial ports.</strong> The page talks to the device through Web Serial, which Chrome and Edge on a desktop computer offer, and only on a secure page (https, or http://localhost). Firefox and Safari do not have it, and neither does any phone or tablet browser.</p>
           <p>The Firmware tab still works here: it shows the latest release and its notes, and saves the images. <a href="https://github.com/dash1101/rpcortex-studio/releases/latest" target="_blank" rel="noopener">RPCortex Studio</a> does everything else from a program on the computer, in any browser or none.</p>
@@ -70,10 +74,10 @@
           <button id="btn-disconnect" disabled>Disconnect</button>
           <label class="check"><input type="checkbox" id="show-all"> List every serial port</label>
         </div>
-        <p class="hint status-line" id="connect-status">Plug the board in with a data cable, then choose it. It is listed as RPCortex, or as a Pico.</p>
+        <p class="hint status-line" id="connect-status">Plug the board in with a data cable, then choose it. It is listed as RPCortex, a Pico or an ESP32.</p>
       </section>
 
-      <section class="box" id="nocable-block"><h2 class="lg">without a cable</h2>
+      <section class="box" id="nocable-block"><h2 class="lg lc">Without a cable</h2>
         <div id="wifi-part" hidden>
           <p class="hint">A Pico W or Pico 2 W on the same network as this computer can be reached over Wi-Fi (SSH), with no cable at all. Find it here and pair it with its account's password, once; or pair it over the cable on the Device tab. The board is known by its SSH host key from then on, and anything else at that address is turned away before a byte is sent.</p>
           <div class="row">
@@ -81,6 +85,15 @@
             <span class="hint scan-status" id="scan-status" aria-live="polite"></span>
           </div>
           <ul class="found" id="scan-list" aria-label="Boards found on this network"></ul>
+          <h3 class="sub-h">Add by address</h3>
+          <p class="hint">A board that a scan does not find: on another network, or on a tailnet. Type its IP address (a tailnet one starts with <code>100.</code>) or its name, and the port if it is not 22. It is looked at the same way, then paired the same way, and remembered after.</p>
+          <form class="row addr" id="addr-form" autocomplete="off" novalidate>
+            <label>Address <input id="addr-host" class="inp" spellcheck="false" autocapitalize="off" placeholder="100.101.102.103" aria-describedby="addr-error"></label>
+            <label>Port <input id="addr-port" class="inp" inputmode="numeric" spellcheck="false" maxlength="5" placeholder="22" aria-describedby="addr-error"></label>
+            <button class="primary" type="submit" id="btn-addr">Look</button>
+          </form>
+          <p class="login-error" id="addr-error" role="alert" hidden></p>
+          <p class="hint scan-status" id="addr-status" aria-live="polite"></p>
           <h3 class="sub-h">Paired with this computer</h3>
           <ul class="ble-list wifi-list" id="wifi-list"></ul>
         </div>
@@ -94,16 +107,16 @@
       </section>
 
       <div class="grid g2">
-        <section class="box"><h2 class="lg">two ways of talking to the device</h2>
+        <section class="box"><h2 class="lg lc">Two ways of talking to the device</h2>
           <p class="hint">The Terminal shows the console as a person sees it. Files, Run, Packages and Device use <em>link mode</em>, a framed channel the device offers to programs, so transfers are checked and every command reports whether it worked. Moving between the two switches the device over; the badge at the top says which one it is in.</p>
         </section>
-        <section class="box" id="messages-block"><h2 class="lg">background messages</h2>
+        <section class="box" id="messages-block"><h2 class="lg lc">Background messages</h2>
           <p class="hint">Lines the device's services printed while link mode was in use.</p>
           <pre class="out small" id="messages">None yet.</pre>
         </section>
       </div>
 
-      <section class="box danger-zone"><h2 class="lg">bootsel</h2>
+      <section class="box danger-zone"><h2 class="lg lc">BOOTSEL</h2>
         <p class="hint">Resetting to BOOTSEL restarts the board into its bootloader. The connection closes and a drive named <code>RP2350</code> or <code>RPI-RP2</code> appears; copy an RPCortex <code>.uf2</code> onto it and the board restarts with the new firmware. Files on the device are kept. The Firmware tab does all of this for you, and has the other ways of updating.</p>
         <button class="danger" id="btn-bootsel" disabled>Reset to BOOTSEL</button>
       </section>
@@ -111,7 +124,7 @@
 
     <!-- Terminal -->
     <section class="pane" id="pane-terminal" role="tabpanel" aria-labelledby="tab-terminal" hidden>
-      <section class="box term-box"><h1 class="lg">terminal</h1>
+      <section class="box term-box"><h1 class="lg lc">Terminal</h1>
         <div class="toolbar">
           <span class="hint">The console, as on a serial cable. Keys go to the board while it has the focus.</span>
           <span class="sp"></span>
@@ -126,12 +139,18 @@
     <!-- Files -->
     <section class="pane" id="pane-files" role="tabpanel" aria-labelledby="tab-files" hidden>
       <div class="pane-error" id="files-error" role="alert" hidden></div>
-      <section class="box"><h1 class="lg">files</h1>
+      <section class="box"><h1 class="lg lc">Files</h1>
+        <form class="pathbar" id="pathbar" autocomplete="off">
+          <label class="sr" for="path-input">Path</label>
+          <input id="path-input" class="inp" spellcheck="false" autocapitalize="off" placeholder="/home/root" aria-describedby="files-hint">
+          <button type="submit" id="path-go">Go</button>
+        </form>
         <div class="toolbar">
           <nav class="crumbs" id="crumbs" aria-label="Folder"></nav>
           <span class="sp"></span>
           <button id="btn-up" title="Up one folder">Up</button>
           <button id="btn-refresh">Refresh</button>
+          <button id="btn-newfile">New file</button>
           <button id="btn-mkdir">New folder</button>
           <button class="primary" id="btn-upload">Upload files</button>
           <input type="file" id="upload-input" multiple hidden>
@@ -141,16 +160,26 @@
             <thead><tr><th>Name</th><th class="num">Size</th><th class="acts"><span class="sr">Actions</span></th></tr></thead>
             <tbody id="file-rows"></tbody>
           </table>
-          <p class="drop-hint">Drop files here to upload them into this folder.</p>
+          <p class="drop-hint" id="files-hint">Double-click (or Enter) opens a folder, or a text file in the editor below; other files are offered for download. Right-click (or Shift+F10) for more. Drop files here to upload them, or onto a folder to upload into it. Ctrl+L types a path.</p>
         </div>
         <ul class="transfers" id="transfers"></ul>
+      </section>
+      <section class="box editor" id="editor" hidden>
+        <h2 class="lg" id="ed-title">editing</h2>
+        <div class="toolbar">
+          <span class="hint" id="ed-status" aria-live="polite"></span>
+          <span class="sp"></span>
+          <button class="primary" id="ed-save" disabled>Save</button>
+          <button id="ed-close">Close</button>
+        </div>
+        <textarea id="ed-text" class="ed-text" spellcheck="false" wrap="off" autocapitalize="off" aria-label="File contents"></textarea>
       </section>
     </section>
 
     <!-- Run -->
     <section class="pane" id="pane-run" role="tabpanel" aria-labelledby="tab-run" hidden>
       <div class="pane-error" id="run-error" role="alert" hidden></div>
-      <section class="box"><h1 class="lg">run</h1>
+      <section class="box"><h1 class="lg lc">Run</h1>
         <form class="runbar" id="run-form" autocomplete="off">
           <span class="prompt" aria-hidden="true">&gt;</span>
           <input id="run-input" class="inp" spellcheck="false" placeholder="ls /home ; df" aria-label="Command line">
@@ -160,7 +189,7 @@
         <div class="result-head"><span id="run-status" class="hint">Runs through the device's own shell: pipes, <code>;</code>, <code>&amp;&amp;</code> and <code>||</code> work.</span></div>
         <pre class="out" id="run-out"></pre>
       </section>
-      <section class="box"><h2 class="lg">history</h2>
+      <section class="box"><h2 class="lg lc">History</h2>
         <ul class="history" id="run-history"></ul>
       </section>
     </section>
@@ -168,12 +197,13 @@
     <!-- Packages -->
     <section class="pane" id="pane-packages" role="tabpanel" aria-labelledby="tab-packages" hidden>
       <div class="pane-error" id="packages-error" role="alert" hidden></div>
-      <section class="box flush"><h1 class="lg">packages</h1>
+      <section class="box flush"><h1 class="lg lc">Packages</h1>
         <div class="toolbar inset">
           <p class="hint" aria-live="polite"><span id="pkg-summary"></span> <span id="pkg-arch"></span></p>
           <span class="sp"></span>
           <button id="btn-pkg-list" data-pk>Refresh</button>
           <button class="primary" id="pkg-upgrade-all" data-pk data-off="1">Update all</button>
+          <button class="primary" id="btn-pkg-install" data-pk>Install...</button>
         </div>
         <table class="pkgs">
           <thead><tr><th>Installed</th><th>Version</th><th>Arch, ABI</th><th class="wide">Description</th><th class="acts"><span class="sr">Actions</span></th></tr></thead>
@@ -182,33 +212,17 @@
       </section>
       <ul class="transfers" id="pkg-transfers"></ul>
       <pre class="out" id="pkg-log" hidden></pre>
-      <section class="box"><h2 class="lg">from the repository</h2>
-        <p class="hint">The index and the package are downloaded here, checked against the SHA-256 the index publishes, then sent to the device, so it does not need a network of its own. Packages marked <code>armv8m</code> run only on an RP2350 (Pico 2, Pico 2 W). A package built for a newer ABI than the firmware has is refused by the device: update the firmware first.</p>
-        <div class="row">
-          <input id="repo-url" class="inp grow" spellcheck="false" aria-label="Package index URL">
-          <button id="btn-repo-load" data-pk>Load list</button>
-          <input id="repo-filter" class="inp" placeholder="Filter" aria-label="Filter packages" spellcheck="false">
-        </div>
-        <p class="hint" id="repo-state" aria-live="polite"></p>
-        <table class="pkgs">
-          <thead><tr><th>Package</th><th>Version</th><th>Arch, ABI</th><th class="wide">Description</th><th class="acts"><span class="sr">Install</span></th></tr></thead>
-          <tbody id="repo-rows"></tbody>
-        </table>
-      </section>
-      <section class="box"><h2 class="lg">install a package file</h2>
-        <p class="hint">A <code>.app</code> from this computer. The device does not check which board it was built for, so choose the right one.</p>
-        <div class="row">
-          <input type="file" id="pkg-file" accept=".app" aria-label="Package file">
-          <button class="primary" id="btn-pkg-file" data-pk data-off="1" disabled>Install</button>
-        </div>
-      </section>
     </section>
 
     <!-- Firmware -->
     <section class="pane" id="pane-firmware" role="tabpanel" aria-labelledby="tab-firmware" hidden>
       <div class="pane-error" id="firmware-error" role="alert" hidden></div>
-      <section class="box"><h1 class="lg">firmware</h1>
-        <span class="lg lg-r"><button class="lnk" id="fw-refresh" data-fw>[ check again ]</button></span>
+      <section class="box" id="fw-install"><h1 class="lg lc">Install</h1>
+        <div id="fw-install-body" aria-live="polite"></div>
+      </section>
+
+      <section class="box"><h2 class="lg lc">Firmware</h2>
+        <span class="lg lg-r"><button class="lnk" id="fw-refresh" data-fw><i class="tuic">[ </i>check again<i class="tuic"> ]</i></button></span>
         <div class="fields" id="fw-board-row">
           <label>Board
             <select id="fw-board" class="inp">
@@ -216,6 +230,7 @@
               <option value="pico2">Pico 2</option>
               <option value="pico_w">Pico W</option>
               <option value="pico">Pico</option>
+              <option value="esp32s3">ESP32-S3</option>
             </select>
           </label>
         </div>
@@ -225,11 +240,11 @@
       </section>
 
       <div class="ways">
-        <section class="box way"><h2 class="lg">over the air</h2>
+        <section class="box way"><h2 class="lg lc">Over the air</h2>
           <p class="hint" id="fw-ota-hint"></p>
           <button class="primary" id="fw-ota" data-fw>Update over the air</button>
         </section>
-        <section class="box way"><h2 class="lg">from this computer</h2>
+        <section class="box way"><h2 class="lg lc">From this computer</h2>
           <p class="hint">The page downloads the image, checks it against the release, and sends it over the cable. This one works on a board with no Wi-Fi.</p>
           <div class="row">
             <button id="fw-send" data-fw>Send the latest image</button>
@@ -237,7 +252,7 @@
             <input type="file" id="fw-bin" accept=".bin" hidden>
           </div>
         </section>
-        <section class="box way"><h2 class="lg">bootsel</h2>
+        <section class="box way"><h2 class="lg lc">BOOTSEL</h2>
           <p class="hint" id="fw-uf2-hint"></p>
           <div class="row">
             <button id="fw-uf2-write" data-fw>Write to the BOOTSEL drive</button>
@@ -249,10 +264,10 @@
       <ol class="steps" id="fw-steps" hidden aria-live="polite"></ol>
       <pre class="out console" id="fw-console" hidden aria-label="The device's console"></pre>
 
-      <section class="box"><h2 class="lg">release notes</h2>
+      <section class="box"><h2 class="lg lc">Release notes</h2>
         <div id="fw-notes"></div>
       </section>
-      <section class="box flush"><h2 class="lg">boards</h2>
+      <section class="box flush"><h2 class="lg lc">Boards</h2>
         <table class="boards">
           <thead><tr><th>Board</th><th>Chip</th><th>On hardware</th><th class="wide">Notes</th></tr></thead>
           <tbody id="fw-board-rows"></tbody>
@@ -264,10 +279,10 @@
     <section class="pane" id="pane-device" role="tabpanel" aria-labelledby="tab-device" hidden>
       <div class="pane-error" id="device-error" role="alert" hidden></div>
       <div class="grid g2">
-        <section class="box"><h1 class="lg">device</h1>
+        <section class="box"><h1 class="lg lc">Device</h1>
           <dl class="facts" id="facts"></dl>
         </section>
-        <section class="box"><h2 class="lg">actions</h2>
+        <section class="box"><h2 class="lg lc">Actions</h2>
           <div class="grp"><div class="gt">look</div>
             <div class="row">
               <button data-cmd="meminfo">Memory</button>
@@ -281,17 +296,32 @@
           </div>
         </section>
       </div>
-      <section class="box"><h2 class="lg">output</h2>
+      <section class="box"><h2 class="lg lc">Output</h2>
         <pre class="out" id="device-out"></pre>
       </section>
-      <section class="box" id="ble-pair-block" hidden><h2 class="lg">bluetooth</h2>
+      <section class="box" id="backup-block" hidden><h2 class="lg lc">Backup</h2>
+        <p>One encrypted file with the device's files, its settings and the names of its packages. It goes back onto this device or another one, all of it or the parts you choose.</p>
+        <div class="row">
+          <button class="primary" id="bk-make">Back up this device</button>
+          <button id="bk-choose">Restore a backup</button>
+          <input type="file" id="bk-file" accept=".rpcbackup" hidden>
+        </div>
+        <p class="hint" id="bk-state" aria-live="polite"></p>
+        <div id="bk-plan" hidden></div>
+        <h3 class="sub-h">Never in it</h3>
+        <ul class="bk-left" id="bk-left"></ul>
+      </section>
+      <section class="box" id="trust-block" hidden><h2 class="lg lc">This computer</h2>
+        <div id="trust-body" aria-live="polite"></div>
+      </section>
+      <section class="box" id="ble-pair-block" hidden><h2 class="lg lc">Bluetooth</h2>
         <p class="hint" id="ble-pair-status">Pair this browser to reach this board without a cable. Pairing proves your password to the board over this cable; the key it hands back stays in this browser and cannot be read out of it, and nothing secret ever goes over the air.</p>
         <div class="row">
           <button id="btn-ble-pair">Pair this browser</button>
           <button id="btn-ble-on" hidden>Turn the Bluetooth link on</button>
         </div>
       </section>
-      <section class="box" id="wifi-pair-block" hidden><h2 class="lg">wi-fi</h2>
+      <section class="box" id="wifi-pair-block" hidden><h2 class="lg lc">Wi-Fi</h2>
         <p class="hint" id="wifi-pair-status">Pair this computer once, here over the cable, and it reaches this board over Wi-Fi from then on: the board takes this computer's SSH key for the signed-in account, and the app keeps the board's address and its SSH host key. The board needs to be on Wi-Fi, with its SSH server on (pairing turns it on, with sudo).</p>
         <div class="row">
           <button id="btn-wifi-pair">Pair this computer for Wi-Fi</button>
@@ -300,13 +330,92 @@
       </section>
     </section>
 
+    <!-- Image: the board's flash and the features of its image, another planned (js/imagepane.js) -->
+    <section class="pane" id="pane-image" role="tabpanel" aria-labelledby="tab-image" hidden>
+      <div class="pane-error" id="image-error" role="alert" hidden></div>
+      <section class="box"><h1 class="lg lc">Flash</h1>
+        <span class="lg lg-r"><span id="img-live"></span></span>
+        <div class="home-gauges img-gauges" id="img-gauges"></div>
+        <p class="hint" id="img-meta"></p>
+      </section>
+      <section class="box flush"><h2 class="lg lc">Features</h2>
+        <table class="boards img-feats">
+          <thead><tr><th>Feature</th><th>Now</th><th class="num">Flash</th><th class="num">RAM</th><th>Wanted</th><th class="wide">Notes</th></tr></thead>
+          <tbody id="img-rows"></tbody>
+        </table>
+      </section>
+      <section class="box"><h2 class="lg lc">The image wanted</h2>
+        <span class="lg lg-r"><button class="lnk" id="img-reset"><i class="tuic">[ </i>as it is<i class="tuic"> ]</i></button></span>
+        <div id="img-plan" aria-live="polite"></div>
+      </section>
+      <div class="ways">
+        <section class="box way"><h2 class="lg lc">Build</h2>
+          <p class="hint" id="img-build-how">Building takes the ARM toolchain and the pico-sdk and a checkout of the RPCortex repository, on a computer set up for it.</p>
+          <div class="row" id="img-build-board-row" hidden>
+            <label for="img-build-board">Board</label>
+            <select id="img-build-board" class="inp"></select>
+          </div>
+          <div class="row">
+            <button class="primary" id="img-build" disabled>Build</button>
+            <button id="img-build-pick" hidden>Choose the checkout</button>
+          </div>
+          <div class="gauge" id="img-build-progress" hidden>
+            <div class="gauge-head"><span id="img-build-state"></span><span class="gauge-num" id="img-build-pct"></span></div>
+            <div class="gauge-bar" role="progressbar" aria-label="Build" aria-valuemin="0" aria-valuemax="100"><span id="img-build-fill" style="width:0%"></span></div>
+          </div>
+          <details id="img-build-log-box" hidden><summary>Build log</summary><pre class="out" id="img-build-log"></pre></details>
+          <div class="row" id="img-built" hidden>
+            <button class="primary" id="img-built-write">Write to the board</button>
+            <button id="img-built-save">Save .uf2</button>
+          </div>
+          <p class="hint" id="img-built-why"></p>
+          <p class="hint">Or in a terminal, with --source naming the checkout (or $RPCORTEX_SOURCE set):</p>
+          <pre class="out" id="img-cmd"></pre>
+          <div class="row"><button id="img-copy" disabled>Copy the command</button></div>
+        </section>
+        <section class="box way"><h2 class="lg lc">Back up</h2>
+          <p class="hint">The board's files, its packages and its settings (the accounts, the device key, saved Wi-Fi networks; sudo asks for the password) in one .zip, read back and checked against every file's SHA-256 before it is saved. The file is not encrypted: keep it as safe as the board. Messages and their keys are never in it. <code>rpc restore</code> puts it back.</p>
+          <p class="hint" id="img-backup-state"></p>
+          <div class="row"><button class="primary" id="img-backup">Back up</button></div>
+        </section>
+        <section class="box way"><h2 class="lg lc">Write an image</h2>
+          <p class="hint" id="img-flash-hint"></p>
+          <div class="row">
+            <button id="img-flash" disabled>Choose a .uf2</button>
+            <input type="file" id="img-uf2" accept=".uf2" hidden>
+          </div>
+        </section>
+      </div>
+      <section class="box"><h2 class="lg lc">A copy of the whole flash</h2>
+        <p class="hint">A page cannot read a board's whole flash: that takes picotool (or esptool, for an ESP32-S3) on this computer. <code>rpc image apply &lt;file.uf2&gt;</code> takes that copy as well as the backup above, checks both, and only then writes the image.</p>
+      </section>
+      <ol class="steps" id="img-steps" hidden aria-live="polite"></ol>
+      <pre class="out" id="img-log" hidden></pre>
+    </section>
+
     <!-- Settings (js/settings.js; drawn by app.js) -->
     <section class="pane" id="pane-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
-      <section class="box"><h1 class="lg">theme</h1>
-        <div class="themes" id="set-themes" role="radiogroup" aria-label="Theme"></div>
+      <section class="box"><h1 class="lg lc">Look</h1>
+        <div class="looks" id="looks" role="radiogroup" aria-label="Look"></div>
+        <div class="look-more" id="look-more">
+          <div class="seg" id="look-scheme" role="radiogroup" aria-label="Light or dark"></div>
+          <div class="swatches" id="look-d2" role="radiogroup" aria-label="The D2's color"></div>
+          <p class="hint" id="look-note"></p>
+        </div>
+        <div id="tui-themes">
+          <div class="theme-pick">
+            <label class="sr" for="set-theme">Theme</label>
+            <select id="set-theme" class="inp"></select>
+            <button type="button" id="th-dup">Duplicate and edit</button>
+            <button type="button" id="th-edit" hidden>Edit</button>
+            <button type="button" class="danger" id="th-del" hidden>Delete</button>
+          </div>
+          <div class="pv wide" id="set-pv" aria-hidden="true"></div>
+          <p class="hint" id="th-note"></p>
+        </div>
       </section>
       <div class="grid g2">
-        <section class="box"><h2 class="lg">connecting</h2>
+        <section class="box"><h2 class="lg lc">Connecting</h2>
           <div class="fset">
             <div class="frow">
               <label for="set-account">Log in as</label>
@@ -320,7 +429,7 @@
             </div>
           </div>
         </section>
-        <section class="box"><h2 class="lg">look</h2>
+        <section class="box"><h2 class="lg lc">Motion and keys</h2>
           <div class="fset">
             <div class="frow">
               <span id="lbl-motion">Animations</span>
@@ -330,20 +439,50 @@
             <div class="frow">
               <span>Keys</span>
               <button class="small" id="set-keys" type="button">show them</button>
-              <div class="help">Outside a text field and the Terminal: <kbd>j</kbd> and <kbd>k</kbd> move between panes, <kbd>1</kbd> to <kbd>8</kbd> jump to one, <kbd>t</kbd> is the next theme, <kbd>,</kbd> is Settings.</div>
+              <div class="help">Outside a text field and the Terminal: <kbd>j</kbd> and <kbd>k</kbd> move between panes, <kbd>1</kbd> to <kbd>9</kbd> jump to one, <kbd>t</kbd> is the next theme, <kbd>,</kbd> is Settings.</div>
+            </div>
+          </div>
+        </section>
+        <section class="box" id="dot-box" hidden><h2 class="lg lc">Dot</h2>
+          <div class="fset">
+            <div class="frow">
+              <span id="lbl-dot">Tell Dot about my devices</span>
+              <button class="chk" id="set-dot" role="switch" aria-checked="true" aria-labelledby="lbl-dot">on</button>
+              <div class="help">Dot, the cat on your desktop, hears what kind of device came or went and where this window is: nothing else, and only on this computer.<span id="dot-none" hidden> Dot is not running here.</span></div>
             </div>
           </div>
         </section>
       </div>
-      <section class="box"><h2 class="lg">where studio keeps things</h2>
+      <section class="box"><h2 class="lg lc">Building images</h2>
+        <div class="fset">
+          <div class="frow" id="set-build-desktop" hidden>
+            <span>Checkout</span>
+            <button class="small" id="set-build-pick" type="button">choose a folder</button>
+            <div class="help" id="set-build-source">The RPCortex checkout the Image tab builds from, chosen here in the system's folder picker (a page cannot name one). Building needs the ARM toolchain and the pico-sdk on this computer.</div>
+          </div>
+          <div class="frow" id="set-build-web">
+            <label for="set-build-url">Build server</label>
+            <input id="set-build-url" class="inp" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="http://localhost:8765/">
+            <div class="help"><code>rpc web --build-source &lt;checkout&gt;</code> on a computer with the toolchain starts one at http://localhost:8765/. For a phone, <code>rpc web --dir web --build-source &lt;checkout&gt; --build-listen 0.0.0.0</code>, then open that computer's address on the phone; leave this empty when the page came from the build server itself.</div>
+          </div>
+          <div class="frow" id="set-build-web-token">
+            <label for="set-build-token">Token</label>
+            <input id="set-build-token" class="inp" type="password" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="only with --build-listen">
+            <div class="help">The token the build server printed when it started on the network. Kept in this browser only.</div>
+          </div>
+          <div class="row"><button class="small" id="set-build-check" type="button">save and check</button></div>
+          <p class="hint" id="set-build-status"></p>
+        </div>
+      </section>
+      <section class="box"><h2 class="lg lc">Where Studio keeps things</h2>
         <dl class="facts" id="set-where"></dl>
         <p class="hint" id="set-shared"></p>
       </section>
     </section>
   </main>
 
-  <footer id="foot"><div class="box tight"><span class="lg" aria-hidden="true">status</span>
-    <span id="msg" role="status">&gt; ready</span>
+  <footer id="foot"><div class="box tight"><span class="lg lc" aria-hidden="true">Status</span>
+    <span id="msg" role="status">ready</span>
     <span id="keys"><button type="button" data-key="j" title="next pane (j)"><kbd>j</kbd></button>/<button type="button" data-key="k" title="previous pane (k)"><kbd>k</kbd></button> move ·
       <button type="button" data-key="t"><kbd>t</kbd> theme</button> · <button type="button" data-key=","><kbd>,</kbd> settings</button> ·
       <button type="button" data-key="?"><kbd>?</kbd> keys</button></span>
@@ -351,6 +490,8 @@
 </div>
 
 <div class="toasts" id="toasts" aria-live="assertive"></div>
+
+<ul class="ctx" id="ctx" role="menu" aria-label="Actions" hidden></ul>
 
 <dialog id="ask" aria-labelledby="ask-title" aria-describedby="ask-body">
   <form method="dialog">
@@ -364,9 +505,37 @@
   </form>
 </dialog>
 
+<dialog id="pkg-picker" aria-labelledby="pk-title">
+  <form method="dialog">
+    <h2 id="pk-title" class="lg lc">Install a package</h2>
+    <div class="row">
+      <input id="repo-filter" class="inp grow" placeholder="Search the repository" aria-label="Search packages" spellcheck="false" autocomplete="off">
+    </div>
+    <p class="hint" id="repo-state" aria-live="polite"></p>
+    <p class="hint" id="repo-hint"></p>
+    <ul class="pick" id="repo-rows"></ul>
+    <p class="hint">Each package is downloaded here, checked against the SHA-256 the index publishes, then sent to the device, so it does not need a network of its own. A greyed one says what this board lacks.</p>
+    <details class="pk-more">
+      <summary>Another repository, or a file</summary>
+      <div class="row">
+        <input id="repo-url" class="inp grow" spellcheck="false" aria-label="Package index URL">
+        <button type="button" id="btn-repo-load">Load list</button>
+      </div>
+      <p class="hint">A <code>.app</code> from this computer. The device does not check which board it was built for, so choose the right one; a package with several builds sends only the one this board runs.</p>
+      <div class="row">
+        <input type="file" id="pkg-file" accept=".app" aria-label="Package file">
+        <button type="button" class="primary" id="btn-pkg-file" data-off="1" disabled>Install file</button>
+      </div>
+    </details>
+    <div class="row end">
+      <button type="button" id="pkg-picker-close">Close</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="login" aria-labelledby="login-title">
   <form method="dialog" id="login-form">
-    <h2 id="login-title" class="lg">log in to the board</h2>
+    <h2 id="login-title" class="lg lc">Log in to the board</h2>
     <p class="hint" id="login-why">The board is at its login prompt. Without an account Studio logs in as <strong>guest</strong>, which needs no password and cannot use sudo.</p>
     <p class="login-error" id="login-error" role="alert" hidden></p>
     <div class="fields">
@@ -381,9 +550,25 @@
   </form>
 </dialog>
 
+<dialog id="theme-edit" aria-labelledby="te-title">
+  <form id="te-form">
+    <h2 id="te-title" class="lg lc">Edit a theme</h2>
+    <p class="hint">A copy to change: the colours are the same fourteen roles every theme has. The page shows each change as it is made, and keeps it only on Save.</p>
+    <p class="login-error" id="te-error" role="alert" hidden></p>
+    <div class="fields"><label>Name <input id="te-name" class="inp" maxlength="32" spellcheck="false" autocomplete="off"></label></div>
+    <div class="pv wide" id="te-pv" aria-hidden="true"></div>
+    <div class="roles" id="te-roles"></div>
+    <p class="hint" id="te-contrast" aria-live="polite"></p>
+    <div class="row end">
+      <button type="button" id="te-cancel">Cancel</button>
+      <button type="submit" class="primary" id="te-save">Save</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="netpair" aria-labelledby="np-title" aria-describedby="np-what">
   <form id="np-form">
-    <h2 id="np-title" class="lg">pair over the network</h2>
+    <h2 id="np-title" class="lg lc">Pair over the network</h2>
     <p id="np-what">The board at <code id="np-host"></code> showed this SSH host key:</p>
     <p class="fp"><code id="np-fp"></code></p>
     <p class="hint">On the board, <code>ssh server fingerprint</code> shows its own. Pair only if the two are the same: this computer then trusts that key from now on, and anything at that address showing another one is turned away.</p>

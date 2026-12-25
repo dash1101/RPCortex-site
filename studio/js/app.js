@@ -5,25 +5,40 @@ import { adoptRemoteLink,
   enterLink, joinPath, parentPath, quote, LinkError, RpcError, Bridge, TermBridge,
 } from "./link.js";
 import { linkArch, packagesPane } from "./pkgs.js";
-import { SerialLine, RPI_VID, resetToBootsel, webSerialSupported } from "./serial.js";
-import { tauriPresent, tauriSerial } from "./tauriserial.js";
+import { SerialLine, resetToBootsel, webSerialSupported } from "./serial.js";
+import { tauriPresent, tauriSerial, fixSerialAccess } from "./tauriserial.js";
+import { mark, watchPaint } from "./startup.js";
+import { PERMISSION, FIX_ACCESS, openFailureText } from "./porterror.js";
 import { BleLine, BLE_SERVICE } from "./bleline.js";
 import { saveCred, listCreds, forgetCred } from "./blestore.js";
 import { SshLine, wifiSupported, wifiBoards, wifiRemember, wifiForget, wifiKey, wifiCapable, pairWifi, unpairWifi, parseFingerprint,
-  scanBoards, pairOverNetwork, shortFingerprint } from "./wifi.js";
+  scanBoards, pairOverNetwork, shortFingerprint, probeAddress, parseAddress, followsScan } from "./wifi.js";
 import { THEMES, THEME_NAMES, settingsStore, watchSettings, pickTheme, validAccount, lastBoard, rememberBoard, pickPort } from "./settings.js";
+import { SYSTEM_DIRS, isSystem as isSystemPath, EDIT_MAX, resolvePath, checkName, menuFor, openAction, sortEntries, openPath, writeText, newFile, newFolder as makeFolder, renameEntry as moveEntry, uploadInto } from "./files.js";
+import { ROLES, validThemeName, validColour, contrast, duplicateTheme, activeCustom, cssVars, CUSTOM_MAX } from "./themes.js";
+import { toastLeave, STAY } from "./motion.js";
+import { drawIcons, useIcons } from "./icons.js";
+import { LOOKS, SCHEMES, D2_COLORS, chosenLook, drawLook, lookCard } from "./looks.js";
 import { importSecret, hexToBytes } from "./blechan.js";
 import { createTerminal } from "./terminal.js";
 import { firmwarePane } from "./updates.js";
+import { chooserFilters, usbName } from "./install.js";
 import { homePane } from "./home.js";
+import { dotLink } from "./dot.js";
+import { imagePane } from "./imagepane.js";
+import { companionPane } from "./companionpane.js";
 
 const $ = (s) => document.querySelector(s);
 const enc = new TextEncoder();
-const LINK_PANES = new Set(["files", "run", "packages", "device"]);
+const LINK_PANES = new Set(["files", "run", "packages", "device", "image"]);
 // Panes with an error line of their own (`<pane>-error`), where a failure is
 // shown beside what it was about rather than in a toast.
-const ERROR_PANES = new Set(["home", "files", "run", "packages", "firmware", "device"]);
-const SYSTEM_DIRS = new Set(["/os", "/os/pkg", "/etc", "/home", "/tmp", "/usb"]);
+const ERROR_PANES = new Set(["home", "files", "run", "packages", "firmware", "device", "image"]);
+mark("page script running");
+watchPaint();
+document.addEventListener("DOMContentLoaded", () => mark("DOMContentLoaded"));
+window.addEventListener("load", () => mark("load"));
+
 const DEMO = new URLSearchParams(location.search).has("demo");
 
 const S = {
@@ -35,10 +50,13 @@ const S = {
   term: null,
   pane: "home",
   cwd: "/",
+  sel: null,          // the path of the row selected in Files
+  ed: null,           // the file open in the Files editor: {path, text (as saved), opened}
   runAbort: null,
   fw: null,           // the Firmware pane (updates.js)
   pk: null,           // the Packages pane (pkgs.js)
   home: null,         // the Home pane (home.js)
+  img: null,          // the Image pane (imagepane.js)
   cred: null,         // {user, password} the board last accepted, kept while the page is open
   tb: null,           // the network bridge on this port (link.js TermBridge)
   remote: null,       // "ble" or "wifi" when there is no cable: link mode only
@@ -50,6 +68,9 @@ const S = {
   watch: null,
   found: [],          // boards the last network scan found
 };
+
+// Dot, on the desktop (dot.js). Not for the made-up device.
+const dot = dotLink(tauriPresent() && !DEMO ? window.__TAURI__.core.invoke : null);
 
 const REMOTE_NAME = { ble: "Bluetooth", wifi: "Wi-Fi" };
 
@@ -76,19 +97,19 @@ function human(n) {
 function say(text, kind = "") {
   const m = $("#msg");
   if (!m) return;
-  m.textContent = "> " + text;
+  m.textContent = text;
   m.className = kind;
   void m.offsetWidth;            // start the flash again
   m.classList.add("fresh");
   clearTimeout(say.t);
-  if (kind !== "err") say.t = setTimeout(() => { m.textContent = "> ready"; m.className = ""; }, 8000);
+  if (kind !== "err") say.t = setTimeout(() => { m.textContent = "ready"; m.className = ""; }, STAY.ready);
 }
 
 function toast(text, bad = false) {
   const t = el("div", { class: "toast" + (bad ? " bad" : "") }, text);
   $("#toasts").append(t);
   say(text, bad ? "err" : "");
-  setTimeout(() => { t.classList.add("out"); setTimeout(() => t.remove(), 260); }, bad ? 9000 : 4500);
+  setTimeout(() => { t.classList.add("out"); setTimeout(() => t.remove(), toastLeave()); }, bad ? STAY.toastBad : STAY.toast);
 }
 
 function explain(e) {
@@ -109,9 +130,22 @@ function showError(pane, e) {
   box.scrollIntoView({ block: "nearest" });
 }
 
+// A port this account may not open, on Linux in the desktop app: offer the udev rule
+// that fixes it, asked for through the system's password window. The Connect tab has
+// no error line of its own, so this is a question in a dialog, with the reason in it.
+async function offerFixAccess(e) {
+  const yes = await ask({ title: "Serial access", body: explain(e), ok: "Fix access" });
+  if (!yes) return;
+  try { toast(await fixSerialAccess()); } catch (err) { toast(explain(err), true); }
+}
+
 function clearError(pane) { const box = $(`#${pane}-error`); if (box) box.hidden = true; }
 
-function fail(e) { console.error(e); showError(S.pane, e); }
+function fail(e) {
+  console.error(e);
+  if (e && e.fix === FIX_ACCESS && tauriPresent() && onLinux()) { offerFixAccess(e); return; }
+  showError(S.pane, e);
+}
 
 // A question in a dialog. Resolves to the typed text (or true), or null.
 function ask({ title, body = "", input = null, ok = "OK", danger = false, secret = false }) {
@@ -156,6 +190,7 @@ const MODE_TEXT = {
 function setMode(m) {
   if (m !== S.mode && m !== "switching") say(m === "off" ? "not connected" : MODE_TEXT[m].toLowerCase(), m === "legacy" ? "err" : m === "off" ? "" : "ok");
   S.mode = m;
+  dot.connection({ line: S.line, hello: S.link && S.link.hello });
   document.body.dataset.mode = m;
   $("#conn-mode").textContent = MODE_TEXT[m];
   const on = m !== "off";
@@ -181,7 +216,7 @@ function portName() {
   const i = S.line ? S.line.info() : {};
   if (i.ble) return i.name + " (Bluetooth)";
   if (i.ssh) return i.name + " (Wi-Fi)";
-  return i.usbVendorId === RPI_VID ? (i.usbProductId === 0x0011 ? "RPCortex" : "Pico") : "serial port";
+  return usbName(i);
 }
 
 const pending = [];
@@ -325,12 +360,22 @@ async function changeAccount() {
 
 // --- connecting ------------------------------------------------------------------
 
+function onLinux() {
+  const p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+  return /linux/i.test(p) && !/android/i.test(navigator.userAgent || "");
+}
+
 // What the browser says when it cannot open a port, in words that say what
 // to do about it. DEVICE-UNCONFIRMED: NetworkError for a port another program holds is
 // Chrome's documented behaviour, not yet seen through this page.
 function openError(e) {
   const n = e && e.name;
-  if (n === "NetworkError") return new RpcError("Another program has this port open: a terminal, Thonny, rpc term, or this page in another tab. Close it there, then choose the device again.");
+  if (n === PERMISSION) {
+    const err = new RpcError(openFailureText(n, { linux: onLinux(), canFix: tauriPresent() }));
+    err.fix = FIX_ACCESS;
+    return err;
+  }
+  if (n === "NetworkError") return new RpcError(openFailureText(n));
   if (n === "InvalidStateError") return new RpcError("That port is already open in this page. Disconnect first.");
   if (n === "SecurityError") return new RpcError("The browser did not allow this page to open the port.");
   return e;
@@ -372,7 +417,8 @@ async function runInTerminal(cmd) {
 
 async function choosePort() {
   try {
-    const filters = $("#show-all").checked ? [] : [{ usbVendorId: RPI_VID }];
+    // Raspberry Pi boards, and the ESP32 ones (Espressif's own USB and the adapters boards use).
+    const filters = $("#show-all").checked ? [] : chooserFilters();
     const port = await S.serial.requestPort({ filters });
     if (S.line) await disconnect();
     await openPort(port);
@@ -474,6 +520,18 @@ async function consoleFor() {
   };
 }
 
+// saveFile, waiting for the answer: where the desktop app saved it, or null when its Save
+// window was closed. A browser does not say whether or where a download landed, so there
+// it resolves to the file's name once the download has been started.
+async function saveFileWait(data, name) {
+  if (tauriPresent()) {
+    return (await window.__TAURI__.core.invoke("save_file", data instanceof Uint8Array ? data : new Uint8Array(data),
+      { headers: { "x-name": encodeURIComponent(name) } })) || null;
+  }
+  saveFile(data, name);
+  return name;
+}
+
 function saveFile(data, name) {
   // The desktop app saves through the system's own Save dialog: its webview does
   // not download links.
@@ -534,6 +592,8 @@ async function bootsel() {
 
 async function showPane(name) {
   S.pane = name;
+  // The Image pane reads the board every few seconds while it is open, and no longer.
+  if (S.img && name !== "image") S.img.hide();
   for (const b of document.querySelectorAll(".tabs button")) {
     const on = b.dataset.pane === name;
     b.setAttribute("aria-selected", String(on));
@@ -543,10 +603,11 @@ async function showPane(name) {
   clearError(name);
   try {
     if (name === "home") { await S.home.show(); return; }
-    if (name === "settings") { renderSettings(); return; }
+    if (name === "settings") { renderSettings(); lookForDot(); return; }
     // These two show the release and the index with no device at all.
     if (name === "firmware" && !S.line) { await S.fw.show(); return; }
     if (name === "packages" && !S.line) { await S.pk.show(); return; }
+    if (name === "image" && !S.line) { await S.img.show(); return; }
     if (!S.line) return;
     if (name === "terminal") {
       await switchTo("terminal");
@@ -560,6 +621,7 @@ async function showPane(name) {
       if (name === "files") await loadDir(S.cwd);
       if (name === "packages") await S.pk.show();
       if (name === "device") renderFacts();
+      if (name === "image") await S.img.show();
       if (name === "run") $("#run-input").focus();
     }
   } catch (e) {
@@ -592,15 +654,43 @@ function tabKeys(e) {
 // terminal program use too.
 function systemDark() { return !window.matchMedia || window.matchMedia("(prefers-color-scheme: dark)").matches; }
 
+// The theme drawn: a custom one's colours go on the page as its own properties (set
+// through the style object, so a strict content policy does not matter), over the
+// built-in it was copied from, which is also what data-theme says.
+function drawTheme(builtin, custom) {
+  const root = document.documentElement;
+  root.dataset.theme = builtin;
+  for (const r of ROLES) root.style.removeProperty("--" + r);
+  root.style.removeProperty("color-scheme");
+  if (custom) for (const [k, v] of Object.entries(cssVars(custom.colors))) root.style.setProperty(k, v);
+}
+
+// What is chosen, as a dropdown value: "auto", a built-in's key, or "c:<name>".
+function themeChoice() {
+  const k = S.kept ? S.kept.settings : null;
+  if (S.launchTheme) return S.launchTheme;
+  const c = k && activeCustom(k, null);
+  if (c) return "c:" + c.name;
+  return (k && k.theme) || "auto";
+}
+
+const choiceLabel = (v) => (v === "auto" ? "auto" : v.startsWith("c:") ? v.slice(2) : THEME_NAMES[v]);
+
 function applyLook() {
   const saved = S.kept ? S.kept.settings.theme : null;
   const t = pickTheme({ saved, launch: S.launchTheme, systemDark: systemDark() });
-  document.documentElement.dataset.theme = t;
+  const l = drawLook(S.kept ? S.kept.settings : {}, { launch: S.launchTheme, systemDark: systemDark() });
+  // The themes are the TUI look's: the others have colours of their own.
+  if (l.look === "tui") drawTheme(t, S.kept ? activeCustom(S.kept.settings, S.launchTheme) : null);
+  else drawTheme("tui", null);
+  useIcons(l.look);
+  dot.settings();
   document.documentElement.dataset.motion = S.kept && S.kept.settings.motion === false ? "off" : "on";
-  const chosen = S.launchTheme || saved;
+  const chosen = themeChoice();
   const b = $("#btn-theme");
-  b.textContent = "theme · " + (chosen ? THEME_NAMES[chosen] : "auto");
-  b.setAttribute("aria-label", chosen ? `Theme: ${THEME_NAMES[chosen]}. The next one.` : "Theme: follow the system. The next one.");
+  const kind = variantLabel(l.look, chosen);
+  b.textContent = LOOKS[l.look].name + (kind ? " · " + kind : "");
+  b.setAttribute("aria-label", `Look: ${LOOKS[l.look].name}${kind ? ", " + (kind === "auto" ? "follows the system" : kind) : ""}. The next variant.`);
   if (S.term && S.term.retheme) S.term.retheme();
   if (S.pane === "settings") renderSettings();
 }
@@ -619,53 +709,163 @@ async function saveSettings(patch, what) {
   }
 }
 
-function chooseTheme(t) {
+// Choose by dropdown value. A custom theme is kept with the built-in it was copied from
+// as `theme`, so the terminal program and Orbit, which draw `theme`, draw that one.
+// The look is written too: "follow the system" leaves no theme behind, and without a look that
+// would read as never having chosen anything.
+function chooseTheme(v) {
   S.launchTheme = null;        // a choice made here is the one from now on
-  return saveSettings({ theme: t }, "theme · " + (t ? THEME_NAMES[t] : "auto"));
+  const all = (S.kept && S.kept.settings.custom_themes) || {};
+  if (v.startsWith("c:") && all[v.slice(2)]) return saveSettings({ look: "tui", theme: all[v.slice(2)].base, custom_theme: v.slice(2) }, "theme · " + v.slice(2));
+  return saveSettings({ look: "tui", theme: v === "auto" ? null : v, custom_theme: null }, "theme · " + choiceLabel(v));
 }
 
+const choices = () => ["auto", ...THEMES, ...Object.keys((S.kept && S.kept.settings.custom_themes) || {}).map((n) => "c:" + n)];
+
+// What the t key and the tag at the top step through: the variants of the look in use.
+const variantLabel = (look, theme) => (look === "tui" ? choiceLabel(theme) : look === "d1" ? "" : look === "d2" && S.kept ? S.kept.settings.d2_color : S.kept ? S.kept.settings.scheme || "auto" : "auto");
+
 function nextTheme() {
-  const all = [null, ...THEMES];
-  const cur = S.launchTheme || (S.kept ? S.kept.settings.theme : null);
-  return chooseTheme(all[(all.indexOf(cur) + 1) % all.length]);
+  const look = chosenLook(S.kept.settings, S.launchTheme), s = S.kept.settings;
+  const after = (list, v) => list[(list.indexOf(v) + 1) % list.length];
+  if (look === "tui") return chooseTheme(after(choices(), themeChoice()));
+  if (look === "d2") { const c = after(D2_COLORS, s.d2_color); return saveSettings({ d2_color: c }, "D2 · " + c); }
+  if (!LOOKS[look].schemes) { say("this look has one color only", ""); return Promise.resolve(); }
+  const v = after(Object.keys(SCHEMES), s.scheme || "auto");
+  return saveSettings({ scheme: v === "auto" ? null : v }, `${LOOKS[look].name} · ${v}`);
 }
 
 // Settings changed elsewhere (Orbit, the terminal program): take them as they are.
 function settingsChanged(next, prev) {
   if (next.settings.theme !== prev.settings.theme) S.launchTheme = null;
+  // A second launch of the app with --theme (Orbit opening it again): that theme wins.
+  if (next.launchTheme && next.launchTheme !== prev.launchTheme) S.launchTheme = next.launchTheme;
   S.kept = next;
   applyLook();
   say("settings changed in Orbit or the terminal program: applied", "ok");
 }
 
-const THEME_PREVIEW = (t) => {
+// A built-in theme's colours, read off the page's own style sheet.
+function builtinColours(t) {
   const probe = el("div", { "data-theme": t, style: "display:none" });
   document.body.append(probe);
   const cs = getComputedStyle(probe);
-  const v = (k) => cs.getPropertyValue("--" + k).trim();
-  const tk = { bg: v("bg"), line: v("line"), accent: v("accent"), ok: v("ok"), text: v("text") };
+  const c = {};
+  for (const r of ROLES) c[r] = cs.getPropertyValue("--" + r).trim();
   probe.remove();
-  return tk;
-};
+  return c;
+}
 
-function themeCard(t) {
-  const on = (S.launchTheme || (S.kept && S.kept.settings.theme) || null) === t;
-  const pv = el("div", { class: "pv" });
-  const paint = (tk, x0 = 0, w = 100) => {
-    const i = (style) => { const e = el("i"); e.setAttribute("style", style); pv.append(e); };
-    i(`left:${x0}%;top:0;width:${w}%;height:100%;background:${tk.bg}`);
-    i(`left:calc(${x0}% + 8px);top:9px;width:26px;height:26px;background:${tk.accent}`);
-    i(`left:calc(${x0}% + 28px);top:29px;width:9px;height:9px;background:${tk.ok};outline:2px solid ${tk.bg}`);
-    i(`left:calc(${x0}% + 44px);top:11px;width:calc(${w}% - 54px);height:5px;background:${tk.text};opacity:.85`);
-    i(`left:calc(${x0}% + 44px);top:23px;width:calc(${w * 0.6}% - 30px);height:5px;background:${tk.line}`);
-    i(`left:calc(${x0}% + 44px);top:35px;width:calc(${w * 0.35}% - 16px);height:5px;background:${tk.accent}`);
-    return tk;
+const coloursOf = (v) => (v.startsWith("c:") ? ((S.kept.settings.custom_themes || {})[v.slice(2)] || {}).colors : builtinColours(v));
+
+// A small picture of a theme: ground, accent, the good light, three lines of text.
+function paintPreview(pv, tk, x0 = 0, w = 100) {
+  const i = (style) => { const e = el("i"); e.setAttribute("style", style); pv.append(e); };
+  i(`left:${x0}%;top:0;width:${w}%;height:100%;background:${tk.bg}`);
+  i(`left:calc(${x0}% + 8px);top:9px;width:26px;height:26px;background:${tk.accent}`);
+  i(`left:calc(${x0}% + 28px);top:29px;width:9px;height:9px;background:${tk.ok};outline:2px solid ${tk.bg}`);
+  i(`left:calc(${x0}% + 44px);top:11px;width:calc(${w}% - 54px);height:5px;background:${tk.text};opacity:.85`);
+  i(`left:calc(${x0}% + 44px);top:23px;width:calc(${w * 0.6}% - 30px);height:5px;background:${tk.line}`);
+  i(`left:calc(${x0}% + 44px);top:35px;width:calc(${w * 0.35}% - 16px);height:5px;background:${tk.accent}`);
+}
+
+function showPreview(pv, v) {
+  pv.replaceChildren();
+  if (v === "auto") { paintPreview(pv, builtinColours("tui"), 0, 50); paintPreview(pv, builtinColours("paper"), 50, 50); pv.style.borderColor = "var(--line)"; return; }
+  const c = coloursOf(v);
+  if (c) { paintPreview(pv, c); pv.style.borderColor = c.line; }
+}
+
+// --- custom themes: Duplicate and edit -----------------------------------------------------
+
+const ROLE_NAMES = { bg: "Background", raise: "Raised surface", line: "Border", "line-hi": "Border, lit", text: "Text", muted: "Muted text", legend: "Box titles",
+  accent: "Accent", "accent-ink": "Text on accent", ok: "Good", warn: "Warning", down: "Error", off: "Off", sel: "Selected text" };
+
+// The editor: a copy of the theme chosen, its colours changed with the page showing each one as it
+// is made. `existing` is the custom theme being edited (its name), or null for a new copy. Resolves
+// when it is saved or cancelled.
+function editTheme(start, existing) {
+  const d = $("#theme-edit"), form = $("#te-form"), nameIn = $("#te-name"), err = $("#te-error"), box = $("#te-roles");
+  const colours = { ...start.theme.colors };
+  const base = start.theme.base;
+  nameIn.value = start.name;
+  err.hidden = true;
+  $("#te-title").textContent = existing ? "edit " + existing : "duplicate and edit";
+  box.replaceChildren();
+  const rows = {};
+  const refresh = () => {
+    const bad = ROLES.filter((r) => !validColour(colours[r]));
+    for (const r of ROLES) rows[r].text.classList.toggle("bad", !validColour(colours[r]));
+    if (bad.length) return;
+    drawTheme(base, { colors: colours });
+    const pv = $("#te-pv"); pv.replaceChildren(); paintPreview(pv, colours); pv.style.borderColor = colours.line;
+    const notes = [];
+    const t = contrast(colours.text, colours.bg), m = contrast(colours.muted, colours.bg), a = contrast(colours["accent-ink"], colours.accent);
+    if (t < 4.5) notes.push(`Text on the background is hard to read (contrast ${t.toFixed(1)}; 4.5 or more reads well).`);
+    if (m < 3) notes.push(`Muted text is faint on the background (contrast ${m.toFixed(1)}).`);
+    if (a < 3) notes.push(`Text on the accent is faint (contrast ${a.toFixed(1)}).`);
+    $("#te-contrast").textContent = notes.join(" ");
   };
-  if (t) { const tk = paint(THEME_PREVIEW(t)); pv.style.borderColor = tk.line; }
-  else { paint(THEME_PREVIEW("tui"), 0, 50); paint(THEME_PREVIEW("paper"), 50, 50); pv.style.borderColor = "var(--line)"; }
-  return el("button", { type: "button", role: "radio", "aria-checked": String(on), title: t ? `Theme: ${THEME_NAMES[t]}` : "Auto: follow the system, dusk when it is dark and paper when it is light",
-      onclick: () => chooseTheme(t).then(() => { const b = $(`#set-themes [data-t="${t || "auto"}"]`); if (b) b.focus(); }), "data-t": t || "auto" },
-    pv, (on ? "(•) " : "( ) ") + (t ? THEME_NAMES[t] : "auto"));
+  for (const r of ROLES) {
+    const picker = el("input", { type: "color", "aria-label": ROLE_NAMES[r] + " colour", value: colours[r] });
+    const text = el("input", { class: "inp", spellcheck: "false", maxlength: "7", "aria-label": ROLE_NAMES[r] + " as #rrggbb", value: colours[r] });
+    picker.addEventListener("input", () => { colours[r] = picker.value; text.value = picker.value; refresh(); });
+    text.addEventListener("input", () => {
+      colours[r] = text.value.trim();
+      if (validColour(colours[r])) picker.value = colours[r].toLowerCase();
+      refresh();
+    });
+    rows[r] = { picker, text };
+    box.append(el("label", {}, picker, el("span", {}, ROLE_NAMES[r]), text));
+  }
+  refresh();
+  return new Promise((resolve) => {
+    const end = (v) => { form.removeEventListener("submit", submit); $("#te-cancel").removeEventListener("click", cancel); d.removeEventListener("cancel", esc); d.close(); applyLook(); resolve(v); };
+    const cancel = () => end(null);
+    const esc = (e) => { e.preventDefault(); end(null); };
+    const submit = async (e) => {
+      e.preventDefault();
+      const name = nameIn.value.trim();
+      const taken = Object.keys((S.kept.settings.custom_themes) || {}).filter((n) => n !== existing);
+      const why = !validThemeName(name) ? "A name is up to 32 characters, and not one of the built-in themes' names or \"auto\"."
+        : taken.some((n) => n.toLowerCase() === name.toLowerCase()) ? `There is a theme called ${name} already.`
+        : !existing && taken.length >= CUSTOM_MAX ? `At most ${CUSTOM_MAX} themes are kept: delete one first.`
+        : ROLES.some((r) => !validColour(colours[r])) ? "Every colour is #rrggbb: six hexadecimal digits after the #."
+        : null;
+      if (why) { err.textContent = why; err.hidden = false; return; }
+      const all = { ...(S.kept.settings.custom_themes || {}) };
+      if (existing) delete all[existing];
+      all[name] = { base, colors: Object.fromEntries(ROLES.map((r) => [r, colours[r].toLowerCase()])) };
+      S.launchTheme = null;
+      await saveSettings({ look: "tui", custom_themes: all, custom_theme: name, theme: base }, `theme · ${name}`);
+      end(name);
+    };
+    form.addEventListener("submit", submit);
+    $("#te-cancel").addEventListener("click", cancel);
+    d.addEventListener("cancel", esc);
+    d.showModal();
+    nameIn.focus();
+    nameIn.select();
+  });
+}
+
+function duplicateChosen() {
+  const v = $("#set-theme").value;
+  const effective = v === "auto" ? (systemDark() ? "tui" : "paper") : v;
+  const all = S.kept.settings.custom_themes || {};
+  const shown = effective.startsWith("c:") ? effective.slice(2) : THEME_NAMES[effective];
+  const base = effective.startsWith("c:") ? all[effective.slice(2)].base : effective;
+  return editTheme(duplicateTheme(shown, base, coloursOf(effective), all), null);
+}
+
+async function deleteChosen() {
+  const name = $("#set-theme").value.slice(2);
+  const yes = await ask({ title: `Delete ${name}?`, body: "The theme is removed from the settings file. The built-in theme it was copied from stays.", ok: "Delete", danger: true });
+  if (!yes) return;
+  const all = { ...(S.kept.settings.custom_themes || {}) };
+  delete all[name];
+  const chosen = S.kept.settings.custom_theme === name;
+  await saveSettings({ custom_themes: all, ...(chosen ? { custom_theme: null } : {}) }, `deleted ${name}`);
 }
 
 function setSwitch(btn, on) {
@@ -675,18 +875,58 @@ function setSwitch(btn, on) {
   if (was !== on) { btn.classList.remove("ticked"); void btn.offsetWidth; btn.classList.add("ticked"); }
 }
 
+// The theme dropdown: following the system, the built-in themes, and the custom ones.
+function renderThemePicker() {
+  const sel = $("#set-theme");
+  const custom = Object.keys(S.kept.settings.custom_themes || {});
+  const opt = (v, label) => el("option", { value: v }, label);
+  sel.replaceChildren(
+    opt("auto", "Follow the system"),
+    el("optgroup", { label: "Built in" }, ...THEMES.map((t) => opt(t, THEME_NAMES[t]))),
+    ...(custom.length ? [el("optgroup", { label: "Custom" }, ...custom.map((n) => opt("c:" + n, n)))] : []));
+  sel.value = themeChoice();
+  const v = sel.value;
+  $("#th-edit").hidden = !v.startsWith("c:");
+  $("#th-del").hidden = !v.startsWith("c:");
+  showPreview($("#set-pv"), v);
+  $("#th-note").textContent = v === "auto" ? "Follows the system: dusk when it is dark, paper when it is light."
+    : v.startsWith("c:") ? `A custom theme, copied from ${THEME_NAMES[S.kept.settings.custom_themes[v.slice(2)].base]}. It is kept in the settings file; a program that does not know custom themes shows ${THEME_NAMES[S.kept.settings.custom_themes[v.slice(2)].base]} instead.`
+    : "";
+}
+
+// The five looks as cards, and under them what the chosen one can change.
+function renderLooks() {
+  const s = S.kept.settings, now = chosenLook(s, S.launchTheme);
+  const radio = (on, attrs, ...kids) => el("button", { type: "button", role: "radio", "aria-checked": String(on), tabindex: on ? "0" : "-1", ...attrs }, ...kids);
+  const fill = (box, kids) => { const had = box.contains(document.activeElement); box.replaceChildren(...kids); if (had) box.querySelector("[aria-checked=true]").focus(); };
+  fill($("#looks"), Object.entries(LOOKS).map(([k, l]) => radio(k === now, { class: "look", onclick: () => saveSettings({ look: k }, "look · " + l.name) }, ...lookCard(el, k, s, systemDark()))));
+  $("#look-scheme").hidden = !LOOKS[now].schemes;
+  fill($("#look-scheme"), Object.entries(SCHEMES).map(([k, n]) => radio(k === (s.scheme || "auto"), { onclick: () => saveSettings({ scheme: k === "auto" ? null : k }, n) }, n)));
+  $("#look-d2").hidden = now !== "d2";
+  fill($("#look-d2"), D2_COLORS.map((c) => radio(c === s.d2_color, { "data-look": "d2", "data-d2": c, "data-scheme": "dark", title: c, "aria-label": c, onclick: () => saveSettings({ d2_color: c }, "the D2's color · " + c) })));
+  $("#look-note").textContent = LOOKS[now].note;
+  $("#tui-themes").hidden = now !== "tui";
+}
+
+// Only the desktop app can tell Dot anything, so only it has the setting. The one line
+// about him not being there is looked up when Settings opens.
+async function lookForDot() {
+  const here = await dot.here();
+  $("#dot-box").hidden = here === null;
+  $("#dot-none").hidden = here !== false;
+}
+
 // Settings: the theme, the account, reconnecting, animations, and where it all is.
 function renderSettings() {
   if (!S.kept) return;
   const k = S.kept.settings;
-  const themes = $("#set-themes");
-  const focused = document.activeElement && themes.contains(document.activeElement) ? document.activeElement.dataset.t : null;
-  themes.replaceChildren(themeCard(null), ...THEMES.map(themeCard));
-  if (focused) { const b = themes.querySelector(`[data-t="${focused}"]`); if (b) b.focus(); }
+  renderLooks();
+  renderThemePicker();
   const acc = $("#set-account");
   if (document.activeElement !== acc) acc.value = k.account;
   setSwitch($("#set-reconnect"), k.reconnect);
   setSwitch($("#set-motion"), k.motion);
+  setSwitch($("#set-dot"), k.tell_dot);
   const dl = $("#set-where");
   dl.textContent = "";
   const row = (a, b) => dl.append(el("dt", {}, a), el("dd", {}, b));
@@ -695,7 +935,7 @@ function renderSettings() {
     if (S.kept.dataDir) row("Wi-Fi key and paired boards", S.kept.dataDir);
     row("Bluetooth pairings, last board, Run history", "the app's own web storage");
     $("#set-shared").textContent = "The settings file is shared with the terminal program (rpc tui) and with Orbit: RPCortex Studio's settings in Orbit change it too, and a change made there reaches this window within a few seconds." +
-      (S.launchTheme ? ` Opened in Orbit's theme (${THEME_NAMES[S.launchTheme]}); choosing one here keeps that one instead.` : "");
+      (S.launchTheme && chosenLook(k, S.launchTheme) === "tui" ? ` Opened in Orbit's theme (${THEME_NAMES[S.launchTheme]}); choosing one here keeps that one instead.` : "");
   } else {
     row("Settings, Bluetooth pairings, last board, Run history", "this browser's own storage, for this page");
     $("#set-shared").textContent = "Nothing leaves this browser. RPC Studio for the desktop keeps its settings in a file it shares with Orbit and the terminal program.";
@@ -722,7 +962,7 @@ function doKey(k) {
     showPane(order[j]);
     const b = document.querySelector(`.tabs [data-pane="${order[j]}"]`);
     if (b) b.focus();
-  } else if (/^[1-8]$/.test(k)) showPane(order[+k - 1]);
+  } else if (/^[1-9]$/.test(k)) showPane(order[+k - 1]);
   else if (k === ",") showPane("settings");
   else if (k === "t") nextTheme();
   else if (k === "?") showKeys();
@@ -730,16 +970,18 @@ function doKey(k) {
 
 function showKeys() {
   ask({ title: "keys", ok: "Close",
-    body: "j / k: the next or previous pane\n1 to 8: Home, Connect, Terminal, Files, Run, Packages, Firmware, Device\n,: Settings\nt: the next theme\n?: this list\n\nArrow keys move along the rail when it has the focus. In a text field or the Terminal, keys are typed there instead." });
+    body: "j / k: the next or previous pane\n1 to 9: Home, Connect, Terminal, Files, Run, Packages, Firmware, Device, Image\n,: Settings\nt: the next theme\n?: this list\n\nArrow keys move along the rail when it has the focus. In a text field or the Terminal, keys are typed there instead." });
 }
 
 // --- files ------------------------------------------------------------------------
 
 async function loadDir(path) {
   const link = await needLink();
-  const ents = await link.ls(path);
+  const ents = sortEntries(await link.ls(path));
   S.cwd = path;
-  ents.sort((a, b) => (a.type === b.type ? a.name.localeCompare(b.name) : a.type === "d" ? -1 : 1));
+  S.sel = null;
+  closeMenu();
+  $("#path-input").value = path;
   const crumbs = $("#crumbs");
   crumbs.textContent = "";
   crumbs.append(el("button", { onclick: () => loadDir("/").catch(fail) }, "/"));
@@ -756,20 +998,258 @@ async function loadDir(path) {
     const full = joinPath(path, e.name);
     // The device refuses to move or remove these; no point offering it.
     const fixed = SYSTEM_DIRS.has(full);
-    const name = e.type === "d"
-      ? el("button", { class: "link name dir", onclick: () => loadDir(full).catch(fail) }, e.name)
-      : el("span", { class: "name" }, e.name);
-    rows.append(el("tr", {},
-      el("td", {}, name),
-      el("td", { class: "num" }, e.type === "d" ? "" : human(e.size)),
+    const dir = e.type === "d";
+    rows.append(el("tr", { tabindex: "0", "data-path": full, "data-type": e.type, "data-size": String(e.size), "aria-selected": "false" },
+      el("td", {}, el("span", { class: "name" + (dir ? " dir" : "") }, e.name)),
+      el("td", { class: "num" }, dir ? "" : human(e.size)),
       el("td", { class: "acts" },
-        e.type === "d" ? null : el("button", { onclick: () => downloadFile(full, e.size).catch(fail), title: "Download to this computer" }, "Download"),
+        dir ? null : el("button", { onclick: () => downloadFile(full, e.size).catch(fail), title: "Download to this computer" }, "Download"),
         " ",
         fixed ? null : el("button", { onclick: () => renameEntry(full).catch(fail) }, "Rename"),
         " ",
-        fixed ? null : el("button", { class: "danger", onclick: () => deleteEntry(full, e.type === "d").catch(fail) }, "Delete"))));
+        fixed ? null : el("button", { class: "danger", onclick: () => deleteEntry(full, dir).catch(fail) }, "Delete"))));
   }
   renderPrompt();
+}
+
+// The row a thing in the listing is: {type, path, size}, from its data.
+const entryOf = (tr) => (tr ? { type: tr.dataset.type, path: tr.dataset.path, size: parseInt(tr.dataset.size || "0", 10) } : null);
+
+function select(tr) {
+  for (const r of document.querySelectorAll("#file-rows tr.sel")) { r.classList.remove("sel"); r.setAttribute("aria-selected", "false"); }
+  S.sel = tr ? tr.dataset.path : null;
+  if (tr) { tr.classList.add("sel"); tr.setAttribute("aria-selected", "true"); }
+}
+
+// Double-click, Enter, or Open: a folder is entered; a text file opens in the editor;
+// anything else (too large, or not text) is offered as a download.
+async function openEntry(e) {
+  clearError("files");
+  if (openAction(e) === "enter") { await loadDir(e.path); return; }
+  await openFile(e.path);
+}
+
+async function openFile(path) {
+  if (!(await leaveEditor())) return;
+  const link = await needLink();
+  const name = path.split("/").pop();
+  const r = await openPath(link, path);
+  if (r.kind === "missing") throw new RpcError(`There is no file or folder at ${path}.`);
+  if (r.kind === "dir") { await loadDir(path); return; }
+  if (r.kind === "large" || r.kind === "binary") {
+    const why = r.kind === "large"
+      ? `${name} is ${human(r.size)}, more than the ${human(EDIT_MAX)} that opens here for editing.`
+      : `${name} does not look like text, so it is not opened for editing.`;
+    if (await ask({ title: `Download ${name}?`, body: why + " Download it to this computer instead?", ok: "Download" })) await downloadFile(path, r.size);
+    return;
+  }
+  showEditor(r);
+}
+
+// --- the editor under the listing ---------------------------------------------------------
+
+const dirty = () => !!(S.ed && $("#ed-text").value !== S.ed.text);
+
+function showEditor(r) {
+  S.ed = { path: r.path, text: r.text, opened: r };
+  $("#editor").hidden = false;
+  $("#ed-title").textContent = "editing " + r.path;
+  $("#ed-text").value = r.text;
+  edState();
+  $("#editor").scrollIntoView({ block: "nearest" });
+  $("#ed-text").focus();
+}
+
+function edState() {
+  const d = dirty();
+  const st = $("#ed-status");
+  st.textContent = d ? "Unsaved changes." : S.ed ? `${human(S.ed.opened.size)}, saved as it is.` : "";
+  st.classList.toggle("dirty", d);
+  $("#ed-save").disabled = !d;
+}
+
+// Opening another file or closing with unsaved changes asks first; true to go on.
+async function leaveEditor() {
+  if (!dirty()) return true;
+  return !!(await ask({ title: "Discard the changes?", body: `${S.ed.path} has changes that are not saved.`, ok: "Discard", danger: true }));
+}
+
+function closeEditor() {
+  S.ed = null;
+  $("#editor").hidden = true;
+  $("#ed-text").value = "";
+}
+
+async function saveEditor() {
+  if (!S.ed || !dirty()) return;
+  const link = await needLink();
+  const text = $("#ed-text").value;
+  if (await writeText(link, S.ed.path, text, S.ed.opened, ask)) {
+    const bytes = new TextEncoder().encode(text);
+    S.ed = { path: S.ed.path, text, opened: { ...S.ed.opened, bytes, size: bytes.length, text } };
+    edState();
+    toast(`Saved ${S.ed.path}.`);
+    if (S.cwd === parentPath(S.ed.path)) await loadDir(S.cwd);
+  }
+}
+
+// --- a typed path --------------------------------------------------------------------------
+
+async function goToPath(typed) {
+  clearError("files");
+  const link = await needLink();
+  const path = resolvePath(S.cwd, typed);
+  const r = await openPath(link, path);
+  if (r.kind === "missing") { $("#path-input").value = S.cwd; throw new RpcError(`There is no file or folder at ${path}.`); }
+  if (r.kind === "dir") { await loadDir(path); return; }
+  // A file: its folder is shown, and the file opened as a double-click would.
+  await loadDir(parentPath(path));
+  const row = [...document.querySelectorAll("#file-rows tr[data-path]")].find((x) => x.dataset.path === path);
+  if (row) { select(row); row.scrollIntoView({ block: "nearest" }); }
+  await openFile(path);
+}
+
+// --- the right-click menu ------------------------------------------------------------------
+
+let menuReturn = null;
+
+function closeMenu(refocus = false) {
+  const m = $("#ctx");
+  if (m.hidden) return;
+  m.hidden = true;
+  m.textContent = "";
+  if (refocus && menuReturn && menuReturn.isConnected) menuReturn.focus();
+  menuReturn = null;
+}
+
+const FILE_ACTIONS = {
+  open: (e) => openEntry(e),
+  edit: (e) => openFile(e.path),
+  download: (e) => downloadFile(e.path, e.size),
+  rename: (e) => renameEntry(e.path),
+  delete: (e) => deleteEntry(e.path, e.type === "d"),
+  "new-file": () => newFileHere(),
+  "new-folder": () => newFolderHere(),
+  upload: () => $("#upload-input").click(),
+  refresh: () => loadDir(S.cwd),
+};
+
+function openMenu(entry, x, y, from) {
+  const m = $("#ctx");
+  closeMenu();
+  menuReturn = from;
+  m.textContent = "";
+  for (const it of menuFor(entry)) {
+    if (it.sep) { m.append(el("li", { class: "sep", role: "separator" })); continue; }
+    m.append(el("li", { role: "none" }, el("button", {
+      role: "menuitem", tabindex: "-1", class: it.danger ? "danger" : "", disabled: it.disabled || null, title: it.why || null,
+      onclick: () => { closeMenu(); Promise.resolve(FILE_ACTIONS[it.id](entry)).catch(fail); },
+    }, it.label)));
+  }
+  m.hidden = false;
+  // Kept inside the window.
+  const w = m.offsetWidth, h = m.offsetHeight;
+  m.style.left = Math.max(4, Math.min(x, innerWidth - w - 4)) + "px";
+  m.style.top = Math.max(4, Math.min(y, innerHeight - h - 4)) + "px";
+  const first = m.querySelector("button:not(:disabled)");
+  if (first) first.focus();
+}
+
+function menuKeys(e) {
+  const m = $("#ctx");
+  if (m.hidden) return;
+  const items = [...m.querySelectorAll("button:not(:disabled)")];
+  const i = items.indexOf(document.activeElement);
+  if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeMenu(true); }
+  else if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+  else if (e.key === "Home") { e.preventDefault(); items[0].focus(); }
+  else if (e.key === "End") { e.preventDefault(); items[items.length - 1].focus(); }
+  else if (e.key === "Tab") { e.preventDefault(); closeMenu(true); }
+}
+
+// Wired once: the listing's clicks, keys and drops, by delegation, since the rows are redrawn.
+function wireFiles() {
+  const rows = $("#file-rows"), drop = $("#drop");
+  rows.addEventListener("click", (e) => { const tr = e.target.closest("tr[data-path]"); if (tr && !e.target.closest("button")) select(tr); });
+  rows.addEventListener("dblclick", (e) => {
+    const tr = e.target.closest("tr[data-path]");
+    if (tr && !e.target.closest("button")) openEntry(entryOf(tr)).catch(fail);
+  });
+  rows.addEventListener("keydown", (e) => {
+    const tr = e.target.closest("tr[data-path]");
+    if (!tr || e.target !== tr) return;
+    const all = [...rows.querySelectorAll("tr[data-path]")];
+    const i = all.indexOf(tr);
+    const ent = entryOf(tr);
+    if (e.key === "Enter") { e.preventDefault(); openEntry(ent).catch(fail); }
+    else if (e.key === "ArrowDown" && all[i + 1]) { e.preventDefault(); all[i + 1].focus(); select(all[i + 1]); }
+    else if (e.key === "ArrowUp" && all[i - 1]) { e.preventDefault(); all[i - 1].focus(); select(all[i - 1]); }
+    else if (e.key === "F2" && !menuFor(ent).find((m) => m.id === "rename").disabled) { e.preventDefault(); renameEntry(ent.path).catch(fail); }
+    else if (e.key === "Delete" && !menuFor(ent).find((m) => m.id === "delete").disabled) { e.preventDefault(); deleteEntry(ent.path, ent.type === "d").catch(fail); }
+    else if (e.key === "ContextMenu" || (e.key === "F10" && e.shiftKey)) {
+      e.preventDefault();
+      const r = tr.getBoundingClientRect();
+      select(tr);
+      openMenu(ent, r.left + 24, r.bottom, tr);
+    }
+  });
+  rows.addEventListener("focusin", (e) => { const tr = e.target.closest("tr[data-path]"); if (tr && e.target === tr) select(tr); });
+  drop.addEventListener("contextmenu", (e) => {
+    if (S.mode !== "link") return;
+    e.preventDefault();
+    const tr = e.target.closest("tr[data-path]");
+    if (tr) select(tr);
+    openMenu(entryOf(tr), e.clientX, e.clientY, tr || $("#path-input"));
+  });
+  // The menu closes on any press outside it, on scrolling, and on leaving the pane.
+  document.addEventListener("pointerdown", (e) => { if (!e.target.closest("#ctx")) closeMenu(); }, true);
+  document.addEventListener("keydown", menuKeys, true);
+  addEventListener("resize", () => closeMenu());
+  addEventListener("blur", () => closeMenu());
+  document.addEventListener("scroll", () => closeMenu(), true);
+
+  // Drops: files on the listing go into this folder; on a folder's row, into that folder.
+  const target = (e) => e.target.closest("tr[data-type='d']");
+  drop.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    drop.classList.add("over");
+    for (const r of rows.querySelectorAll("tr.drop-target")) r.classList.remove("drop-target");
+    const t = target(e);
+    if (t) t.classList.add("drop-target");
+  });
+  drop.addEventListener("dragleave", (e) => {
+    if (drop.contains(e.relatedTarget)) return;
+    drop.classList.remove("over");
+    for (const r of rows.querySelectorAll("tr.drop-target")) r.classList.remove("drop-target");
+  });
+  drop.addEventListener("drop", (e) => {
+    e.preventDefault();
+    drop.classList.remove("over");
+    const t = target(e);
+    for (const r of rows.querySelectorAll("tr.drop-target")) r.classList.remove("drop-target");
+    const items = [...(e.dataTransfer.items || [])];
+    const folders = items.filter((i) => i.webkitGetAsEntry && i.webkitGetAsEntry() && i.webkitGetAsEntry().isDirectory).length;
+    if (folders) toast("Folders are not uploaded from here; drop the files inside them, or use rpc put -r.");
+    const files = [...e.dataTransfer.files].filter((f) => f.size > 0 || f.type);
+    if (files.length) uploadFiles(files, t ? t.dataset.path : S.cwd).catch(fail);
+  });
+
+  $("#pathbar").addEventListener("submit", (e) => { e.preventDefault(); goToPath($("#path-input").value).catch(fail); });
+  $("#btn-newfile").addEventListener("click", () => newFileHere().catch(fail));
+  $("#ed-text").addEventListener("input", edState);
+  $("#ed-text").addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); saveEditor().catch(fail); } });
+  $("#ed-save").addEventListener("click", () => saveEditor().catch(fail));
+  $("#ed-close").addEventListener("click", async () => { if (await leaveEditor()) closeEditor(); });
+  // Ctrl+L: the path bar, as in a file manager.
+  document.addEventListener("keydown", (e) => {
+    if (S.pane === "files" && (e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "l" && !document.querySelector("dialog[open]")) {
+      e.preventDefault();
+      $("#path-input").focus();
+      $("#path-input").select();
+    }
+  });
+  addEventListener("beforeunload", (e) => { if (dirty()) { e.preventDefault(); e.returnValue = ""; } });
 }
 
 function transferRow(label, list = "#transfers") {
@@ -790,25 +1270,18 @@ function transferRow(label, list = "#transfers") {
       state.textContent = text;
       state.className = "state" + (bad ? " bad" : "");
       cancel.remove();
-      setTimeout(() => li.remove(), bad ? 15000 : 4000);
+      setTimeout(() => li.remove(), bad ? STAY.rowBad : STAY.rowDone);
     },
   };
 }
 
-async function uploadFiles(files) {
+// Send files into `dir` (the folder shown, or the folder they were dropped on). A name
+// that is there already is asked about, each one, before it is replaced.
+async function uploadFiles(files, dir = S.cwd) {
   const link = await needLink();
-  const dir = S.cwd;
-  for (const f of files) {
-    const t = transferRow(`${f.name} to ${dir}`);
-    try {
-      const data = new Uint8Array(await f.arrayBuffer());
-      await link.put(data, joinPath(dir, f.name), { progress: t.progress, signal: t.signal });
-      t.finish("sent, SHA-256 checked");
-    } catch (e) {
-      t.finish(t.signal.aborted ? "cancelled" : explain(e), true);
-    }
-  }
-  if (S.pane === "files" && S.cwd === dir) await loadDir(dir);
+  const list = files.map((f) => ({ name: f.name, bytes: async () => new Uint8Array(await f.arrayBuffer()) }));
+  await uploadInto(link, dir, list, { confirm: ask, track: (name) => transferRow(`${name} to ${dir}`) });
+  if (S.pane === "files") await loadDir(S.cwd);
 }
 
 async function downloadFile(path, size) {
@@ -828,27 +1301,21 @@ async function downloadFile(path, size) {
   }
 }
 
-// A file command in /os or /etc runs with sudo, as a PUT there does: the device
-// asks for it, and the password given once answers both.
-const isSystem = (p) => p === "/os" || p === "/etc" || p.startsWith("/os/") || p.startsWith("/etc/");
-
-async function runChecked(line, ...paths) {
-  const link = await needLink();
-  if (paths.some(isSystem)) line = link.sudoLine(line);
-  const r = await link.exec(line);
-  if (r.rc !== 0) throw new RpcError(r.text.trim() || `${line} failed`);
-  return r;
-}
-
 async function deleteEntry(path, isDir) {
   if (path.includes("*")) throw new RpcError("rm on the device treats * as a wildcard, so this page will not remove a name that has one. Use the Terminal.");
+  const open = S.ed && (S.ed.path === path || S.ed.path.startsWith(path + "/"));
   const yes = await ask({
     title: `Delete ${path.split("/").pop()}?`,
-    body: isDir ? `${path} and everything in it will be removed from the device.` : `${path} will be removed from the device.`,
+    body: (isDir ? `${path} and everything in it will be removed from the device.` : `${path} will be removed from the device.`)
+      + (open && dirty() ? " It is open in the editor with changes that are not saved." : ""),
     ok: "Delete", danger: true,
   });
   if (!yes) return;
-  await runChecked(`rm ${isDir ? "-r " : ""}${quote(path)}`, path);
+  const link = await needLink();
+  const line = `rm ${isDir ? "-r " : ""}${quote(path)}`;
+  const r = await link.exec(isSystemPath(path) ? link.sudoLine(line) : line);
+  if (r.rc !== 0) throw new RpcError(r.text.trim() || `${line} failed`);
+  if (open) closeEditor();
   await loadDir(S.cwd);
 }
 
@@ -856,17 +1323,32 @@ async function renameEntry(path) {
   const old = path.split("/").pop();
   const name = await ask({ title: `Rename ${old}`, input: old, ok: "Rename" });
   if (!name || name === old) return;
-  if (name.includes("/")) throw new RpcError("A name cannot contain /.");
-  await runChecked(`mv ${quote(path)} ${quote(joinPath(parentPath(path), name))}`, path);
+  const link = await needLink();
+  if (!(await moveEntry(link, path, name, ask))) return;
+  if (S.ed && S.ed.path === path) { S.ed.path = joinPath(parentPath(path), name); $("#ed-title").textContent = "editing " + S.ed.path; }
   await loadDir(S.cwd);
 }
 
-async function newFolder() {
+async function newFolderHere() {
   const name = await ask({ title: "New folder", body: `In ${S.cwd}`, input: "", ok: "Create" });
   if (!name) return;
-  if (name.includes("/")) throw new RpcError("A name cannot contain /.");
-  await runChecked("mkdir " + quote(joinPath(S.cwd, name)), joinPath(S.cwd, name));
+  const bad = checkName(name);
+  if (bad) throw new RpcError(bad);
+  await makeFolder(await needLink(), joinPath(S.cwd, name));
   await loadDir(S.cwd);
+}
+
+// A new, empty file, opened in the editor straight away.
+async function newFileHere() {
+  const name = await ask({ title: "New file", body: `In ${S.cwd}`, input: "", ok: "Create" });
+  if (!name) return;
+  const bad = checkName(name);
+  if (bad) throw new RpcError(bad);
+  const link = await needLink();
+  const path = joinPath(S.cwd, name);
+  await newFile(link, path);
+  await loadDir(S.cwd);
+  await openFile(path);
 }
 
 // --- run --------------------------------------------------------------------------
@@ -929,6 +1411,7 @@ function renderFacts() {
   if (S.remote === "wifi") dl.append(el("dt", {}, "Connection"), el("dd", {}, `Wi-Fi, SSH to ${S.line.board.host}, host key pinned`));
   renderPrompt();
   renderPair();
+  if (S.comp) S.comp.render().catch((e) => showError("device", e));
   renderWifiPair().catch(() => {});
 }
 
@@ -1186,7 +1669,9 @@ async function findBoards() {
   say("looking for boards on this network");
   const t0 = Date.now();
   try {
-    S.found = await scanBoards();
+    const scanned = await scanBoards();
+    // Boards added by their address stay in the list when the scan does not see them.
+    S.found = [...scanned, ...S.found.filter((x) => x.manual && !scanned.some((f) => f.host === x.host && f.port === x.port))];
   } catch (e) {
     st.textContent = explain(e);
     st.classList.remove("busy");
@@ -1196,17 +1681,19 @@ async function findBoards() {
   st.classList.remove("busy");
   btn.disabled = false;
   btn.textContent = "Look again";
-  const n = S.found.filter((f) => !f.busy).length;
+  const n = S.found.filter((f) => !f.busy && !f.manual).length;
   st.textContent = `${n === 0 ? "No board" : n === 1 ? "One board" : n + " boards"} found in ${((Date.now() - t0) / 1000).toFixed(1)} s.`;
   say(st.textContent.toLowerCase(), n ? "ok" : "");
   renderFound();
   // A paired board found at a new address: its pairing follows it.
   for (const f of S.found) for (const p of f.paired || []) {
-    if (p.host !== f.host) { await wifiRemember({ ...p, host: f.host, port: f.port }); toast(`${p.name} is at ${f.host} now; its pairing follows it.`); }
+    if (p.host !== f.host && followsScan(p)) { await wifiRemember({ ...p, host: f.host, port: f.port }); toast(`${p.name} is at ${f.host} now; its pairing follows it.`); }
   }
   renderWifi();
   list.focus && list.querySelector("button") && list.querySelector("button").focus();
 }
+
+const shown = (f) => (f.port && f.port !== 22 ? `${f.host}:${f.port}` : f.host);
 
 function renderFound() {
   const list = $("#scan-list");
@@ -1217,7 +1704,7 @@ function renderFound() {
   }
   for (const f of S.found) {
     if (f.busy) {
-      list.append(el("li", {}, el("span", { class: "ip" }, f.host),
+      list.append(el("li", {}, el("span", { class: "ip" }, shown(f)),
         el("span", { class: "what" }, "took the connection and closed it at once: a board with both its SSH sessions in use does that. Look again in a moment."), el("span")));
       continue;
     }
@@ -1232,8 +1719,41 @@ function renderFound() {
     go.append(el("button", { class: paired.length ? "" : "primary", disabled: !f.fingerprint,
       title: f.fingerprint ? "" : "Its host key was not seen: look again", onclick: () => pairFound(f).catch(fail) },
       paired.length ? "Pair another account" : "Pair"));
-    list.append(el("li", {}, el("span", { class: "ip" }, f.host), what, go));
+    list.append(el("li", {}, el("span", { class: "ip" }, shown(f)), what, go));
   }
+}
+
+// "Add by address": a board a scan does not reach (another network, a tailnet). It is
+// looked at the way a scanned one is, and handed to the same pairing; a board already
+// paired is offered its Connect button instead.
+async function addByAddress(e) {
+  e.preventDefault();
+  const btn = $("#btn-addr"), err = $("#addr-error"), st = $("#addr-status");
+  err.hidden = true;
+  let f;
+  btn.disabled = true;
+  st.classList.add("busy");
+  try {
+    const t = parseAddress($("#addr-host").value, $("#addr-port").value);
+    st.textContent = `Looking at ${t.host}:${t.port}...`;
+    say(`looking at ${t.host}:${t.port}`);
+    f = await probeAddress($("#addr-host").value, $("#addr-port").value);
+  } catch (e2) {
+    err.textContent = explain(e2);
+    err.hidden = false;
+    st.textContent = "";
+    return;
+  } finally {
+    btn.disabled = false;
+    st.classList.remove("busy");
+  }
+  f = { ...f, manual: true };
+  S.found = [f, ...S.found.filter((x) => !(x.host === f.host && x.port === f.port))];
+  renderFound();
+  const paired = f.paired || [];
+  st.textContent = `${shown(f)} is an RPCortex board.` + (paired.length ? ` This computer is paired with it as ${paired.map((p) => p.user).join(", ")}.` : "");
+  say(st.textContent.toLowerCase(), "ok");
+  if (!paired.length) await pairFound(f).catch(fail);
 }
 
 // Pair a board found on the network: show its host key for the person to check
@@ -1242,7 +1762,7 @@ function renderFound() {
 function pairFound(f) {
   const d = $("#netpair"), form = $("#np-form"), user = $("#np-user"), pass = $("#np-pass");
   const err = $("#np-error"), st = $("#np-status"), ok = $("#np-ok");
-  $("#np-host").textContent = f.host;
+  $("#np-host").textContent = shown(f);
   $("#np-fp").textContent = f.fingerprint;
   err.hidden = true;
   st.textContent = "";
@@ -1314,6 +1834,7 @@ async function reconnectAtStart() {
 // --- start ------------------------------------------------------------------------
 
 async function start() {
+  drawIcons();
   if (DEMO) {
     const { demoSerial, demoBluetooth } = await import("./demo.js");
     S.serial = demoSerial();
@@ -1340,9 +1861,17 @@ async function start() {
   S.store = settingsStore({ core: tauriPresent() ? window.__TAURI__.core : null });
   try { S.kept = await S.store.load(); } catch (e) { S.kept = await settingsStore({ core: null }).load(); S.store = settingsStore({ core: null }); }
   S.launchTheme = S.kept.launchTheme;
+  mark("settings read");
   applyLook();
   S.watch = watchSettings(S.store, S.kept, settingsChanged);
   $("#btn-theme").addEventListener("click", () => nextTheme());
+  $("#set-theme").addEventListener("change", (e) => chooseTheme(e.target.value));
+  $("#th-dup").addEventListener("click", () => duplicateChosen().catch(fail));
+  $("#th-edit").addEventListener("click", () => {
+    const name = $("#set-theme").value.slice(2);
+    editTheme({ name, theme: S.kept.settings.custom_themes[name] }, name).catch(fail);
+  });
+  $("#th-del").addEventListener("click", () => deleteChosen().catch(fail));
   const mq = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
   if (mq && mq.addEventListener) mq.addEventListener("change", applyLook);
   const acc = $("#set-account");
@@ -1353,17 +1882,28 @@ async function start() {
   };
   acc.addEventListener("change", saveAccount);
   acc.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); saveAccount(); } });
+  // The arrow keys move between choices, as in any group of radio buttons.
+  for (const g of ["#looks", "#look-scheme", "#look-d2"]) $(g).addEventListener("keydown", (e) => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const all = [...$(g).children];
+    const next = all[(all.indexOf(document.activeElement) + step + all.length) % all.length];
+    next.focus(); next.click();
+  });
   $("#set-reconnect").addEventListener("click", () => { const v = !S.kept.settings.reconnect; saveSettings({ reconnect: v }, "reconnect to the last board · " + (v ? "on" : "off")); });
   $("#set-motion").addEventListener("click", () => { const v = !S.kept.settings.motion; saveSettings({ motion: v }, "animations · " + (v ? "on" : "off")); });
+  $("#set-dot").addEventListener("click", () => { const v = !S.kept.settings.tell_dot; saveSettings({ tell_dot: v }, "tell Dot about my devices · " + (v ? "on" : "off")); });
   $("#set-keys").addEventListener("click", showKeys);
   document.addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing || typingInto(e.target)) return;
-    if (!/^[jkt,?1-8]$/.test(e.key)) return;
+    if (!/^[jkt,?1-9]$/.test(e.key)) return;
     e.preventDefault();
     doKey(e.key);
   });
   for (const b of document.querySelectorAll("#keys [data-key]")) b.addEventListener("click", () => doKey(b.dataset.key));
   $("#btn-scan").addEventListener("click", () => findBoards().catch(fail));
+  $("#addr-form").addEventListener("submit", (e) => addByAddress(e).catch(fail));
 
   // What the Firmware and Packages panes borrow from the page.
   const ctx = {
@@ -1377,11 +1917,25 @@ async function start() {
     waitForDevice,
     console: consoleFor,
     bootsel: bootselNow,
+    showPane,
+    // For the install box: what is plugged in, and the BOOTSEL drives the desktop app can see.
+    ports: async () => (await S.serial.getPorts()).map((p) => {
+      const i = p.getInfo ? p.getInfo() : {};
+      return { vid: i.usbVendorId, pid: i.usbProductId };
+    }),
+    drives: async () => (tauriPresent() ? window.__TAURI__.core.invoke("bootsel_drives") : []),
   };
   S.fw = firmwarePane(ctx);
   S.pk = packagesPane(ctx);
+  S.img = imagePane(Object.assign({}, ctx, {
+    saveFileWait,
+    desktop: tauriPresent,
+    invoke: () => (tauriPresent() ? window.__TAURI__.core.invoke : null),
+    writeImage: (u, ol) => S.fw.writeImage(u, ol),
+  }));
+  S.comp = companionPane(Object.assign({}, ctx, { saveFileWait }));
   S.home = homePane(Object.assign({}, ctx, {
-    showPane, runInTerminal, changeAccount,
+    showPane, runInTerminal, changeAccount, sawPackages: dot.packages,
     toastError: (e) => toast(explain(e), true),
   }));
 
@@ -1410,21 +1964,10 @@ async function start() {
 
   $("#btn-up").addEventListener("click", () => loadDir(parentPath(S.cwd)).catch(fail));
   $("#btn-refresh").addEventListener("click", () => loadDir(S.cwd).catch(fail));
-  $("#btn-mkdir").addEventListener("click", () => newFolder().catch(fail));
+  $("#btn-mkdir").addEventListener("click", () => newFolderHere().catch(fail));
   $("#btn-upload").addEventListener("click", () => $("#upload-input").click());
   $("#upload-input").addEventListener("change", (e) => { const f = [...e.target.files]; e.target.value = ""; uploadFiles(f).catch(fail); });
-  const drop = $("#drop");
-  drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
-  drop.addEventListener("dragleave", () => drop.classList.remove("over"));
-  drop.addEventListener("drop", (e) => {
-    e.preventDefault();
-    drop.classList.remove("over");
-    const items = [...(e.dataTransfer.items || [])];
-    const folders = items.filter((i) => i.webkitGetAsEntry && i.webkitGetAsEntry() && i.webkitGetAsEntry().isDirectory).length;
-    if (folders) toast("Folders are not uploaded from here; drop the files inside them, or use rpc put -r.");
-    const files = [...e.dataTransfer.files].filter((f) => f.size > 0 || f.type);
-    if (files.length) uploadFiles(files).catch(fail);
-  });
+  wireFiles();
 
   $("#run-form").addEventListener("submit", (e) => { e.preventDefault(); runCommand($("#run-input").value); });
   $("#run-stop").addEventListener("click", () => { if (S.runAbort) S.runAbort.abort(); });
@@ -1449,9 +1992,12 @@ async function start() {
   const term = await createTerminal($("#term"), (bytes) => { if (S.line && S.mode !== "link" && S.mode !== "switching") (S.tb ? S.tb.key(bytes) : S.line.write(bytes)).catch(fail); });
   if (term.kind === "plain") $("#term-note").textContent = `A plain terminal is in use: xterm.js could not be loaded (${term.reason}).`;
   S.term = term;
+  mark("terminal ready");
   if (pending.length) { for (const b of pending) term.write(b); pending.length = 0; }
   await showPane(S.pane);          // Home, drawn with or without a board
+  mark("home drawn");
   await reconnectAtStart();
+  mark("start finished");
 }
 
 start().catch(fail);

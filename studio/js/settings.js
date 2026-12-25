@@ -1,19 +1,24 @@
 // Studio's settings: the theme, the account to log in as, reconnecting to the last
-// board at start, and animations.
+// board at start, animations, and telling Dot on the desktop about devices (dot.js).
 //
 // In the desktop app they are kept in the file Studio shares with its terminal
 // program and with Orbit (rpc-tui/config.json in the system's settings folder;
 // desktop/src-tauri/src/config.rs), so a change made in Orbit's settings for RPCortex
 // Studio reaches a running app: the page asks for them every few seconds and applies
 // them when the file has changed. In a browser they are kept in this browser's own
-// storage. Either way the page sees the same four values.
+// storage. Either way the page sees the same values.
 //
 // No password is ever kept: `account` is a name.
 
-export const THEMES = ["tui", "phosphor", "amber", "ember", "frost", "lilac", "mono", "ocean", "paper"];
+import { BUILTIN, customFrom, checkCustomThemes } from "./themes.js";
+import { LOOKS, D2_COLORS } from "./looks.js";
+
+const oneOf = (o, k) => typeof k === "string" && Object.prototype.hasOwnProperty.call(o, k);
+
+export const THEMES = BUILTIN;
 export const THEME_NAMES = { tui: "dusk", phosphor: "phosphor", amber: "amber", ember: "ember", frost: "frost",
   lilac: "lilac", mono: "mono", ocean: "ocean", paper: "paper" };
-export const DEFAULTS = Object.freeze({ theme: null, account: "", reconnect: true, motion: true });
+export const DEFAULTS = Object.freeze({ theme: null, account: "", reconnect: true, motion: true, tell_dot: true, custom_theme: null, custom_themes: Object.freeze({}), look: null, scheme: null, d2_color: "red" });
 
 const LOCAL_KEY = "rpc-studio-settings";
 const OLD_THEME_KEY = "rpc-web-theme";       // the theme switch before Settings
@@ -24,14 +29,22 @@ export function validAccount(a) {
   return typeof a === "string" && (a === "" || (a.length <= 24 && a !== "." && a !== ".." && /^[\x21-\x7e]+$/.test(a) && !/[/\\]/.test(a)));
 }
 
-/** The four values out of whatever was stored, each one checked, with defaults. */
+/** The values out of whatever was stored, each one checked, with defaults. */
 export function normalize(raw) {
   const r = raw && typeof raw === "object" ? raw : {};
+  const custom = customFrom(r.custom_themes);
   return {
     theme: THEMES.includes(r.theme) ? r.theme : null,
     account: validAccount(r.account) ? r.account : "",
     reconnect: typeof r.reconnect === "boolean" ? r.reconnect : true,
     motion: typeof r.motion === "boolean" ? r.motion : true,
+    tell_dot: typeof r.tell_dot === "boolean" ? r.tell_dot : true,
+    // A custom theme chosen has to be there; custom themes are described in themes.js.
+    custom_theme: typeof r.custom_theme === "string" && Object.prototype.hasOwnProperty.call(custom, r.custom_theme) ? r.custom_theme : null,
+    custom_themes: custom,
+    look: oneOf(LOOKS, r.look) ? r.look : null,
+    scheme: r.scheme === "dark" || r.scheme === "light" ? r.scheme : null,
+    d2_color: D2_COLORS.includes(r.d2_color) ? r.d2_color : "red",
   };
 }
 
@@ -40,7 +53,13 @@ export function checkPatch(patch) {
   for (const [k, v] of Object.entries(patch)) {
     const ok = k === "theme" ? (v === null || THEMES.includes(v))
       : k === "account" ? validAccount(v)
-      : (k === "reconnect" || k === "motion") ? typeof v === "boolean" : false;
+      : (k === "reconnect" || k === "motion" || k === "tell_dot") ? typeof v === "boolean"
+      : k === "custom_theme" ? (v === null || typeof v === "string")
+      : k === "look" ? v === null || oneOf(LOOKS, v)
+      : k === "scheme" ? (v === null || v === "dark" || v === "light")
+      : k === "d2_color" ? D2_COLORS.includes(v)
+      : k === "custom_themes" ? !!safe(() => checkCustomThemes(v), false)
+      : false;
     if (!ok) throw new Error(`${k}: that is not a value it can have`);
   }
   return patch;

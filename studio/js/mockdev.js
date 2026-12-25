@@ -7,6 +7,7 @@
 // pkg install <name> then send FETCH frames at the prompt or in an EXEC.
 
 import { versionCmp } from "./version.js";
+import { MockTrust } from "./mocktrust.js";
 
 const enc = new TextEncoder();
 const dec = new TextDecoder();
@@ -99,10 +100,30 @@ function b64(bytes) {
   return btoa(s);
 }
 
+// A Pico 2 W's standard image as `features` prints it, in its format; the figures are
+// illustrative, for the demo and the tests, not a measurement.
+export const FEATURES_TABLE = "  Image \x1b[36mstandard\x1b[0m (pico2_w). Each feature's cost:\n" +
+  "  Firmware 1455 KB of a 1536 KB slot (81 KB free); files 1792 KB.\n" +
+  "                      flash    RAM\n" +
+  [["wifi", "in", "531 KB", "78 KB", "Wi-Fi"], ["bluetooth", "in", "151 KB", "19 KB", "Bluetooth"],
+    ["blelink", "in", "16 KB", "2 KB", "Studio over Bluetooth"], ["btclassic", "in", "50 KB", "5 KB", "Bluetooth Classic"],
+    ["btaudio", "in", "38 KB", "-", "Bluetooth audio"], ["ssh", "in", "64 KB", "9 KB", "SSH"],
+    ["tunnel", "in", "5 KB", "-", "Package networking"], ["sd", "in", "21 KB", "-", "microSD"],
+    ["peripherals", "in", "30 KB", "-", "Add-on drivers"], ["tabs", "in", "19 KB", "2 KB", "Tabs"],
+    ["drivers", "out", "8 KB", "-", "Drivers (too big here)"], ["devpkgs", "out", "-", "-", "Development packages"],
+    ["top", "in", "13 KB", "9 KB", "top (system) (module)"], ["fetch", "in", "9 KB", "6 KB", "fetch (system) (module)"],
+    ["settings", "out", "11 KB", "8 KB", "settings (system) (module)"]]
+    .map(([n, s, f, r, t]) => `  ${n.padEnd(12)} \x1b[${s === "in" ? 32 : 90}m${s.padEnd(4)}\x1b[0m ${f.padStart(7)} ${r.padStart(6)}  ${t}\n`).join("") +
+  "  \x1b[90mMeasured at build 1118 (0d1c2b3a); a figure includes what needs it.\x1b[0m\n";
+
 export class MockDevice {
   constructor({ link = true, login = false, crlf = true, noise = 0, board = "pico2_w", user = "root",
                 proto = 2, os = "v2.01-beta", build = "554", network = true, manifest = null,
-                capacity = 16 << 20, updateDelay = 30, fromFileYes = true, netless = false, ble = false } = {}) {
+                capacity = 16 << 20, updateDelay = 30, fromFileYes = true, netless = false, ble = false,
+                clock = null } = {}) {
+    // HELLO time= (Unix seconds), as firmware that reports its clock sends; null: it does not.
+    this.clock = clock;
+    this.clockSets = [];            // every `date set` it was given
     // The Bluetooth link (protocol 4): HELLO says ble=1, BTPAIR issues credentials.
     this.ble = ble;
     this.bleCreds = [];
@@ -112,6 +133,12 @@ export class MockDevice {
     // What HELLO and `update` say this firmware is.
     this.os = os;
     this.build = String(build);
+    // What `ver` lists as the image's features (a string, as the firmware prints it);
+    // null is firmware from before the Features line.
+    this.features = "wifi bluetooth ssh tunnel sd peripherals tabs";
+    // What `features` prints (featurescmd.cpp), or null for firmware without it.
+    this.featuresTable = FEATURES_TABLE;
+    this.featureCancels = 0;
     // The update: `manifest` is latest.json as the device would fetch it;
     // `network` is whether Wi-Fi is up (a board without a radio never has it).
     this.radio = BOARD_RADIO[board] !== false;
@@ -148,6 +175,8 @@ export class MockDevice {
     this.toHost = new ByteQueue();
     this.fromHost = new ByteQueue();
     this.inLink = false;
+    this.deviceSerial = "a1b2c3d4e5f60718";     // protocol 5
+    this.trust = new MockTrust(this);
     this.requests = [];
     this.loginTyped = [];
     this.byes = 0;
@@ -448,6 +477,14 @@ export class MockDevice {
     switch (a[0]) {
       case "echo": this.out(a.slice(1).join(" ") + "\n"); return 0;
       case "whoami": this.out(this.user + "\n"); return 0;
+      case "date":
+        if (a[1] === "set" && a.length >= 4) {
+          this.clock = Math.floor(Date.parse(`${a[2]}T${a[3]}Z`) / 1000);
+          this.clockSets.push(`${a[2]} ${a[3]}`);
+          this.ok("Clock set.");
+          return 0;
+        }
+        this.out("2026-01-01  00:00:00\n"); return 0;
       case "logout": case "exit": this.ok(`Goodbye, ${this.user}.`); this.user = null; this.cwd = "/"; return 0;
       case "fail": this.err("it failed"); return 0;
       case "cd": { const p = r(a[1] || "/"); if (!dirs.has(p)) { this.err(`No such directory: ${p}`); return 1; } this.cwd = p; return 0; }
@@ -494,6 +531,22 @@ export class MockDevice {
         return 0;
       }
       case "update": return this.update(a);
+      case "features": {
+        // featurescmd.cpp's table; null: firmware from before the command.
+        if (this.featuresTable === null) { this.err("'features' is not a command or executable file."); return 1; }
+        if (a[1] === "cancel") {
+          if (!this.elevated) { this.err("'features cancel' needs sudo."); return 1; }
+          this.featureCancels++;
+          this.ok("Nothing will change at the next restart.");
+          return 0;
+        }
+        this.out(this.featuresTable);
+        return 0;
+      }
+      case "ver":
+        this.out(`RPCortex ${this.os}  (Vela II)\nCommit: 0000000  (dev)  [C++ native]\nGCC 13.2.1   Platform: ${this.board} (arm)\n`);
+        if (this.features !== null) this.out(`Features: ${this.features}\n`);
+        return 0;
       case "_pkgs":
         this.out("PKGS_BEGIN\n" + `OS:${this.os}:${this.board}\n`);
         for (const k of Object.keys(this.installed).sort()) this.out(`PKG:${k}:${this.installed[k]}\n`);
@@ -651,7 +704,7 @@ export class MockDevice {
         const sp = data.length > at + 8 ? v.getUint32(at, true) : 0, entry = data.length > at + 8 ? v.getUint32(at + 4, true) : 0;
         let text = "";
         for (let i = 0; i < data.length; i += 0x8000) text += String.fromCharCode.apply(null, data.subarray(i, i + 0x8000));
-        const ver = /v2\.\d+(?:\.\d+)?(?:-[a-z0-9]+)?/.exec(text);
+        const ver = /v2\.\d+(?:\.\d+)?(?:-[a-z0-9]+(?:\.[0-9]+)*)?/.exec(text);
         if (sp >= 0x20000000 && sp < 0x20090000 && entry >= 0x10000000 && entry < 0x10200000 && ver) {
           head = ["RPCIMG", this.board, ver[0], (/^v\d+\.\d+\.(\d+)/.exec(ver[0]) || [0, "0"])[1]];
         }
@@ -816,7 +869,8 @@ export class MockDevice {
   hello() {
     const cwd = this.cwd.replace(/%/g, "%25").replace(/ /g, "%20");
     const bridge = (this.proto >= 3 ? ` bridge=${this.netless ? 1 : 0}` : "") + (this.proto >= 4 ? ` ble=${this.ble ? 1 : 0}` : "");
-    this.frame(`HELLO proto=${this.proto} os=${this.os} build=${this.build} board=${this.board} arch=${/^pico(_w)?$/.test(this.board) ? "armv6m" : "armv8m"} user=${this.user} cwd=${cwd} chunk=768 exec_max=32768${bridge}`);
+    const five = this.proto >= 5 && /^(pico2|phylax_d2)$/.test(this.board) ? ` id=${this.deviceSerial} restore=1${this.board === "phylax_d2" ? " trust=1" : ""}` : "";       // as os/shell/link.cpp's hello
+    this.frame(`HELLO proto=${this.proto} os=${this.os} build=${this.build} board=${this.board} arch=${/^pico(_w)?$/.test(this.board) ? "armv6m" : /^esp32/.test(this.board) ? "xtensa" : "armv8m"} user=${this.user} cwd=${cwd} chunk=768 exec_max=32768${bridge}${five}${this.clock === null ? "" : ` time=${Math.floor(this.clock)}`}`);
   }
 
   async link() {
@@ -845,10 +899,15 @@ export class MockDevice {
         else { if (rest === "on" || rest === "off") this.bridgeOffered = rest === "on"; this.frame(`OK bridge=${this.bridgeOffered ? "on" : "off"} chunk=768`); }
       }
       else if (verb === "BTPAIR" && this.proto >= 4) this.lBtpair(rest);
+      else if (["RESTORE", "TRUST", "RADIO"].includes(verb) && this.proto >= 5) {
+        this.frame(await this.trust.request(verb, rest));
+        if (rest === "commit" && this.trust.applied) await this.restart();
+      }
       else if (verb === "BYE") { this.byes++; this.frame("OK"); break; }
       else this.frame("ERR badreq unknown verb " + verb);
     }
     this.inLink = false;
+    this.trust.linkDown();
     this.frame("BYE");          // the firmware says so however link mode ends
     // A grace AUTH started ends with link mode (link.cpp), so sudo typed at
     // the prompt afterwards asks again.
@@ -906,6 +965,7 @@ export class MockDevice {
     const m = /^(\d+) ([0-9a-fA-F]{64}) (.+)$/.exec(rest);
     if (!m) return this.frame("ERR badreq PUT <size> <sha256> <path>");
     const size = Number(m[1]); const p = resolve(this.cwd, m[3]);
+    if (this.isPrivate(p)) return this.frame(`ERR perm ${p} is protected for this account`);
     if (this.needsSudo(p) && !this.grace) return this.frame(`ERR sudo ${p} is part of the system: send AUTH first`);
     if (this.dirs.has(p)) return this.frame(`ERR nofile ${p} is a directory`);
     if (!this.dirs.has(dirname(p))) return this.frame(`ERR io could not open ${p} for writing`);
@@ -931,8 +991,15 @@ export class MockDevice {
     this.frame("OK sha=" + hex);
   }
 
+  // What a Phylax D2 gives to nobody, sudo or not (os/core/protect.cpp, protect_private).
+  isPrivate(p) {
+    const w = p.toLowerCase().split("/");
+    return this.proto >= 5 && (p.toLowerCase() === "/os/trust.cfg" || (this.board === "phylax_d2" && w.includes("messages")));
+  }
+
   async lGet(rest) {
     const p = resolve(this.cwd, rest);
+    if (this.isPrivate(p)) return this.frame(`ERR perm ${p} is protected for this account`);
     if (this.readNeedsSudo(p)) return this.frame(`ERR sudo ${p} needs sudo: send AUTH first`);
     if (this.dirs.has(p)) return this.frame(`ERR nofile ${p} is a directory`);
     if (!this.files.has(p)) return this.frame(`ERR nofile there is no ${p}`);
@@ -951,6 +1018,7 @@ export class MockDevice {
 
   lLs(rest) {
     const p = resolve(this.cwd, rest || ".");
+    if (this.isPrivate(p)) return this.frame(`ERR perm ${p} is protected for this account`);
     if (!this.dirs.has(p)) return this.frame(this.files.has(p) ? `ERR nofile ${p} is not a directory` : `ERR nofile there is no ${p}`);
     const ents = this.list(p);
     for (const e of ents) this.frame(`E ${e.type} ${e.size} ${e.name}`);
