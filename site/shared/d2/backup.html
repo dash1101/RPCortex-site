@@ -1,0 +1,25 @@
+<h1 id="backups-computers-and-factory-reset">Backups, computers and factory reset</h1>
+<p>How to keep a copy of what is on a Phylax D2, which computers it trusts, and how to erase it. The D2 is a prototype that has not been built, so this guide describes its software, and none of it has run on a real device.</p>
+<p class="fcc-note">This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.</p>
+<h2 id="back-up">Back up</h2>
+<p>Open <strong>System</strong>, <strong>Settings</strong>, <strong>Backup</strong>, and choose a password of 8 letters or more. The D2 is to write one encrypted file to the memory card. The part that writes to the card is not finished yet.</p>
+<blockquote><p><strong>Keep the password somewhere safe.</strong> It is stored nowhere, and without it nobody can open the backup.</p></blockquote>
+<div class="tbl-wrap"><table><thead><tr><th>In the backup</th><th>Never in it</th></tr></thead><tbody><tr><td>Your files</td><td>Messages, contacts and their keys</td></tr><tr><td>Contact pictures and backgrounds</td><td>Passwords and saved Wi-Fi</td></tr><tr><td>Settings</td><td>Trusted computers</td></tr><tr><td>The names of your apps</td><td>Whatever else is on the memory card</td></tr></tbody></table></div>
+<p>Messages and keys are left out because they are not encrypted on the D2 yet. On a new or erased D2 you pair with your contacts again, and install your apps again.</p>
+<p>To put a backup back, connect the D2 to a computer with RPC Studio. The D2 cannot do it alone. The version of RPC Studio that can is not out yet.</p>
+<h2 id="trusted-computers">Trusted computers</h2>
+<p>A computer on the cable cannot use the D2's radios unless you allow it. The version of RPC Studio for this is not out yet.</p>
+<ol><li>In RPC Studio on the computer, choose <strong>Trust this computer</strong>.</li><li>Both screens show six digits. If they are the same, choose <strong>Trust it</strong> on the D2.</li></ol>
+<p><strong>System</strong>, <strong>Settings</strong>, <strong>Computers</strong> lists the computers it trusts, and removes them. Trust alone allows little:</p>
+<ul><li><strong>Radios.</strong> The computer has to ask each time, and you answer on the D2. While it may send, a sign stands on every page. Hold <strong>Back</strong> to stop it. Locking the D2 or pulling the cable stops it too.</li><li><strong>Copies of messages.</strong> A switch for each computer, off at first.</li><li><strong>Unlocking.</strong> Only if you <a href="guide:d2/lock#unlock-from-a-computer">switch it on</a>, and only with the code.</li></ul>
+<p>If a computer is lost or sold, remove it from the list.</p>
+<h2 id="factory-reset">Factory reset</h2>
+<p>This erases your messages, contacts, keys, settings, saved Wi-Fi, apps and files. RPCortex, the system itself, stays. Do it before you give a D2 away.</p>
+<ol><li>Open <strong>System</strong>, <strong>Settings</strong>, <strong>Factory reset</strong>.</li><li>Choose whether to <strong>erase the memory card, too</strong>.</li><li>Hold <strong>OK</strong>, then type your code. Without a code, press OK once more.</li></ol>
+<p>The D2 restarts by itself, and its light blinks red until it is done, at most about two minutes. If the power goes, it carries on when the power is back.</p>
+<blockquote><p><strong>Files on the memory card are deleted, not overwritten.</strong> Somebody with the right tools could bring them back. Keep or destroy the card if that matters.</p></blockquote>
+<p>The people you know have to pair with you again.</p>
+<h2 id="without-the-code">Without the code</h2>
+<p>If the code is forgotten, the D2 can still be erased, but not opened.</p>
+<ol><li>Hold <strong>Power</strong> and choose <strong>Restart</strong>.</li><li>While it starts, hold <strong>Home</strong> and <strong>Back</strong> for ten seconds, until the light stays red.</li><li>Let go, then press <strong>OK</strong> within ten seconds.</li></ol>
+<p>This erases the same things. It does not touch the memory card.</p>

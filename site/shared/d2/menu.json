@@ -4,8 +4,40 @@
  "card": "The next device: one board made for the job, with a color screen. It is a prototype and is not for sale yet.",
  "heading": "Phylax D2 guides",
  "fcc": "<p class=\"fcc-note\">This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.</p>",
- "description": "How the Phylax D2 is designed: its hardware, its software, the mesh and the roadmap.",
- "lede": "How the Phylax D2 is designed, and how far along it is. It is a prototype and is not for sale yet.",
+ "description": "Guides for the Phylax D2: setting it up, the lock, messages and SOS, backups, and how its hardware and software are designed.",
+ "lede": "How the Phylax D2 is used, how it is designed, and how far along it is. It is a prototype that has not been built and is not for sale yet.",
+ "path": [
+  {
+   "id": "overview",
+   "title": "What it is",
+   "text": "Why it exists, and how far along it is."
+  },
+  {
+   "id": "first-setup",
+   "title": "Setting it up",
+   "text": "The keys, and the questions at the first start."
+  },
+  {
+   "id": "lock",
+   "title": "The lock",
+   "text": "What it protects, and what it does not."
+  },
+  {
+   "id": "people",
+   "title": "People, messages and SOS",
+   "text": "Adding somebody, writing to them, and asking for help."
+  },
+  {
+   "id": "backup",
+   "title": "Backups and factory reset",
+   "text": "Keeping a copy, trusted computers, and erasing it."
+  },
+  {
+   "id": "everyday",
+   "title": "Everyday use",
+   "text": "Power menu, sounds, themes, browser, PDFs and pictures."
+  }
+ ],
  "home": "https://phylaxlabs.app/",
  "at": "docs/d2/",
  "groups": [
@@ -28,6 +60,53 @@
      "desc": "What is done, and what comes next.",
      "words": "when date progress plan next prototype",
      "title": "Phylax D2 roadmap",
+     "applies": ""
+    }
+   ]
+  },
+  {
+   "id": "use",
+   "title": "Using it",
+   "text": "How its software works. All but the backup and the computers can be tried in the simulator.",
+   "pages": [
+    {
+     "id": "first-setup",
+     "nav": "Setting it up",
+     "desc": "The keys, and the questions at the first start.",
+     "words": "start begin keys buttons name time zone region country tour listen only upright",
+     "title": "Setting up the Phylax D2",
+     "applies": ""
+    },
+    {
+     "id": "lock",
+     "nav": "The lock",
+     "desc": "What a PIN or a password protects, and what it does not.",
+     "words": "pin password code unlock forgot security notifications lock screen login ssh",
+     "title": "The lock",
+     "applies": ""
+    },
+    {
+     "id": "people",
+     "nav": "People, messages and SOS",
+     "desc": "Pairing, check marks, groups, late messages and an SOS.",
+     "words": "contacts pair code verified picture photo group invitation room memo ring emergency 911 late delivered",
+     "title": "People, messages and SOS",
+     "applies": ""
+    },
+    {
+     "id": "backup",
+     "nav": "Backups and factory reset",
+     "desc": "Keeping a copy, the computers it trusts, and erasing it.",
+     "words": "restore computer trust studio card erase wipe forgot lost sell",
+     "title": "Backups, computers and factory reset",
+     "applies": ""
+    },
+    {
+     "id": "everyday",
+     "nav": "Everyday use",
+     "desc": "Power menu, safe mode, sounds, themes, browser, PDFs and pictures.",
+     "words": "sleep restart off volume clicks quiet dark light color wallpaper web javascript pdf photo jpeg",
+     "title": "Everyday use",
      "applies": ""
     }
    ]

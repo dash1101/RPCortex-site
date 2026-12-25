@@ -205,7 +205,7 @@ class Pages:
 
     def crumb(self, *rest):
         slash = ' <span aria-hidden="true">/</span> '
-        return '<p class="g-crumb"><a href="site:docs/index.html">Guides</a>%s</p>' % "".join(slash + r for r in rest)
+        return '<p class="g-crumb"><a href="site:docs/index.html">%s</a>%s</p>' % (self.front["title"], "".join(slash + r for r in rest))
 
     # ---- one guide
     def guide(self, page, sec, order, i, group):

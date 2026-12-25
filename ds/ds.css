@@ -431,3 +431,11 @@ a.contact-card .more { font: 500 13.5px/1.4 var(--mono); color: var(--accent); m
 @keyframes page-in { from { opacity: 0; transform: translateY(8px); } }
 @keyframes rise { from { opacity: 0; transform: translateY(26px); } }
 @keyframes pop-in { from { opacity: 0; transform: translateY(-6px) scale(.97); } }
+
+/* the Phylax D page: two devices side by side */
+.d-line { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; padding-bottom: 34px; }
+.d-one.card { display: grid; grid-template-rows: auto auto auto 1fr auto auto; justify-items: start; align-items: start; gap: 14px; }
+.d-one > p { margin: 0; }
+.d-pic { display: block; width: 100%; border-radius: 12px; overflow: hidden; }
+.d-pic img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+@media (max-width: 760px) { .d-line { grid-template-columns: minmax(0, 1fr); } }
