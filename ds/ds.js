@@ -96,6 +96,7 @@
 // hidden first, so nothing blinks; and each part is let go of once it is in. siteRise() looks again, for new content.
 (function () {
   window.siteRise = function () {};
+  return;   // sections used to fade in on scroll; they are simply there now
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var main = document.getElementById('main');
   if (!main) return;
@@ -153,4 +154,14 @@
   }
   document.addEventListener('mouseover', early, { passive: true });
   document.addEventListener('touchstart', early, { passive: true });
+})();
+
+// A link to one question opens it.
+(function () {
+  function open() {
+    var id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS' && !el.open) { el.open = true; el.scrollIntoView(); }
+  }
+  addEventListener('hashchange', open);
+  open();
 })();

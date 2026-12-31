@@ -1,7 +1,7 @@
 ---
 title: RPCortex
-window_title: RPCortex: an operating system for microcontrollers
-description: RPCortex is a full operating system for the Raspberry Pi Pico family, written in C++: a shell, accounts, Wi-Fi, a package manager and over-the-air updates, with a package sandbox on the RP2350.
+window_title: RPCortex: an operating system for the Raspberry Pi Pico
+description: RPCortex is an operating system for boards that cost a few dollars, like the Raspberry Pi Pico. Plug one in, type commands, keep files, go online and install programs. You can try it in your browser first.
 nav: home
 path: index.html
 scripts: js/home.js
@@ -9,111 +9,111 @@ scripts: js/home.js
 <main>
 <section class="wrap hero" id="home">
   <div>
-    <div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span><span data-rel="display">v2.0.1217-rc2.1</span>&nbsp;&middot; C++ &middot; RP2040, RP2350 &amp; ESP32-S3</div>
-    <h1>An operating system for microcontrollers.</h1>
-    <p class="lede">RPCortex gives a Raspberry Pi Pico or an ESP32-S3 a shell, a filesystem, accounts, Wi-Fi, a package manager and over-the-air updates. On the RP2350 boards a package runs in a sandbox, so a bad one costs a command and not the board.</p>
+    <h1>An operating system for boards that cost a few dollars.</h1>
+    <p class="lede">RPCortex turns a Raspberry Pi Pico into a small computer of its own. Plug it into your computer, open a terminal and type commands to it. It keeps files, joins Wi-Fi, installs programs and runs your scripts.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="{{root}}get.html">Get RPCortex</a>
-      <a class="btn btn-ghost" href="{{root}}docs/index.html">Read the guides</a>
+      <a class="btn btn-primary" href="{{root}}get.html">Put it on a board</a>
       <a class="btn btn-ghost" href="{{root}}try.html">Try it in your browser</a>
     </div>
-    <p class="progress-note" style="margin-top:22px">RPCortex v2, the C++ line, is the one to use. It is in release candidate, with its stable release planned for the first quarter of 2027. The MicroPython line, v1.0 &ldquo;Vela&rdquo;, is archived: it still installs, and gets no more updates. <a href="{{root}}switch.html">Why it moved to C++</a></p>
+    <p class="hero-more">New to all this? <a href="{{root}}docs/what-it-is.html">What RPCortex is</a> explains it from zero. Already know your way around? <a href="{{root}}docs/index.html">Go to the guides</a>.</p>
   </div>
-  <div class="term on-dark" role="img" aria-label="A terminal session on a Pico 2 W: the version command, then the task list showing six tasks across both cores">
-    <div class="term-bar"><i></i><i></i><i></i><span style="margin-left:8px">pico2_w &middot; 115200 baud</span></div>
-<pre><span class="p">root@vela:/&gt;</span> ver
-RPCortex <span data-rel="display">v2.0.1217-rc2.1</span>  (Vela II)
-Commit: <span data-rel="commit">276ae7d6</span>  (dev)  [C++ native]
-GCC 14.2.1   Platform: pico2_w (RP2350)
+  <figure class="term-fig">
+  <div class="term on-dark" role="img" aria-label="A short session: a note is saved to a file and read back, a sum is worked out, and a script counts down from three">
+    <div class="term-bar"><i></i><i></i><i></i><span style="margin-left:8px">demo@vela</span></div>
+<pre><span class="p">&gt;</span> echo "water the plants" &gt; notes/today.txt
+<span class="p">&gt;</span> cat notes/today.txt
+water the plants
+<span class="p">&gt;</span> calc 12 * 7
+84
+<span class="p">&gt;</span> scripts/hello.rps
+Hello from a script.
+Counting down: 3
+Counting down: 2
+Counting down: 1
+Done, demo (admin).</pre>
+  </div>
+  <figcaption>Copied from the browser version, with the prompt shortened. <a href="{{root}}try.html">Have a go yourself</a>.</figcaption>
+  </figure>
+</section>
 
-<span class="p">root@vela:/&gt;</span> ps
-PID  NAME       STATE  CORE  STACK       CPU
-1    init       ready  0     0B/4.0K     3354.9s
-2    usb        ready  0     468B/8.0K   3531.4s
-3    shell      run    0     2.7K/8.0K   3863.9s
-4    phylaxd1   done   1     792B/3.0K   12ms
-5    novainput  sleep  1     400B/2.0K   58ms
-6    novagui    sleep  1     344B/2.0K   1.7s
-<span class="m">6 tasks &middot; CPU 8% &middot; 92 KB free</span></pre>
+<section class="wrap sec" id="inside">
+  <div class="sec-head"><h2>What you can do with it</h2><p>There&rsquo;s no Linux inside. It runs straight on the chip, and the chip is tiny, so think small jobs that can run all day.</p></div>
+  <div class="inside inside-3">
+    <div><h3>Keep files on it</h3><p>Write notes, settings and scripts right on the board. A Pico can also show up on your computer as a USB drive.</p></div>
+    <div><h3>Go online</h3><p>It joins Wi-Fi, downloads things and sets its own clock. A board without Wi-Fi can borrow your computer&rsquo;s connection.</p></div>
+    <div><h3>Add programs</h3><p>A calculator, a file browser, a small web server. Type <code>sudo pkg install calc</code> and there&rsquo;s a new command.</p></div>
+    <div><h3>Leave it running</h3><p>Have it run a command at every start, or every few minutes, with nobody watching.</p></div>
+    <div><h3>Log in from the couch</h3><p>Boards with Wi-Fi answer over the network with SSH, the usual way to reach a computer from another one. Accounts have passwords.</p></div>
+    <div><h3>Wire things to it</h3><p>Small screens, sensors, lights. If you can write a little C, C++ or Rust, you can make your own programs for it.</p></div>
+  </div>
+</section>
+
+<section class="wrap sec" id="start">
+  <div class="sec-head"><h2>Where to start</h2><p>You don&rsquo;t need to know how to program.</p></div>
+  <div class="steps">
+    <div class="step"><span class="n"></span><div><h3>Try it without a board</h3><p>The <a href="{{root}}try.html">browser version</a> is the real thing, minus the parts that need hardware. It runs in Chrome and Edge on a computer or an Android phone, and not on an iPhone or iPad yet.</p></div></div>
+    <div class="step"><span class="n"></span><div><h3>Get a Pico 2 W</h3><p>It costs about $7, has Wi-Fi, and is the board that gets tested the most. You also need a USB cable that carries data, because some only charge. <a href="{{root}}docs/boards.html">Four other boards</a> work too.</p></div></div>
+    <div class="step"><span class="n"></span><div><h3>Drag one file onto it</h3><p>Hold the button on the board while you plug it in. It shows up as a drive. Drop the file from <a href="{{root}}get.html">Get RPCortex</a> on it, and it restarts by itself.</p></div></div>
+    <div class="step"><span class="n"></span><div><h3>Say hello</h3><p><a href="{{root}}docs/terminal.html">Open a terminal</a>, answer five questions, and type <code>help</code>.</p></div></div>
   </div>
 </section>
 
 <section class="wrap sec" id="proof">
-  <div class="sec-head"><div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>Measured on a Pico 2 W</div><h2>What is new in v2</h2></div>
-  <div class="facts4">
-    <div class="fact"><b>190&times;</b><span>vs v1, same workload</span><p>RPCMark scores 1.05 million at 230 MHz, against v1's 5,000 to 6,000 at the same clock. At the 150 MHz it starts at, about 700,000.</p></div>
-    <div class="fact"><b>2 cores</b><span>both in use</span><p>Tasks run on either core. <code>ps</code> shows every one with its stack and CPU time, and <code>kill</code> stops one.</p></div>
-    <div class="fact"><b>5 regions</b><span>package sandbox</span><p>On RP2350 a package runs unprivileged. A bad pointer costs that command, not the board.</p></div>
-    <div class="fact"><b>OTA</b><span>and a way back</span><p>Update over Wi-Fi, checked against a checksum. The old firmware is kept, and <code>update rollback</code> puts it back.</p></div>
-  </div>
-</section>
-
-<section class="wrap sec" id="inside">
-  <div class="sec-head"><div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>What is in it</div><h2>What it includes</h2></div>
-  <div class="inside">
-    <div><h3>Shell</h3><p>Colored prompt, a history of your last commands, Tab completion. Pipe with <code>|</code>, chain with <code>&amp;&amp;</code> and <code>||</code>, redirect with <code>&gt;</code>.</p></div>
-    <div><h3>Both cores</h3><p>v1 could not touch core 1 at all. Here an unpinned task lives on core 1 about 99% of the time.</p></div>
-    <div><h3>Scripting and automation</h3><p>Run commands at boot (<code>startup</code>) or on a timer (<code>task</code>), and write <code>.rps</code> scripts with variables, <code>if</code> and <code>while</code>.</p></div>
-    <div><h3>Filesystem</h3><p>littlefs in the format a v1 device already uses. <code>ls</code>, <code>cd</code>, <code>cp</code>, <code>tree</code>, <code>df</code>, and a USB drive to drag files on and off.</p></div>
-    <div><h3>Accounts</h3><p>Salted SHA-256 passwords, roles, per-user home directories, and a guided first run.</p></div>
-    <div><h3>Wi-Fi and the network</h3><p>Scan, connect, saved networks with sealed passwords, autoconnect. <code>wget</code>, <code>curl</code>, <code>ping</code>, <code>nslookup</code>, HTTPS.</p></div>
-    <div><h3>Packages</h3><p>Install by name from a repository, upgrade, remove. Compiled <code>.app</code> files that load at runtime, sandboxed on the RP2350.</p></div>
-    <div><h3>Recovery</h3><p>A black box that survives a reset. <code>safeboot</code> loads nothing. After two failed starts the board loads nothing extra, and after three it goes back to the older firmware if one is kept. It does not delete files it can still read.</p></div>
-  </div>
-</section>
-
-<section class="wrap sec" id="commands">
-  <div class="sec-head"><div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>A sampling</div><h2>Commands at a glance</h2><p>What the shell gives you out of the box. <a href="{{root}}docs/commands.html">Every command</a> is in the guides.</p></div>
-  <div class="cmds">
-    <div class="panel"><h3>Filesystem</h3><pre>ls            <span class="m"># size and timestamp</span>
-tree /os      <span class="m"># recursive tree</span>
-rm -r /old    <span class="m"># or rm /logs/*.txt</span>
-df            <span class="m"># flash usage</span>
-download      <span class="m"># drag files over USB</span>
-edit notes.txt</pre></div>
-    <div class="panel"><h3>Networking</h3><pre>wifi connect  <span class="m"># interactive</span>
-wget http://...
-curl -I https://...
-ping 8.8.8.8
-nslookup example.com
-update check</pre></div>
-    <div class="panel"><h3>System</h3><pre>fetch         <span class="m"># system info</span>
-meminfo       <span class="m"># RAM, fragmentation</span>
-pulse set 250 <span class="m"># clock speed</span>
-mpu           <span class="m"># what the guard enforces</span>
-compat        <span class="m"># what this board supports</span>
-settings</pre></div>
-    <div class="panel"><h3>Tasks and diagnostics</h3><pre>ps            <span class="m"># pid, core, stack, CPU</span>
-bg wget http://...
-kill 7
-sudo task add 3600 ntp sync
-sudo service add tailnet run
-logdump       <span class="m"># survives a reboot</span></pre></div>
+  <div class="sec-head"><h2>What works today, and what doesn&rsquo;t yet</h2><p>RPCortex is a release candidate: the features are in, and the last bugs are being found. The finished version is planned for the first quarter of 2027.</p></div>
+  <div class="real-list">
+    <div><h3>The system</h3><p><b class="st ok">Works now.</b> Files, accounts, scripts, Wi-Fi, SSH and updates have all run on real boards. When you fetch something small from GitHub on a Pico 2 W, it takes about 0.6 seconds the first time and 0.13 the next. That was measured for <a href="https://github.com/dash1101/RPCortex/releases/tag/v2.0.769-beta" target="_blank" rel="noopener">an earlier build</a>.</p></div>
+    <div><h3>Programs</h3><p><b class="st ok">Works now,</b> and it depends on the board. On a Pico 2 and Pico 2 W, a program that crashes is stopped and the board carries on. On the older Pico and Pico W, a bad one can stop the whole board. The ESP32-S3 runs only some of them so far.</p><p class="gos"><a class="go" href="{{root}}packages.html">See the programs &rarr;</a></p></div>
+    <div><h3>Extra parts</h3><p><b class="st redo">Written, not tried yet.</b> Memory cards, Bluetooth speakers and the add-on radios and card readers have only been tested on a computer. They still have to be tried with the real thing.</p></div>
+    <div><h3>Still missing</h3><p><b class="st next">Not yet.</b> Bluetooth, memory cards and the USB drive on the ESP32-S3. Updating a Pico W over Wi-Fi, because the new version doesn&rsquo;t fit next to the old one. The <a href="{{root}}docs/limits.html">known limits</a> list the rest.</p></div>
   </div>
 </section>
 
 <section class="wrap sec" id="boards">
-  <div class="sec-head"><div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>Boards</div><h2>Supported boards</h2>
-    <p>The status column says which release each board has run on real hardware. The RP2040 boards have no package sandbox: the protection regions cost more RAM than those boards have. The ESP32-S3 runs WebAssembly packages only for now, and v1 remains the one with native packages there.</p></div>
-  <div class="tbl-wrap"><table class="tbl">
-    <thead><tr><th>Board</th><th>Firmware</th><th>Filesystem</th><th>Package sandbox</th><th>Status</th></tr></thead>
+  <div class="sec-head"><h2>Boards it runs on</h2>
+    <p>If you&rsquo;re buying one, get the Pico 2 W. The last column is the newest build that passed the tests on that board.</p></div>
+  <div class="tbl-wrap"><table class="tbl boards-tbl">
+    <thead><tr><th>Board</th><th>Wi-Fi</th><th>File space</th><th>Tested</th></tr></thead>
     <tbody id="boardRows">
-      <tr data-board="pico2_w"><td>Pico 2 W</td><td data-size>1006 KB</td><td>1.75 MB</td><td>yes</td><td data-status>Run on hardware</td></tr>
-      <tr data-board="pico2"><td>Pico 2</td><td data-size>493 KB</td><td>2.75 MB</td><td>yes</td><td data-status>Run on hardware</td></tr>
-      <tr data-board="pico_w"><td>Pico W</td><td data-size>821 KB</td><td>384 KB</td><td>no</td><td data-status>Run on hardware</td></tr>
-      <tr data-board="pico"><td>Pico</td><td data-size>371 KB</td><td>1.25 MB</td><td>no</td><td data-status>Run on hardware</td></tr>
-      <tr data-board="esp32s3"><td>ESP32-S3</td><td data-size>1503 KB</td><td>8 MB</td><td>no</td><td data-status>Run on hardware</td></tr>
+      <tr data-board="pico2_w"><td>Pico 2 W</td><td>yes</td><td>1.75 MB</td><td data-status>build 1212</td></tr>
+      <tr data-board="pico2"><td>Pico 2</td><td>no</td><td>2.75 MB</td><td data-status>build 1212</td></tr>
+      <tr data-board="pico_w"><td>Pico W</td><td>yes</td><td>384 KB</td><td data-status>build 1215</td></tr>
+      <tr data-board="pico"><td>Pico</td><td>no</td><td>1.25 MB</td><td data-status>build 1212</td></tr>
+      <tr data-board="esp32s3"><td>ESP32-S3</td><td>yes</td><td>8 MB</td><td data-status>build 1212</td></tr>
     </tbody></table></div>
+  <p class="tbl-note">The ESP32-S3 has to be the kind with 16 MB of flash and 8 MB of PSRAM, often sold as N16R8. <a href="{{root}}docs/boards.html">More about each board</a></p>
+</section>
+
+<section class="wrap sec" id="commands">
+  <div class="sec-head"><h2>Six commands to begin with</h2><p>There are many more. <code>help</code> finds them, and the guides have <a href="{{root}}docs/commands.html">every one</a>.</p></div>
+  <dl class="cmd-list">
+    <div><dt>edit notes.txt</dt><dd>Write something down.</dd></div>
+    <div><dt>wifi connect</dt><dd>Go online. It asks for the password.</dd></div>
+    <div><dt>pkg search</dt><dd>What can I install?</dd></div>
+    <div><dt>sysinfo</dt><dd>How&rsquo;s the board doing?</dd></div>
+    <div><dt>update check</dt><dd>Is there a newer version?</dd></div>
+    <div><dt>safeboot</dt><dd>Something&rsquo;s wrong. Restart with nothing extra.</dd></div>
+  </dl>
+</section>
+
+<section class="wrap sec" id="questions">
+  <div class="sec-head"><h2>Questions</h2></div>
+  <div class="faq-list">
+    <details class="faq-q" id="faq-break"><summary>Can I break my Pico with it?</summary><div class="faq-a"><p>Not by installing it. Every Pico has a small start program that can&rsquo;t be erased, so you can always put something else on it. Installing does replace what was on the board, so copy your files off first.</p><p>Wiring is different. A wrong wire can damage a board or a part, so unplug the cable first and check it twice.</p></div></details>
+    <details class="faq-q" id="faq-ready"><summary>Is it ready for something important?</summary><div class="faq-a"><p>Not yet. Use a spare board, and keep a copy of anything you&rsquo;d miss. The finished version is planned for the first quarter of 2027.</p></div></details>
+    <details class="faq-q" id="faq-old"><summary>Isn&rsquo;t there an older RPCortex in Python?</summary><div class="faq-a"><p>Yes, version 1. It&rsquo;s archived: you can still install it, and it gets no more fixes. This site is about version 2, written again in C++. <a href="{{root}}switch.html">Here&rsquo;s why it changed</a>.</p></div></details>
+    <details class="faq-q" id="faq-open"><summary>Is it open source?</summary><div class="faq-a"><p>No. You can read all of <a href="https://github.com/dash1101/RPCortex" target="_blank" rel="noopener">the source code</a>, but the <a href="https://github.com/dash1101/RPCortex/blob/main/LICENSE" target="_blank" rel="noopener">license</a> has its own rules about what you may do with it. The download costs nothing.</p></div></details>
+    <details class="faq-q" id="faq-who"><summary>Who makes it?</summary><div class="faq-a"><p>One person, who goes by dash1101. The company behind it is Phylax LLC, and it&rsquo;s that same individual. AI helps with parts of the work, and the <a href="https://phylaxlabs.app/faq#ai">Phylax FAQ</a> says how.</p></div></details>
+  </div>
+  <p class="tbl-note">There are more answers in the <a href="https://phylaxlabs.app/faq#rpcortex">Phylax FAQ</a>.</p>
 </section>
 
 <section class="wrap sec" id="more">
-  <div class="sec-head"><div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>Next</div><h2>Next steps</h2></div>
+  <div class="sec-head"><h2>Read more, or get in touch</h2></div>
   <div class="links">
-    <a class="link-card" href="{{root}}docs/index.html"><h3>Guides</h3><p>Install it, use it, go online, connect parts, and fix a problem. In the order you need it.</p></a>
-    <a class="link-card" href="{{root}}releases.html"><h3>Releases</h3><p>What changed in each release, and the roadmap.</p></a>
-    <a class="link-card" href="{{root}}docs/write-a-package.html"><h3>Write a package</h3><p>A new command of your own, in four steps.</p></a>
-    <a class="link-card" href="{{root}}phylax-d2.html"><h3>Phylax D2</h3><p>A pocket multi-radio tool built around RPCortex. In development.</p></a>
-    <a class="link-card" href="https://github.com/dash1101/RPCortex/issues" target="_blank" rel="noopener"><h3>Issue tracker</h3><p>Found a bug or want a feature? Open an issue on GitHub.</p></a>
+    <a class="link-card" href="{{root}}docs/index.html"><h3>Guides</h3><p>Install it, use it, connect parts, and fix a problem.</p></a>
+    <a class="link-card" href="{{root}}docs/write-a-package.html"><h3>Write a program</h3><p>Your own command, starting from a dozen lines.</p></a>
+    <a class="link-card" href="{{root}}releases.html"><h3>Releases</h3><p>Every version, and what changed in it.</p></a>
+    <a class="link-card" href="https://github.com/dash1101/RPCortex/issues" target="_blank" rel="noopener"><h3>Found a bug?</h3><p>Open an issue on GitHub. Say which board and version you have.</p></a>
   </div>
 </section>
 </main>
