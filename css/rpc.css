@@ -122,7 +122,8 @@ a.link-card:hover, a.contact-card:hover { background: var(--card-hover); border-
 .term-fig figcaption, .tbl-note { margin-top: 12px; font-size: .9rem; color: var(--faint); max-width: 70ch; }
 .boards-tbl { max-width: 760px; }
 .boards-tbl td { white-space: nowrap; }
-@media (max-width: 820px) { @media (max-width: 480px) { 
+@media (max-width: 480px) { .term pre { font-size: 12px; } .boards-tbl th, .boards-tbl td { padding-right: 10px; } }
+
 /* what works, and what doesn't yet (as on phylaxlabs.app) */
 .real-list { border-top: 1px solid var(--line); }
 .real-list > div { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 4px 28px; padding-block: 24px; border-bottom: 1px solid var(--line); }
