@@ -129,7 +129,7 @@
         '<li>Drag the <code>.uf2</code> onto it. The board restarts by itself.</li>' +
         '<li>Open a serial terminal at <strong>115200 baud</strong>: PuTTY, <code>screen</code> or <a href="tool">RPC Studio</a>. The first start asks a few questions. <a href="docs/first-start">What to answer</a></li>' +
       '</ol>' +
-      '<p class="dl-meta">Prefer not to drag a file? <a href="flash?board=' + esc(board.id) + '">Install from your browser</a> (Chrome, Edge or Opera on a computer).</p>' +
+      '<p class="dl-meta">There is also a page that <a href="flash?board=' + esc(board.id) + '">installs it from your browser</a>. It hasn&rsquo;t been tried with a real board yet.</p>' +
       '<div class="info"><strong>For the next version</strong>, ' + (board.id === 'pico_w'
         ? 'come back here and do the same again. A Pico W has no room to update itself. Your files stay.'
         : 'type <code>sudo update install</code> on the board' + (board.radio === 'none' ? ', with <a href="docs/no-wifi">your computer&rsquo;s internet</a>' : '') + '. The guide to <a href="docs/update">updating</a> also shows how to go back.') +

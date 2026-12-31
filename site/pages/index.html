@@ -43,7 +43,7 @@ Done, demo (admin).</pre>
     <div><h3>Go online</h3><p>It joins Wi-Fi, downloads things and sets its own clock. A board without Wi-Fi can borrow your computer&rsquo;s connection.</p></div>
     <div><h3>Add programs</h3><p>A calculator, a file browser, a small web server. Type <code>sudo pkg install calc</code> and there&rsquo;s a new command.</p></div>
     <div><h3>Leave it running</h3><p>Have it run a command at every start, or every few minutes, with nobody watching.</p></div>
-    <div><h3>Log in from the couch</h3><p>Boards with Wi-Fi answer over the network with SSH, the usual way to reach a computer from another one. Accounts have passwords.</p></div>
+    <div><h3>Log in from the couch</h3><p>Turn on SSH, and you can use a board with Wi-Fi from another computer, without the cable. It asks for your password.</p></div>
     <div><h3>Wire things to it</h3><p>Small screens, sensors, lights. If you can write a little C, C++ or Rust, you can make your own programs for it.</p></div>
   </div>
 </section>
@@ -54,7 +54,7 @@ Done, demo (admin).</pre>
     <div class="step"><span class="n"></span><div><h3>Try it without a board</h3><p>The <a href="{{root}}try.html">browser version</a> is the real thing, minus the parts that need hardware. It runs in Chrome and Edge on a computer or an Android phone, and not on an iPhone or iPad yet.</p></div></div>
     <div class="step"><span class="n"></span><div><h3>Get a Pico 2 W</h3><p>It costs about $7, has Wi-Fi, and is the board that gets tested the most. You also need a USB cable that carries data, because some only charge. <a href="{{root}}docs/boards.html">Four other boards</a> work too.</p></div></div>
     <div class="step"><span class="n"></span><div><h3>Drag one file onto it</h3><p>Hold the button on the board while you plug it in. It shows up as a drive. Drop the file from <a href="{{root}}get.html">Get RPCortex</a> on it, and it restarts by itself.</p></div></div>
-    <div class="step"><span class="n"></span><div><h3>Say hello</h3><p><a href="{{root}}docs/terminal.html">Open a terminal</a>, answer five questions, and type <code>help</code>.</p></div></div>
+    <div class="step" id="commands"><span class="n"></span><div><h3>Say hello</h3><p><a href="{{root}}docs/terminal.html">Open a terminal</a>, answer five questions, and type <code>help</code>. The guides have <a href="{{root}}docs/commands.html">every command</a>.</p></div></div>
   </div>
 </section>
 
@@ -81,18 +81,6 @@ Done, demo (admin).</pre>
       <tr data-board="esp32s3"><td>ESP32-S3</td><td>yes</td><td>8 MB</td><td data-status>build 1212</td></tr>
     </tbody></table></div>
   <p class="tbl-note">The ESP32-S3 has to be the kind with 16 MB of flash and 8 MB of PSRAM, often sold as N16R8. <a href="{{root}}docs/boards.html">More about each board</a></p>
-</section>
-
-<section class="wrap sec" id="commands">
-  <div class="sec-head"><h2>Six commands to begin with</h2><p>There are many more. <code>help</code> finds them, and the guides have <a href="{{root}}docs/commands.html">every one</a>.</p></div>
-  <dl class="cmd-list">
-    <div><dt>edit notes.txt</dt><dd>Write something down.</dd></div>
-    <div><dt>wifi connect</dt><dd>Go online. It asks for the password.</dd></div>
-    <div><dt>pkg search</dt><dd>What can I install?</dd></div>
-    <div><dt>sysinfo</dt><dd>How&rsquo;s the board doing?</dd></div>
-    <div><dt>update check</dt><dd>Is there a newer version?</dd></div>
-    <div><dt>safeboot</dt><dd>Something&rsquo;s wrong. Restart with nothing extra.</dd></div>
-  </dl>
 </section>
 
 <section class="wrap sec" id="questions">

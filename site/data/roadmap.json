@@ -103,7 +103,7 @@
               "done": true
             },
             {
-              "html": "<strong>Recovery</strong>: after two failed starts a board loads nothing extra, and after three it goes back to the older version, if one is kept. <code>update rollback</code> does it by hand",
+              "html": "<strong>Recovery</strong>: after two failed starts a board loads nothing extra, and after three it goes back to the older version, if one is kept. <code>sudo update rollback --now</code> does it by hand",
               "done": true
             },
             {
