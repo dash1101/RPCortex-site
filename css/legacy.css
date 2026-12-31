@@ -169,7 +169,7 @@
 .pkg-card-desc { font-size: 0.875rem; color: var(--text-muted); line-height: 1.5; flex: 1; }
 .pkg-card-actions { display: flex; gap: 10px; margin-top: 6px; align-items: stretch; }
 .pkg-installed-badge { margin-left: 10px; font-size: 0.72rem; font-weight: 600; color: var(--green); letter-spacing: 0.02em; }
-.pkg-install-btn { flex: 1 1 auto; text-align: center; padding: 9px 20px; border-radius: var(--radius-sm); font-size: 0.82rem; font-weight: 600; background: linear-gradient(145deg, var(--install-1), var(--install-2)); color: var(--on-install); border: 1px solid rgb(var(--cy) / .25); cursor: pointer; transition: opacity 0.15s, box-shadow 0.15s; box-shadow: 0 0 16px var(--install-glow), inset 0 1px 0 rgb(var(--shine) / .15); }
+.pkg-install-btn { flex: 1 1 auto; text-align: center; padding: 9px 20px; border-radius: var(--radius-sm); font-size: 0.82rem; font-weight: 600; background: var(--accent); color: var(--on-accent); border: 1px solid rgb(var(--cy) / .25); cursor: pointer; transition: opacity 0.15s, box-shadow 0.15s; box-shadow: 0 0 16px var(--install-glow), inset 0 1px 0 rgb(var(--shine) / .15); }
 .pkg-install-btn:hover { opacity: 0.88; box-shadow: 0 0 24px rgb(var(--cy) / .35), inset 0 1px 0 rgb(var(--shine) / .18); }
 .pkg-install-btn:disabled { opacity: 0.3; cursor: not-allowed; box-shadow: none; }
 .pkg-dl-btn { flex: 0 0 auto; padding: 9px 16px; border-radius: var(--radius-sm); font-size: 0.82rem; font-weight: 600; background: rgb(var(--well) / .5); color: var(--text-muted); border: 1px solid rgb(var(--hi) / .09); cursor: pointer; transition: border-color 0.15s, color 0.15s; white-space: nowrap; }
@@ -226,7 +226,10 @@
   .prereq-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .pkg-grid { grid-template-columns: 1fr; }
+  .pkg-grid { grid-template-columns: 1fr; gap: 12px; }
+  /* one author so far, and a phone has no board to type on: shorter cards */
+  .pkg-card { padding: 16px 18px; gap: 8px; }
+  .pkg-card:not(.pkg-card-installed) .pkg-card-author, .pkg-cli-copy { display: none; }
   .connect-bar { flex-direction: column; align-items: stretch; }
 }
 .get-step { margin: 0 0 3.2rem; }

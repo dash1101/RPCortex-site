@@ -1,69 +1,57 @@
 ---
 title: The switch to C++
-description: Why RPCortex v2 is a native C++ rewrite, what stays the same, and what happens to v1.0.
+description: Why RPCortex was written again in C++, what stayed the same, and what happened to version 1.
 nav: docs
 path: switch.html
 legacy: 1
 scripts: js/spy.js
 ---
 <main>
-<section class="wrap page-head"><div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>Why</div><h1>The switch to C++</h1><p class="lede">v1.0 &ldquo;Vela&rdquo; is the last MicroPython release. v2 is the same OS, written in C++.</p></section>
-<div class="wrap docs"><nav class="docs-nav" aria-label="On this page"><div class="tag">On this page</div><a href="#short">The short version</a><a href="#why">Why</a><a href="#same">What stays the same</a><a href="#better">What gets better</a><a href="#packages">Packages still work</a><a href="#v1">What happens to v1.0</a><a href="#now">Where it stands</a><a href="#when">When</a></nav><article class="docs-body prose legacy-prose"><h2 id="short">The short version</h2>
-      <p>RPCortex is being rewritten in C++, running natively on the hardware with no interpreter underneath. It is the same operating system: the same shell, the same commands, the same accounts, the same package system. The goal is that you open PuTTY and cannot tell the codebase changed, except that everything is faster and the memory ceiling you kept running into is gone.</p>
+<section class="wrap page-head"><h1>The switch to C++</h1><p class="lede">RPCortex used to be written in Python. Version 2 is the same idea, written again in C++.</p></section>
+<div class="wrap docs"><nav class="docs-nav" aria-label="On this page"><div class="tag">On this page</div><a href="#short">The short version</a><a href="#why">Why</a><a href="#same">What stayed the same</a><a href="#better">What got better</a><a href="#packages">Packages</a><a href="#v1">What happened to version 1</a><a href="#now">Where it stands</a><a href="#when">When it&rsquo;s finished</a></nav><article class="docs-body prose legacy-prose"><h2 id="short">The short version</h2>
+      <p>Version 1 ran on MicroPython, a small Python for chips like these. Python needs memory for itself, and on a board this small that left too little for everything else. Version 2 runs straight on the chip. If you used version 1, the prompt, the commands and the accounts will look familiar.</p>
       <div class="note-box">
-        There is no v1.1. The work that would have gone into it goes into v2 instead. <strong>v1.0 keeps working, stays installable, and stays supported</strong>: nothing is being taken away from anyone.
+        <strong>Version 1.0 is archived.</strong> You can still install it, and it gets no more updates or fixes. There is no v1.1.
       </div>
 
       <h2 id="why">Why</h2>
-      <p>Most of the hard bugs in the last year were the same bug wearing different hats: not enough memory, in a way that was difficult to see and harder to fix.</p>
-      <p>The clearest example shipped in v1.0. HTTPS would stop working on a device that had been running a while, and the reason was not that memory had run out: a board would report 52 KB free and still fail. A TLS handshake needs one unbroken block of about 16.9 KB, and MicroPython's collector never moves anything, so once the heap is carved up there is no way to make a run that large again. The fix works, and it is a good fix, but it is a fix for a problem that only exists because of how the runtime manages memory.</p>
-      <p>The same shape turned up everywhere. Package installs that failed on large archives. Commands that could not be loaded when the heap was fragmented. A whole board (the original Pico and Pico W, with 264 KB of RAM) that had to be dropped from v1.0 because the multitasking build simply would not fit.</p>
-      <p>Underneath all of it, an interpreter was doing work that a microcontroller cannot really spare: parsing, allocating, tracing, collecting. Removing it removes the category.</p>
+      <p>Most of the hard bugs came down to memory, and they were difficult to see.</p>
+      <p>Here&rsquo;s one that shipped in v1.0. After a board had been running for a while, secure web pages stopped loading, even though it reported 52 KB free. A secure connection needs one unbroken piece of about 16.9 KB. MicroPython never moves what is already in memory, so the free space ends up in crumbs, and no single crumb was big enough. There was a workaround, but the cause stayed.</p>
+      <p>The same thing made large packages fail to install and some commands fail to load. The first Pico and Pico W, with 264 KB of memory, had to be left out of v1.0 altogether, because it didn&rsquo;t fit.</p>
 
-      <h2 id="same">What stays the same</h2>
-      <p>This is a rewrite of the implementation, not a redesign of the product. Deliberately:</p>
+      <h2 id="same">What stayed the same</h2>
       <ul>
-        <li>The <strong>shell</strong>: the same prompt, the same commands, the same second spellings (<code>ll</code>, <code>dir</code>, <code>more</code>, <code>del</code>, <code>free</code>), the same pipes and <code>&amp;&amp;</code>&thinsp;/&thinsp;<code>||</code> chaining and redirection.</li>
-        <li>The <strong>look</strong>: the boot banner, the colors, the <code>[@]</code> and <code>[!]</code> status lines, the column layout of <code>ls</code>. These were reproduced against the v1 source rather than rebuilt from memory.</li>
-        <li>The <strong>accounts system</strong>: salted hashes, admin roles, the protected root and guest accounts, the guided first-run setup.</li>
-        <li>The <strong>filesystem</strong>: the same littlefs version and on-disk format a v1 device already uses.</li>
-        <li>The <strong>package system</strong>: see below, because this was the part that had to be proven before anything else could start.</li>
+        <li><strong>The shell.</strong> The same prompt and commands, the same short names (<code>ll</code>, <code>dir</code>, <code>more</code>, <code>del</code>, <code>free</code>), the same pipes and <code>&amp;&amp;</code>&thinsp;/&thinsp;<code>||</code>.</li>
+        <li><strong>The look.</strong> The start screen, the colors, the <code>[@]</code> and <code>[!]</code> lines and the columns of <code>ls</code> were copied from version 1&rsquo;s own source.</li>
+        <li><strong>Accounts.</strong> Admin accounts, the protected root and guest accounts, and the questions at the first start.</li>
+        <li><strong>Scripts.</strong> <code>.rps</code> scripts work as they are.</li>
       </ul>
 
-      <h2 id="better">What gets better</h2>
+      <h2 id="better">What got better</h2>
       <ul>
-        <li><strong>Speed.</strong> Native code, direct hardware access, no bytecode in between.</li>
-        <li><strong>Memory.</strong> No garbage collector, so no collector pauses and no fragmentation problem of the kind that broke HTTPS. Memory that is free is memory you can actually use.</li>
-        <li><strong>The Pico 1 and 1 W come back.</strong> Without an interpreter, 264 KB stops being the wall it was.</li>
-        <li><strong>Real OTA updates, with a way back.</strong> An update saves the version it replaces, so <code>update rollback</code> puts it back without losing files or settings, and a device that fails to start three times restores it on its own. (That last part works from v2.01-beta on.)</li>
-        <li><strong>USB.</strong> HID, BadUSB and U2F need native USB device support, which was never reachable before.</li>
-        <li><strong>Installing is simpler.</strong> Hold BOOTSEL, plug in, drag one file across. No firmware step, no file-pasting step.</li>
+        <li><strong>Memory.</strong> There&rsquo;s no Python taking its share, and free memory no longer crumbles the way it did.</li>
+        <li><strong>Speed.</strong> Compiled code is a lot faster than Python on the same chip. That&rsquo;s true of any program, so there&rsquo;s no trophy in it.</li>
+        <li><strong>The first Picos are back.</strong> The Pico and Pico W run version 2, with some <a href="docs/limits">limits</a>.</li>
+        <li><strong>Updates you can undo.</strong> A Pico 2, Pico 2 W and ESP32-S3 keep the version they had, and <code>update rollback</code> goes back to it. If a board fails to start three times in a row, it goes back by itself. A Pico keeps the old version only if you ask it to, and a Pico W has no room for it.</li>
+        <li><strong>USB.</strong> A Pico can show up on your computer as a drive or as a keyboard.</li>
+        <li><strong>Installing.</strong> Hold a button, plug it in, drag one file across. Version 1 needed MicroPython first, then many files.</li>
       </ul>
 
-      <h2 id="packages">Packages still work, and that was the deciding question</h2>
-      <p>The obvious objection to dropping an interpreter is that you lose the thing an interpreter gives you: the ability to load and run code that was not compiled into the firmware. An OS without a package system is a much smaller idea, and it was genuinely unclear whether this was possible.</p>
-      <p>It is. A package is a compiled object file, loaded from the filesystem at runtime, relocated in RAM, resolved against a firmware symbol table, and run, then unloaded cleanly, with its commands removed from the shell and its memory returned. It costs about 3.3 KB of flash and no static RAM. This was built and proven first, before any of the rest, because a "no" there would have ended the whole idea.</p>
-      <p>So packages still install, still register shell commands, still update independently of the OS. They are compiled ahead of time instead of shipped as source.</p>
+      <h2 id="packages">Packages</h2>
+      <p>With Python, a board can run any program you hand it. Compiled code doesn&rsquo;t work like that by itself, and an operating system you can&rsquo;t add programs to isn&rsquo;t much fun. So that part was built first. If it hadn&rsquo;t worked, there would be no version 2.</p>
+      <p>A package is now a compiled file. The board loads it when you use it, connects it to the system, runs it, and gives the memory back. Packages still install by name, add commands, and update separately from the system.</p>
       <div class="note-box">
-        <strong>Existing packages will need rebuilding.</strong> A <code>.py</code> package cannot run on a machine with no Python on it. Support for running Python apps under v2 is wanted and is being looked at, but it is not promised, and v2 does not have it.
+        <strong>Packages made for version 1 don&rsquo;t run on version 2.</strong> They&rsquo;re written in Python, and there&rsquo;s no Python in it. Running Python programs on version 2 would be nice to have. It isn&rsquo;t promised, and it isn&rsquo;t there now.
       </div>
 
-      <h2 id="v1">What happens to v1.0</h2>
-      <p>It is archived. v1.0 is its last release and gets no more updates or fixes. You can still install it, and it will keep working on the devices it works on today.</p>
-      <p>What ends is new feature development on the MicroPython line. The v1 source is not going anywhere: it is archived and readable, and the packages in the repository continue to work with it.</p>
+      <h2 id="v1">What happened to version 1</h2>
+      <p>It&rsquo;s archived. v1.0 was its last release and gets no more updates or fixes. You can still install it, boards that run it keep working, and the source code and its packages stay online.</p>
 
       <h2 id="now">Where it stands</h2>
-      <p>Out. <a href="release-vela2">v2.00-beta &ldquo;Vela II&rdquo;</a> is a release candidate, with the stable release planned for the first quarter of 2027. You can install it today. It runs on the Pico, Pico W, Pico 2, Pico 2 W and ESP32-S3:</p>
-      <ul>
-        <li>The package loader, with clean load / run / unload.</li>
-        <li>The shell: more commands than v1 had, plus its aliases, with pipes, chaining, redirection and quoting.</li>
-        <li>Line editing: cursor and word movement, history, Tab completion over commands and paths.</li>
-        <li>Accounts, the registry, the filesystem, WiFi.</li>
-        <li>The console: v1's output layer, checked byte for byte against the original escape sequences.</li>
-      </ul>
-      <p>Since the first beta: the package repository, the rest of the command set, over-the-air updates with a way back, SSH, the ESP32-S3, a USB keyboard for BadUSB scripts (<code>hid</code>) and the Phylax D1 package. Still to come: U2F, and an SD card and audio to a Bluetooth speaker confirmed on real hardware rather than only in host tests. The <a href="roadmap">roadmap</a> tracks it.</p>
+      <p>You can <a href="get">install version 2</a> today. It&rsquo;s a release candidate, which means the features are in and the last bugs are being found. It runs on the Pico, Pico W, Pico 2, Pico 2 W and one kind of ESP32-S3.</p>
+      <p>Since the first beta it has gained the package list, updates over Wi-Fi, SSH, the ESP32-S3, and a USB keyboard for scripts (<code>hid</code>). Memory cards and Bluetooth speakers are written but haven&rsquo;t been tried with a real card or speaker. Using the board as a security key (U2F) is still to come, and the software of the Phylax D1 is being rebuilt. The <a href="roadmap">roadmap</a> keeps track.</p>
 
-      <h2 id="when">When</h2>
-      <p>Release candidates are out now. The <em>stable</em> v2.0, one with no label, is planned for the first quarter of 2027, and arrives when it is genuinely better than v1.0, and not before. Shipping a rewrite that is merely equivalent would be asking people to take a risk for nothing.</p>
-      <p>If you want to follow along or argue with any of this, the <a href="https://discord.gg/hcEWwSNDBa" target="_blank" rel="noopener">Discord</a> is the place.</p></article></div>
+      <h2 id="when">When it&rsquo;s finished</h2>
+      <p>The stable v2.0 is planned for the first quarter of 2027. Plans can change, and it won&rsquo;t go out before it&rsquo;s better than v1.0.</p>
+      <p>Want to follow along, or argue with any of this? The <a href="https://discord.gg/hcEWwSNDBa" target="_blank" rel="noopener">Discord</a> is the place.</p></article></div>
 </main>

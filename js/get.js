@@ -29,6 +29,9 @@
     { id: 'pico', name: 'Pico', chip: 'RP2040', radio: 'none', status: 'untested' }
   ];
 
+  var OLD = '<p class="warn"><strong>Is there something on the board already?</strong> Unless it runs RPCortex v2, installing this erases it. ' +
+    'That goes for version 1 too. Save anything worth keeping first.</p>';
+
   var data, v2, v1, chosen, board;
 
   function kb(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.round(n / 1024) + ' KB'; }
@@ -64,16 +67,16 @@
     if (v2) {
       var label = data.live ? R.longName(v2) : 'v2.00-beta';
       cards.push({ id: 'v2', el: card(
-        '<b>RPCortex ' + esc(label) + '</b><small>&ldquo;Vela II&rdquo; &middot; C++ &middot; one file</small>' +
-        '<span class="badge ' + (v2.prerelease ? 'b-part' : 'b-done') + '">' + (v2.prerelease ? 'beta pre-release' : 'stable') + '</span>' +
-        '<small>' + esc(v2.summary || 'Rewritten in C++: no interpreter, both cores, and a package sandbox on the RP2350.') + '</small>',
+        '<b>Version 2</b><small>' + esc(label) + '</small>' +
+        '<span class="badge ' + (v2.prerelease ? 'b-part' : 'b-done') + '">' + (!v2.prerelease ? 'stable' : /-rc/.test(v2.display || '') ? 'release candidate' : 'beta') + '</span>' +
+        '<small>' + (v2.prerelease ? 'The one to get. It&rsquo;s nearly finished, so use a spare board.' : 'The one to get.') + '</small>',
         function (b) { pick('v2', b); }) });
     }
     if (v1) {
       cards.push({ id: 'v1', el: card(
-        '<b>RPCortex ' + esc(v1.display) + ' ' + esc(v1.codename) + '</b><small>MicroPython &middot; installs over USB from this page</small>' +
-        '<span class="badge b-done">latest stable</span>' +
-        '<small>The MicroPython line. Still the one to use if you rely on Python packages.</small>',
+        '<b>Version 1</b><small>' + esc(v1.display) + ' ' + esc(v1.codename) + ', in Python</small>' +
+        '<span class="badge b-late">archived</span>' +
+        '<small>The old one. It still installs, and it gets no more fixes.</small>',
         function (b) { pick('v1', b); }) });
     }
     cards.forEach(function (c) { elVersions.appendChild(c.el); });
@@ -99,7 +102,7 @@
     boards.forEach(function (b, i) {
       var ran = b.status === 'verified';
       var el = card('<b>' + esc(b.name) + '</b><small>' + esc(b.chip) + (b.radio && b.radio !== 'none' ? ' &middot; ' + esc(b.radio) : '') + '</small>' +
-        '<span class="badge ' + (ran ? 'b-done' : 'b-part') + '">' + (ran ? 'run on hardware' : 'not booted yet') + '</span>',
+        (ran ? '' : '<span class="badge b-part">not tried yet</span>'),
         function (btn) { board = b; pressed(elBoards, btn); renderV2(); });
       elBoards.appendChild(el);
       if (i === 0) el.click();
@@ -118,20 +121,20 @@
     var meta = uf2 ? '<p class="dl-meta">' + esc(fname) + ' &middot; ' + kb(uf2.size) + ' &middot; SHA-256 ' + esc(uf2.sha256) + '</p>' : '';
     var untested = board.status === 'verified' ? '' :
       '<p class="warn"><strong>This board has not been booted yet.</strong> The image builds and passes its checks, ' +
-      'but no one has run it on this hardware. Every result on this site is from a Pico 2 W.</p>';
+      'but no one has run it on this hardware.</p>';
     elResult.innerHTML =
       '<div><a class="btn btn-primary" href="' + esc(url) + '">Download for ' + esc(board.name) + '</a></div>' + meta + untested +
       '<ol>' +
         '<li>Hold <strong>BOOTSEL</strong> and plug the board into USB. It appears as a drive called <strong>RP2350</strong> or <strong>RPI-RP2</strong>.</li>' +
         '<li>Drag the <code>.uf2</code> onto it. The board restarts by itself.</li>' +
-        '<li>Open a serial terminal at <strong>115200 baud</strong>: PuTTY, <code>screen</code>, anything. The first start asks for a root password once.</li>' +
+        '<li>Open a serial terminal at <strong>115200 baud</strong>: PuTTY, <code>screen</code> or <a href="tool">RPC Studio</a>. The first start asks a few questions. <a href="docs/first-start">What to answer</a></li>' +
       '</ol>' +
-      '<p class="dl-meta">Prefer not to drag a file? <a href="flash?board=' + esc(board.id) + '">Install from your browser</a> (Chrome, Edge or Opera, optional).</p>' +
-      '<div class="info"><strong>After the first install</strong> the device updates itself. <code>update check</code> looks for a newer release and ' +
-      '<code>sudo update install</code> applies it, checked against a checksum before anything is written, with a copy of the old firmware kept to go back to. ' +
-      'You should not need this page again. The raw image, for your own flashing tools, is <a href="' + esc(binUrl) + '">the .bin</a>.</div>' +
-      '<p class="dl-meta">Once it is running, <a href="tool">RPC Studio</a> works with the board from the browser: a terminal, its files, commands and packages.</p>' +
-      '<p class="warn"><strong>Coming from v1?</strong> v2 replaces the firmware entirely, so installing it removes MicroPython and everything stored under it. Save anything worth keeping first.</p>';
+      '<p class="dl-meta">Prefer not to drag a file? <a href="flash?board=' + esc(board.id) + '">Install from your browser</a> (Chrome, Edge or Opera on a computer).</p>' +
+      '<div class="info"><strong>For the next version</strong>, ' + (board.id === 'pico_w'
+        ? 'come back here and do the same again. A Pico W has no room to update itself. Your files stay.'
+        : 'type <code>sudo update install</code> on the board' + (board.radio === 'none' ? ', with <a href="docs/no-wifi">your computer&rsquo;s internet</a>' : '') + '. The guide to <a href="docs/update">updating</a> also shows how to go back.') +
+      ' Using your own tools? Here&rsquo;s <a href="' + esc(binUrl) + '">the .bin</a>.</div>' +
+      OLD;
   }
 
   // An ESP32 board has no BOOTSEL drive: the whole image (bootloader, partition
@@ -150,13 +153,12 @@
         '<li>Plug the board into USB, on either of its ports.</li>' +
         '<li>Write the image with <a href="tool">RPC Studio</a>: <code>rpc flash ' + esc(fname) + '</code>, which saves a copy of what was on the board first. ' +
           'Or with esptool: <code>esptool --chip esp32s3 --after watchdog-reset write-flash 0 ' + esc(fname) + '</code>.</li>' +
-        '<li>Open a serial terminal at <strong>115200 baud</strong>: PuTTY, <code>screen</code>, anything. The first start asks for a root password once.</li>' +
+        '<li>Open a serial terminal at <strong>115200 baud</strong>: PuTTY, <code>screen</code> or RPC Studio. The first start asks a few questions. <a href="docs/first-start">What to answer</a></li>' +
       '</ol>' +
-      '<div class="info"><strong>After the first install</strong> the device updates itself. <code>update check</code> looks for a newer release and ' +
-      '<code>sudo update install</code> applies it, checked against a checksum before anything is written. New firmware starts on trial ' +
-      'and the board goes back to the old one by itself if it does not start.</div>' +
-      '<p class="dl-meta">Packages on the ESP32-S3 are WebAssembly ones for now, and Bluetooth, microSD and the network bridge are not in the port yet.</p>' +
-      '<p class="warn"><strong>Coming from v1?</strong> v2 replaces the firmware entirely, so installing it removes MicroPython and everything stored under it. Save anything worth keeping first.</p>';
+      '<div class="info"><strong>For the next version</strong>, type <code>sudo update install</code> on the board. If the new one doesn&rsquo;t start, ' +
+      'the board goes back to the old one by itself.</div>' +
+      '<p class="dl-meta">It has to be the kind with 16 MB of flash and 8 MB of PSRAM (N16R8). It runs only WebAssembly packages for now, and Bluetooth, memory cards and your computer&rsquo;s internet don&rsquo;t work on it yet.</p>' +
+      '<p class="warn"><strong>This erases what is on the board now.</strong> Save anything worth keeping first.</p>';
   }
 
   function renderV1() {
@@ -165,13 +167,13 @@
       '<div><a class="btn btn-primary" href="install">Open the web installer</a></div>' +
       '<p class="dl-meta">RPCortex ' + esc(v1.display) + ' installs over USB from your browser.</p>' +
       '<ol>' +
-        '<li>Flash <a href="https://micropython.org/download/" target="_blank" rel="noopener">MicroPython 1.25+</a> to the board first. RPCortex runs on top of it.</li>' +
-        '<li>Open the installer in Chrome, Edge or another Chromium browser. The Web Serial API does not exist in Firefox or Safari.</li>' +
+        '<li>Put <a href="https://micropython.org/download/" target="_blank" rel="noopener">MicroPython 1.25+</a> on the board first. Version 1 runs on top of it.</li>' +
+        '<li>Open the installer in Chrome or Edge on a computer. Firefox and Safari can&rsquo;t do it.</li>' +
         '<li>Pick <strong>' + esc(v1.display) + '</strong> in the version list and connect.</li>' +
       '</ol>' +
-      '<p class="dl-meta">Runs on the Pico 2 W, Pico W, Pico and ESP32-S3.</p>' +
+      '<p class="dl-meta">Made for the Pico 2 W and the ESP32-S3. The first Pico and Pico W can&rsquo;t run v1.0; the installer has v0.9.1 for those.</p>' +
       '<div class="info"><strong>Prefer to do it yourself?</strong> The archive is <a href="' + esc(v1.rpc) + '">' + esc(v1.display) +
-      '.rpc</a>, a ZIP of the filesystem. Want the drag-and-drop install instead? That is <a href="switch">v2</a>, which needs no MicroPython underneath.</div>';
+      '.rpc</a>, which is a ZIP file.</div>';
   }
 
   // ---- load ---------------------------------------------------------------------------

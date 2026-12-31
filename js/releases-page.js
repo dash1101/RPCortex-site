@@ -14,8 +14,7 @@
 
   function badge(r) {
     if (r.prerelease) return '<span class="badge b-part">pre-release</span>';
-    if (r.stable) return '<span class="badge b-done">latest stable</span>';
-    return '';
+    return r.archived ? '<span class="badge b-late">archived</span>' : r.stable ? '<span class="badge b-done">stable</span>' : '';
   }
 
   function row(r, isLegacy) {
@@ -38,7 +37,7 @@
     if (d.live) html += d.releases.map(function (r) { return row(r, false); }).join('');
     else html += '<p class="dl-meta" style="margin-bottom:18px">The v2 release list could not be read. It is on ' +
       '<a href="https://github.com/dash1101/RPCortex/releases" target="_blank" rel="noopener">GitHub</a>.</p>';
-    html += d.legacy.map(function (r) { return row(r, true); }).join('');
+    html += d.legacy.map(function (r) { r.archived = true; return row(r, true); }).join('');
     mount.innerHTML = html;
     if (location.hash.length > 1) {
       var el = document.getElementById(location.hash.slice(1));

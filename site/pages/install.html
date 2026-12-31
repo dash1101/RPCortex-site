@@ -1,5 +1,6 @@
 ---
-title: Web Installer
+title: Web Installer (version 1)
+description: Installs the archived RPCortex version 1 from your browser over USB.
 nav: install
 path: install.html
 legacy: 1
@@ -7,8 +8,8 @@ scripts: js/serial-device.js,js/installer.js
 head_scripts: ./js/vendor/jszip-3.10.1.min.js
 ---
 <main>
-<section class="wrap page-head"><div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>Web installer &middot; v1</div><h1>Web Installer</h1><p class="lede">Installs RPCortex v1, the MicroPython line, from your browser over USB. There is nothing to install on the computer.</p></section>
-<section class="wrap" style="padding-bottom:6px"><div class="info"><strong>Installing RPCortex v2?</strong> It is one file to drag onto the board, with no MicroPython underneath. The <a href="get">Get</a> page has it for each board. This page installs the older MicroPython release (v1), which is archived and gets no more updates.</div></section>
+<section class="wrap page-head"><h1>Web installer for version 1</h1><p class="lede">This installs the older RPCortex, the one in Python, from your browser over USB. It&rsquo;s archived and gets no more fixes.</p></section>
+<section class="wrap" style="padding-bottom:6px"><div class="info"><strong>New here?</strong> You want version 2. It&rsquo;s one file to drag onto the board, and the <a href="get">Get</a> page has it.</div></section>
 <!-- MAIN CONTENT -->
   <section class="section">
     <div class="inner">
@@ -148,7 +149,7 @@ head_scripts: ./js/vendor/jszip-3.10.1.min.js
         <!-- COPY A FILE (shown while connected; non-destructive) -->
         <div id="transferPanel" class="transfer-panel">
           <p class="panel-h">Copy a file to the device</p>
-          <p class="panel-sub">Push any file to the connected board over USB: nothing is wiped. Handy for staging a <code>.pkg</code>, a script, or a config file without dropping to the REPL.</p>
+          <p class="panel-sub">Copies any file to the connected board over USB. Nothing is wiped. Handy for a <code>.pkg</code>, a script or a settings file.</p>
           <label class="transfer-pick">
             <span class="transfer-pick-btn">Choose file&hellip;</span>
             <input type="file" id="transferFileInput">
@@ -166,21 +167,17 @@ head_scripts: ./js/vendor/jszip-3.10.1.min.js
         <div class="how-box" style="margin-top:40px;">
           <h2>How it works</h2>
           <p>
-            The installer establishes a serial connection to your device's MicroPython REPL,
-            fetches the RPCortex <code>.rpc</code> release archive, extracts it in-browser,
-            and transfers each file using MicroPython's raw REPL mode: the same protocol
-            used by tools like <code>mpremote</code> and Thonny.
+            The installer talks to MicroPython on your board over USB. It downloads the RPCortex
+            <code>.rpc</code> file, unpacks it in the browser and copies each file over, the same
+            way tools like <code>mpremote</code> and Thonny do.
           </p>
           <p>
-            A <code>.rpc</code> file is a standard ZIP archive with a custom extension.
-            Select a version above or choose a locally-saved release file.
-            No desktop software, drivers, or WiFi required.
+            A <code>.rpc</code> file is a ZIP file with another name. You can pick a version above
+            or use a file you saved. The board doesn't need WiFi.
           </p>
           <p>
-            <strong>Already running RPCortex?</strong> No need to do anything manually:
-            the installer automatically drops the device to the MicroPython REPL (via the
-            built-in <code>rawrepl</code> escape) before flashing, whether it is sitting at the
-            shell or the login screen.
+            <strong>Already running RPCortex?</strong> You don't have to do anything first. The installer
+            switches the board to MicroPython by itself, from the shell or the login screen.
           </p>
         </div>
 

@@ -34,11 +34,13 @@
 
   // Which build this is, from the file the build script writes beside the module, so
   // it shows even where the module cannot run. The module says it again once it starts.
+  // the page's copy is a test build: its number is enough, and a release label beside it only confuses
+  function stamp(s) { var m = /build (\d+)/.exec(s); return m ? 'RPCortex v2, build ' + m[1] : s; }
   var stampEl0 = document.getElementById('simStamp');
   fetch(new URL('sim/rpcortex-sim.json', document.baseURI)).then(function (r) {
     return r.ok ? r.json() : null;
   }).then(function (j) {
-    if (j && j.stamp && stampEl0 && !stampEl0.getAttribute('data-live')) stampEl0.textContent = j.stamp;
+    if (j && j.stamp && stampEl0 && !stampEl0.getAttribute('data-live')) stampEl0.textContent = stamp(j.stamp);
   }).catch(function () {});
 
   function fail(msg) {
@@ -323,7 +325,7 @@
       if (flashCopy && restarted) {
         flashView().set(flashCopy);
       }
-      if (stampEl) { stampEl.textContent = cstr(x.sim_stamp()); stampEl.setAttribute('data-live', '1'); }
+      if (stampEl) { stampEl.textContent = stamp(cstr(x.sim_stamp())); stampEl.setAttribute('data-live', '1'); }
       setStatus('running');
       lastTurn = performance.now();
       enter(g, function () { return WebAssembly.promising(x.sim_main)(); });

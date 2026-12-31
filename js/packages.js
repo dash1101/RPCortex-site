@@ -114,7 +114,7 @@
     if (note) {
       note.textContent = osDetected
         ? 'Detected ' + osLabel + '. Showing packages for it.'
-        : 'Showing the v2 catalog. Connect a device to match it automatically.';
+        : 'Showing packages for v2. Connect a board to match it automatically.';
     }
   }
 
@@ -431,8 +431,8 @@
   function installState(p) {
     if (osKind === 'v2') {
       var had = installedMap[p.name.toLowerCase()];
-      return { label: had !== undefined && cmpVer(p.ver, had) > 0 ? 'Update with the tool' : 'Install with the tool',
-               disabled: false, title: 'v2 packages install through the RPCortex tool' };
+      return { label: had !== undefined && cmpVer(p.ver, had) > 0 ? 'Update with RPC Studio' : 'Install with RPC Studio',
+               disabled: false, title: 'Opens RPC Studio, which installs packages on v2 boards' };
     }
     if (!activeDevice) {
       return { label: 'Install to Device', disabled: true,
@@ -469,6 +469,7 @@
       return;
     }
 
+    var sudo = osKind === 'v2' ? 'sudo ' : '';
     var html = '<div class="pkg-grid">';
     for (var i = 0; i < pkgs.length; i++) {
       var p = pkgs[i];
@@ -502,9 +503,9 @@
               ' title="Remove it from the connected device">Remove</button>'
             : '') +
         '</div>' +
-        '<button class="pkg-cli-copy" data-cli="pkg install ' + esc(p.name) + '"' +
+        '<button class="pkg-cli-copy" data-cli="' + sudo + 'pkg install ' + esc(p.name) + '"' +
           ' title="Copy the shell install command">' +
-          '<code class="pkg-cli-cmd">pkg install ' + esc(p.name) + '</code>' +
+          '<code class="pkg-cli-cmd">' + sudo + 'pkg install ' + esc(p.name) + '</code>' +
           '<span class="pkg-cli-copy-label">Copy</span>' +
         '</button>' +
       '</div>';
@@ -605,7 +606,7 @@
   async function loadPackages() {
     reflectCatalogue();
     pkgContainer.innerHTML = '<div class="pkg-empty">Loading the ' + esc(osKind) +
-                             ' catalogue\u2026</div>';
+                             ' packages\u2026</div>';
     try {
       var resp = await fetch(REPO_INDEX[osKind]);
       if (!resp.ok) throw new Error('HTTP ' + resp.status);

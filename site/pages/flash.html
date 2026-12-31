@@ -1,6 +1,6 @@
 ---
 title: Install in your browser
-description: Flash a Raspberry Pi Pico with RPCortex v2 straight from this page over USB. Optional: the drag-and-drop install does the same and always works.
+description: Put RPCortex on a Raspberry Pi Pico from this page, over USB. Dragging the file over does the same.
 nav: get
 path: flash.html
 scripts: js/picoboot.js,js/flash.js
@@ -8,9 +8,8 @@ needs_releases: 1
 ---
 <main>
 <section class="wrap page-head">
-  <div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>Optional</div>
-  <h1>Install from your browser.</h1>
-  <p class="lede">Flash a Pico with RPCortex v2 from this page, over USB, without dragging a file. It needs Chrome, Edge or Opera on a desktop. The <a href="{{root}}get.html">drag-and-drop install</a> does exactly the same thing and always works.</p>
+  <h1>Install from your browser</h1>
+  <p class="lede">This page can put RPCortex on a Pico for you, over USB. You don&rsquo;t need it: <a href="{{root}}get.html">dragging the file over</a> does the same and is the surer way. It takes Chrome, Edge or Opera on a computer.</p>
 </section>
 <section class="wrap" style="padding-bottom:48px">
   <p class="warn is-hidden" id="noUsb" style="margin-bottom:22px"><strong>This browser cannot talk to USB devices.</strong> Use Chrome, Edge or Opera on a desktop, or use the <a href="{{root}}get.html">drag-and-drop install</a>. Firefox and Safari do not support WebUSB.</p>
@@ -34,7 +33,7 @@ needs_releases: 1
       <pre class="log is-hidden" id="log"></pre>
     </div></div>
   </div>
-  <div class="info" style="margin-top:26px"><strong>What this does.</strong> It downloads the same <code>.uf2</code> as the Get page, checks it against the published SHA-256, and writes it to the board through the boot ROM, the way <code>picotool</code> does: erase, write, read back, restart. Your files and settings are not touched; only the firmware area is written. When it finishes the board restarts; open a serial terminal at <strong>115200 baud</strong>, or use the <a href="{{root}}tool.html">RPCortex tool</a> from the browser.</div>
-  <div class="info" style="margin-top:14px"><strong>If the board cannot be opened.</strong> Another program may be using it (close picotool, other tabs or serial tools). On Windows the browser can only open the board when a WinUSB driver is bound to its boot interface; if it cannot, the drag-and-drop install is the way. On Linux the board needs a udev rule that lets your user open it.</div>
+  <div class="info" style="margin-top:26px"><strong>What this does.</strong> It downloads the same <code>.uf2</code> as the Get page, checks that it arrived whole (SHA-256), writes it to the board, reads it back and restarts it, the way <code>picotool</code> does. It writes only the part that holds the system, so your files and settings stay. Then open a serial terminal at <strong>115200 baud</strong>, or use <a href="{{root}}tool.html">RPC Studio</a> in the browser.</div>
+  <div class="info" style="margin-top:14px"><strong>If the board cannot be opened.</strong> Another program may be using it, so close picotool, other tabs and serial programs. On Windows the browser needs a WinUSB driver on the board&rsquo;s boot interface. On Linux you need a udev rule that lets your account open it. If that sounds like a chore, drag the file over instead.</div>
 </section>
 </main>

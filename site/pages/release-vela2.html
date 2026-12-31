@@ -1,154 +1,96 @@
 ---
 title: Vela II Release Notes
-description: What's new in RPCortex v2 &quot;Vela II&quot;, the native C++ rewrite.
+description: What is new in version 2 of RPCortex, called Vela II, and what doesn't work yet.
 nav: releases
 path: release-vela2.html
 legacy: 1
 scripts: js/spy.js
 ---
 <main>
-<section class="wrap page-head"><div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>Release notes</div><h1>Vela II Release Notes</h1><p class="lede">Codenamed <strong>Vela&nbsp;II</strong> &nbsp;&bull;&nbsp; The C++ rewrite &nbsp;&bull;&nbsp; <strong>Release candidate</strong>; the stable release is planned for the first quarter of 2027, and v1.0 &ldquo;Vela&rdquo; is the stable one until then</p></section>
-<div class="wrap docs"><nav class="docs-nav" aria-label="On this page"><div class="tag">On this page</div><a href="#headline">The headline</a><a href="#sandbox">The package sandbox</a><a href="#new">New in v2</a><a href="#matches">What matches v1</a><a href="#hardware">Boards</a><a href="#installing">Installing</a><a href="#upgrading">Upgrading from v1</a><a href="#limitations">Known limitations</a></nav><article class="docs-body prose legacy-prose"><p>The rewrite. RPCortex was MicroPython for four versions; this one is C++, and almost
-         everything underneath is different even though the shell is deliberately familiar.</p>
+<section class="wrap page-head"><h1>Version 2: Vela II</h1><p class="lede">RPCortex, written again in C++. It&rsquo;s a <strong>release candidate</strong> now. The stable release is planned for the first quarter of 2027.</p></section>
+<div class="wrap docs"><nav class="docs-nav" aria-label="On this page"><div class="tag">On this page</div><a href="#headline">The big changes</a><a href="#sandbox">When a package crashes</a><a href="#new">New in version 2</a><a href="#matches">Same as version 1</a><a href="#hardware">Boards</a><a href="#installing">Installing</a><a href="#upgrading">Coming from version 1</a><a href="#limitations">Known limits</a></nav><article class="docs-body prose legacy-prose"><p>Up to version 1, RPCortex ran on MicroPython. Version 2 looks much the same when you use it, and nearly everything underneath is new. What changed in each build is on the <a href="releases">Releases page</a>.</p>
 
-      <h2 id="headline">The headline</h2>
+      <h2 id="headline">The big changes</h2>
 
-      <h3>No interpreter</h3>
-      <p>At 230&nbsp;MHz (the clock v1's score was taken at) a Pico 2&nbsp;W scores
-         about <strong>1.05 million</strong> on RPCMark against a v1 device's 5,000 to 6,000:
-         roughly <strong>190&times;</strong>. That is not a projection: <code>rpcmark</code>
-         runs the same workload as <code>tools/bench.py</code> does on v1, same iteration counts,
-         so the two numbers are the same measurement taken twice. At the 150&nbsp;MHz v2 starts
-         at it scores about 700,000; the score follows the clock almost exactly.</p>
+      <h3>No Python underneath</h3>
+      <p>The system runs straight on the chip, so there&rsquo;s more memory left for your own programs. For a feel of it: on a Pico 2&nbsp;W, a small download from GitHub took 0.6 seconds the first time and 0.13 the second time (measured for <a href="https://github.com/dash1101/RPCortex/releases/tag/v2.0.769-beta" target="_blank" rel="noopener">v2.0.769-beta</a>).</p>
 
-      <h3>One image, drag and drop</h3>
-      <p>No firmware to flash and then files to paste on top of it. Hold BOOTSEL, drop a
-         <code>.uf2</code> and that is it. After that the device updates itself over the air.</p>
+      <h3>One file</h3>
+      <p>Hold the BOOTSEL button, plug the board in, and drop a <code>.uf2</code> file on it. After that, most boards update themselves over the internet.</p>
 
-      <h2 id="sandbox">On RP2350, a package cannot take the device down</h2>
-      <p>The part with no equivalent in v1 at all. On RP2350 a package runs
-         <strong>unprivileged</strong>, with the memory protection unit describing exactly five
-         regions it may touch, and every pointer it hands the firmware range-checked against
-         those regions.</p>
+      <h2 id="sandbox">When a package crashes</h2>
+      <p>On the Pico 2 and Pico 2 W, a package is fenced in. The chip itself lets it touch only its own memory, and the system checks what it asks for. When something goes wrong, the package is stopped and the board keeps running.</p>
       <table>
-        <thead><tr><th>The package&hellip;</th><th>Costs you</th></tr></thead>
+        <thead><tr><th>The package&hellip;</th><th>What happens</th></tr></thead>
         <tbody>
-          <tr><td>Uses a bad pointer</td><td>The command. A report names it; the shell carries on.</td></tr>
-          <tr><td>Stops responding entirely</td><td>The command. A timer takes the call back.</td></tr>
-          <tr><td>Runs out of its own stack</td><td>The command.</td></tr>
-          <tr><td>Asks for something that does not exist</td><td>Nothing. The call is refused.</td></tr>
+          <tr><td>Reaches into memory that isn&rsquo;t its own</td><td>It&rsquo;s stopped, and a report names it.</td></tr>
+          <tr><td>Hangs</td><td>A timer stops it.</td></tr>
+          <tr><td>Uses up its own stack</td><td>It&rsquo;s stopped.</td></tr>
+          <tr><td>Asks for something that doesn&rsquo;t exist</td><td>The answer is no, and it carries on.</td></tr>
         </tbody>
       </table>
       <div class="note-box">
-        That last row sounds trivial and is not. <code>havoc</code> is a package built to attack
-        the ABI from inside the sandbox: null pointers, pointers into flash, lengths that
-        overflow, unterminated strings, handles that were never opened, and all 62 of its
-        checks have to come back as clean refusals.
+        There&rsquo;s a package called <code>havoc</code> whose only job is to misbehave. It tries 62 kinds of bad requests, and every one has to be refused cleanly.
       </div>
+      <p>The Pico and Pico W have no such fence, so a bad package there can stop the whole board. On any board, only install packages from people you trust.</p>
 
-      <h2 id="new">New in v2</h2>
+      <h2 id="new">New in version 2</h2>
       <ul>
-        <li><strong>Both cores.</strong> v1 could not use core 1 at all; MicroPython's heap is
-            not safe across cores. An unpinned task here lives on core 1 about 99% of the time.</li>
-        <li><strong>A task manager.</strong> <code>ps</code> shows pid, state, core, stack used
-            against allocated, CPU time and where each task was started from. <code>kill</code>
-            stops one. On v1 a misbehaving background service could only be found by rebooting.</li>
-        <li><strong>Crash reporting that survives the crash.</strong> A log ring and a black box
-            in memory the reset does not clear, so the next boot says what the last run was doing
-            when it stopped. v1 lost everything on reboot.</li>
-        <li><strong>A USB drive.</strong> <code>download</code> presents a real FAT volume, so
-            files move by drag and drop in both directions instead of over the serial line.</li>
-        <li><strong>Bluetooth.</strong> The same chip does both radios. v1 could not reach
-            Classic at all (MicroPython's module is BLE only), so anything that plays
-            audio was out of reach.</li>
-        <li><strong>Real background work.</strong> v1's <code>task run</code> entered a foreground
-            scheduler: you got scheduled tasks or an interactive shell, not both. Here the timer
-            is just another task.</li>
-        <li><strong>Interruptible everything.</strong> Ctrl+C stops any command instantly, because
-            the interrupt check and the scheduler yield are the same call.</li>
-        <li><strong>PIO, SPI and I2C for packages</strong>, which is what makes drivers possible
-            without touching the firmware.</li>
+        <li><strong>Both processor cores.</strong> Version 1 could only use one of the two.</li>
+        <li><strong>A list of what&rsquo;s running.</strong> <code>ps</code> shows it, and <code>kill</code> stops one. In version 1 you had to restart the board.</li>
+        <li><strong>A note after a crash.</strong> The board remembers what it was doing, and tells you at the next start.</li>
+        <li><strong>A USB drive.</strong> Type <code>download</code>, and you can drag files on and off a Pico.</li>
+        <li><strong>Bluetooth</strong> on the Pico W and Pico 2 W, for finding devices and for RPC Studio.</li>
+        <li><strong>Jobs in the background.</strong> Something can run every few minutes while you keep typing.</li>
+        <li><strong>Ctrl+C</strong> stops a running command.</li>
+        <li><strong>Packages can use the pins</strong>, with SPI, I2C and PIO, so a driver for a new part can be a package.</li>
       </ul>
 
-      <h2 id="matches">What matches v1</h2>
-      <p>The filesystem commands down to <code>ls</code>'s exact columns. Text processing.
-         Accounts with salted SHA-256, roles and the guided first run. The shell: pipes,
-         <code>&amp;&amp;</code>, <code>||</code>, <code>;</code>, redirection, quoting, history,
-         thirty aliases. <code>wifi</code> with all its subcommands, <code>ping</code>,
-         <code>nslookup</code>, <code>ntp</code>. <code>startup</code>, <code>task</code>,
-         <code>service</code>, <code>watch</code>. The <code>.rps</code> scripting language,
-         unchanged: scripts carry over as they are.</p>
-      <p>And the console itself: v1's tagged output, colours and boot banner, checked byte for
-         byte against the original escape sequences.</p>
+      <h2 id="matches">Same as version 1</h2>
+      <p>The file commands, down to the columns of <code>ls</code>. Accounts, roles and the questions at the first start. Pipes, <code>&amp;&amp;</code>, <code>||</code>, <code>;</code>, redirection, history and thirty short names. <code>wifi</code>, <code>ping</code>, <code>nslookup</code> and <code>ntp</code>. <code>startup</code>, <code>task</code>, <code>service</code> and <code>watch</code>. Scripts (<code>.rps</code>) carry over as they are, and the colors and start screen were checked against the original.</p>
 
       <h2 id="hardware">Boards</h2>
       <table>
-        <thead><tr><th>Board</th><th>Firmware</th><th>Filesystem</th><th>Package sandbox</th></tr></thead>
+        <thead><tr><th>Board</th><th>File space</th><th>Packages fenced in</th></tr></thead>
         <tbody>
-          <tr><td>Pico 2 W</td><td>855 KB</td><td>1.75 MB</td><td>yes</td></tr>
-          <tr><td>Pico 2</td><td>352 KB</td><td>2.75 MB</td><td>yes</td></tr>
-          <tr><td>Pico W</td><td>805 KB</td><td>384 KB</td><td>no</td></tr>
-          <tr><td>Pico</td><td>297 KB</td><td>1.25 MB</td><td>no</td></tr>
-          <tr><td>ESP32-S3 (N16R8)</td><td>1.5 MB</td><td>8 MB</td><td>no (WebAssembly packages only)</td></tr>
+          <tr><td>Pico 2 W</td><td>1.75 MB</td><td>yes</td></tr>
+          <tr><td>Pico 2</td><td>2.75 MB</td><td>yes</td></tr>
+          <tr><td>Pico W</td><td>384 KB</td><td>no</td></tr>
+          <tr><td>Pico</td><td>1.25 MB</td><td>no</td></tr>
+          <tr><td>ESP32-S3 (N16R8)</td><td>8 MB</td><td>WebAssembly packages only</td></tr>
         </tbody>
       </table>
-      <div class="note-box">
-<strong>All five boards have been booted.</strong> The Pico 2 W has had the most testing, and each of the
-others runs the release tests on a real board before a release is cut. The Pico sizes in the table are from the
-first beta; the Get page shows the current ones.
-</div>
-
-      <p><strong>The RP2040 boards are back.</strong> v1.0 had to drop them because the
-         multitasking build did not fit in 264 KB of RAM; without an interpreter it does. They
-         hold 2 MB of flash against the RP2350's 4, so the firmware is built for size there and
-         the filesystem is smaller, with wireless, Bluetooth, TLS and over-the-air updates
-         all still in. What they do not get is the package sandbox: ARMv6-M protection regions are
-         power-of-two sized and aligned to their own size, so the five a package needs cost more
-         RAM than those boards have.</p>
+      <p>All five run it. The Pico 2 W has had the most testing. The first Pico and Pico W couldn&rsquo;t run v1.0, and they&rsquo;re back, with less room and without the fence.</p>
 
       <h2 id="installing">Installing</h2>
       <ol>
-        <li>Hold <strong>BOOTSEL</strong> and plug the board into USB.</li>
-        <li>Drag the <code>.uf2</code> for your board onto the drive that appears. Pick it from
-            the <a href="get">Get</a> page.</li>
-        <li>Open a serial terminal at <strong>115200 baud</strong>.</li>
+        <li>Get the file for your board from the <a href="get">Get</a> page.</li>
+        <li>Hold <strong>BOOTSEL</strong> and plug the board into USB. A drive appears.</li>
+        <li>Drag the <code>.uf2</code> onto it.</li>
+        <li>Open a serial terminal at <strong>115200 baud</strong> and answer the first questions.</li>
       </ol>
-      <p>The first boot asks for a <code>root</code> password once. After that,
-         <code>update</code> handles new releases over the air.</p>
+      <p>An ESP32-S3 has <a href="docs/install-esp32">its own steps</a>.</p>
 
-      <h2 id="upgrading">Upgrading from v1</h2>
+      <h2 id="upgrading">Coming from version 1</h2>
       <div class="warn-box">
-        v2 replaces the firmware entirely, so installing it removes MicroPython and everything
-        stored under it. Save anything worth keeping first.
+        Installing version 2 removes MicroPython and everything stored on the board. Save anything worth keeping first.
       </div>
-      <p><strong>Scripts carry over.</strong> The <code>.rps</code> language is the same, and
-         <code>capture</code> deliberately sees what a pipe would, so lines like
-         <code>capture n wc -l file</code> behave identically on both.</p>
-      <p><strong>Packages do not.</strong> A v1 <code>.pkg</code> is Python source and there is no
-         Python in v2. The ones in the repository have been rewritten in C; a package of your own
-         needs the same treatment. The <a href="docs/write-a-package">package guide</a> covers it.</p>
+      <p><strong>Scripts carry over.</strong> The <code>.rps</code> language is the same.</p>
+      <p><strong>Packages don&rsquo;t.</strong> A v1 <code>.pkg</code> is Python, and there&rsquo;s no Python in version 2. Most of the old ones have been written again. If you made one yourself, the <a href="docs/write-a-package">package guide</a> shows how to do that.</p>
 
-      <h2 id="limitations">Known limitations</h2>
+      <h2 id="limitations">Known limits</h2>
       <ul>
-        <li><strong>A few v1 packages have no v2 version.</strong> The desktop, the IDE and
-            <code>mkpkg</code> have not been rewritten; the <a href="packages">Packages</a> page lists
-            what is in the v2 index today.</li>
-        <li><strong>SD cards are built for the four Picos, and not yet confirmed with a real card.</strong> A card
-on SPI mounts at <code>/sd</code>; the ESP32-S3 has no card support yet.</li>
-        <li><strong>The ESP32-S3 is new.</strong> It runs the shell, Wi-Fi, HTTPS, SSH, tabs, swap and
-WebAssembly packages, and updates over the air. Bluetooth, microSD, native packages, the USB drive and
-keyboard, and the network bridge are not there yet; each command says so.</li>
-        <li><strong>Cooperative scheduling.</strong> A task that stops yielding is asked to stop after 3 seconds and
-ended after 6, which costs that command and not the board. Firmware that never yields still needs a reset.</li>
-        <li><strong>Bluetooth varies by board.</strong> LE works on the Pico W and Pico 2 W, and a Classic scan
-finds devices by name. Playing audio to a speaker is built and has not yet been confirmed with a real
-speaker. The ESP32-S3 has no Bluetooth yet. The <a href="docs/limits">list of known limits</a>
-has the full list, and the release notes on GitHub say what each build changed.</li>
+        <li><strong>A few v1 packages have no new version:</strong> the desktop, the IDE and <code>mkpkg</code>. The <a href="packages">Packages</a> page lists what there is.</li>
+        <li><strong>Memory cards haven&rsquo;t been tried with a real card.</strong> The software is there for the four Picos, and it only reads. The ESP32-S3 has none yet.</li>
+        <li><strong>Bluetooth speakers haven&rsquo;t been tried with a real speaker.</strong></li>
+        <li><strong>The ESP32-S3 is the newest.</strong> It has the shell, Wi-Fi, HTTPS, SSH, tabs, extra memory from storage and updates over Wi-Fi. Bluetooth, memory cards, normal packages, the USB drive and keyboard, and your computer&rsquo;s internet aren&rsquo;t there yet.</li>
+        <li><strong>A program that never pauses</strong> is asked to stop after 3 seconds and ended after 6. If the system itself gets stuck, you have to restart the board.</li>
+        <li><strong>Passwords are stored salted, with one round of SHA-256.</strong> That&rsquo;s weaker than what a big website uses, so pick a password you use nowhere else.</li>
       </ul>
+      <p>The guides have <a href="docs/limits">the full list</a>.</p>
 
       <p style="margin-top: 48px; color: var(--text-muted); font-size: 0.82rem;">
-        RPCortex Vela II &nbsp;&bull;&nbsp; by
-        <a href="https://github.com/dash1101" target="_blank">dash1101</a>. Issues and PRs welcome.
+        RPCortex Vela II, by <a href="https://github.com/dash1101" target="_blank">dash1101</a>. Found a problem? <a href="https://github.com/dash1101/RPCortex/issues" target="_blank" rel="noopener">Open an issue</a>.
         Earlier releases: <a href="release-vela">v1.0 Vela</a> &middot;
         <a href="release">v0.9.1 Pulsar</a>.
       </p></article></div>

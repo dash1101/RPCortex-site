@@ -7,7 +7,7 @@
    "date": "2026-08-03",
    "stable": true,
    "kind": "micropython",
-   "summary": "The 1.0 milestone: true multitasking. The shell is async by default, with background services running beside it. The latest stable release, and the last MicroPython one.",
+   "summary": "Background services keep running while you type. The last version in MicroPython. Archived: it still installs, and it gets no more fixes.",
    "notes_page": "release-vela.html",
    "url": "https://github.com/dash1101/RPCortex-OS/releases/tag/v1.0.0",
    "rpc": "https://rpc.phylaxlabs.app/releases/download/v1.0.0/RPC-Vela-v1.0.rpc"
@@ -17,7 +17,7 @@
    "display": "v0.9.1",
    "codename": "Pulsar",
    "date": "2026-06-14",
-   "summary": "Turns RPCortex from an interactive shell into something you can script, automate and leave running headlessly: pipes, scripting, startup and scheduled tasks, over-the-air updates.",
+   "summary": "Pipes, scripts, commands that run at the start or on a timer, and updates over Wi-Fi. Archived.",
    "notes_page": "release.html",
    "url": "https://github.com/dash1101/RPCortex-OS/releases/tag/RPC-%CE%B291"
   },
@@ -26,7 +26,7 @@
    "display": "v0.8.1",
    "codename": "Nebula",
    "date": "2026-03-26",
-   "summary": "The final stable release of the β8 line: unlimited Wi-Fi profiles, recovery mode, --help flags and package commands.",
+   "summary": "The last of the β8 line: unlimited Wi-Fi profiles, recovery mode, --help and package commands. Archived.",
    "url": "https://github.com/dash1101/RPCortex-OS/releases/tag/RPC-%CE%B281"
   },
   {

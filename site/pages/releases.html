@@ -1,6 +1,6 @@
 ---
 title: Releases
-description: Every RPCortex release, newest first, with what changed, and how the version numbers work.
+description: Every RPCortex release, newest first, with what changed and how the version numbers work.
 nav: releases
 path: releases.html
 scripts: js/releases-page.js
@@ -8,23 +8,22 @@ needs_releases: 1
 ---
 <main>
 <section class="wrap page-head">
-  <div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>Releases</div>
   <h1>Releases</h1>
-  <p class="lede">Newest first. Each entry lists what was added, changed and fixed, and what is still open. The <a href="{{root}}roadmap.html">roadmap</a> is the direction rather than the history.</p>
+  <p class="lede">Newest first. Open the notes to see what changed and what still goes wrong. What&rsquo;s planned is on the <a href="{{root}}roadmap.html">roadmap</a>.</p>
 </section>
 <section class="wrap sec first" style="padding-top:8px">
   <div id="releaseList"><p class="dl-meta">Loading releases&hellip;</p></div>
   <noscript><p class="warn">This list needs JavaScript. The releases are on <a href="https://github.com/dash1101/RPCortex/releases">GitHub</a>.</p></noscript>
 </section>
 <section class="wrap sec" id="how">
-  <div class="sec-head"><div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>Versions</div><h2>How versions work</h2></div>
+  <div class="sec-head"><h2>How versions work</h2></div>
   <ul class="rules">
-    <li><strong>A version is three numbers.</strong> <code>v2.0.640-beta</code> is generation 2, line 0, build 640. The build is the count of changes made so far, so every release has a number of its own and a later number is always newer.</li>
-    <li><strong>The middle number is a step in what it runs on or can do.</strong> v2.0 runs on the four Raspberry Pi Picos and the ESP32-S3, and the Phylax D1 is part of it. The number does not move for every release.</li>
-    <li><strong>A label says how finished it is.</strong> <code>-beta</code>, then <code>-rc</code>, <code>-rc2</code> and so on for release candidates, and no label once it is final.</li>
-    <li><strong>Two update channels.</strong> A board follows <em>rolling</em> (every release, betas and release candidates too) or <em>stable</em> (finished milestones only). The finished v2.0 &ldquo;Vela II&rdquo; will be the first release on stable; until then every v2 release is a pre-release. <code>update channel</code> on the board shows and changes it.</li>
-    <li><strong>A generation has a name.</strong> Vela, Vela II, and whatever comes after, and each finished milestone gets one too. A change that breaks packages is a new generation, which is what lets any release in a generation be installed without reading the notes first.</li>
-    <li><strong>The first releases counted differently.</strong> v2.00-beta to v2.05-beta used a plain release count. A device on one of those moves to the new numbers once, with <code>sudo update online --force</code>; after that, updates are offered as usual.</li>
+    <li><strong>A version is three numbers.</strong> In <code>v2.0.640-beta</code>, 640 is the build: a count of all the changes so far. A higher build is always newer.</li>
+    <li><strong>The first two numbers move rarely.</strong> 2 means the C++ RPCortex. The second one goes up when it runs on new kinds of hardware or can do something big. v2.0 is for the four Picos, the ESP32-S3 and the Phylax D1.</li>
+    <li><strong>The word at the end says how finished it is.</strong> <code>-beta</code> comes first, then <code>-rc</code> for a release candidate. No word means it&rsquo;s finished.</li>
+    <li><strong>You choose what you&rsquo;re offered.</strong> A board on <em>rolling</em> gets every release. A board on <em>stable</em> gets finished ones only, and there are none yet: v2.0 will be the first. <code>update channel</code> shows and changes it.</li>
+    <li><strong>The big versions have names.</strong> Version 1 is Vela, and version 2 is Vela II. Packages made for one don&rsquo;t run on the other.</li>
+    <li><strong>The first few counted differently.</strong> A board on v2.00-beta to v2.05-beta moves to the new numbers once, with <code>sudo update online --force</code>. After that, updates work as usual.</li>
   </ul>
 </section>
 </main>

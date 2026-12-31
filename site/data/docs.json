@@ -4,9 +4,9 @@
     "version": "v1.0.0",
     "source": "v1.0.0.html",
     "label": "v1 Vela",
-    "tag": "stable",
+    "tag": "archived",
     "title": "RPCortex v1 documentation",
-    "hero": "Vela v1.0, the stable MicroPython release. Full reference for the shell, commands, registry and hardware."
+    "hero": "Vela v1.0, the last MicroPython release. It is archived: it still installs, and gets no more fixes. Full reference for the shell, commands, registry and hardware."
   },
   {
     "slug": "v0.9.1",
@@ -15,7 +15,7 @@
     "label": "v0.9.1 Pulsar",
     "tag": "",
     "title": "RPCortex v0.9.1 documentation",
-    "hero": "Pulsar v0.9.1. Full reference for the shell, commands, registry and hardware."
+    "hero": "Pulsar v0.9.1, archived. Full reference for the shell, commands, registry and hardware."
   },
   {
     "slug": "v0.8.1",
@@ -24,6 +24,6 @@
     "label": "v0.8.1 Nebula",
     "tag": "",
     "title": "RPCortex v0.8.1 documentation",
-    "hero": "Nebula v0.8.1. Full reference for the shell, commands, registry and hardware."
+    "hero": "Nebula v0.8.1, archived. Full reference for the shell, commands, registry and hardware."
   }
 ]
