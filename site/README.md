@@ -27,7 +27,7 @@ It does without anyone editing this repository.
    - the green **release bar** above the nav on every page names the newest build and links to its notes,
    - the **Releases** page lists it, with its summary and its Added / Changed / Fixed / Known limitations,
    - the **Get** page offers its images for each board, with size and SHA-256, and shows which boards have run it,
-   - the **home** page's version and hardware table follow.
+   - the **home** page's table of boards shows the build each one last passed the tests on.
 3. Older releases (v1 and before) are in `data/legacy.json` on this site; they are not in the OS
    repository's history.
 

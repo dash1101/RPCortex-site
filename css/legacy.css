@@ -62,7 +62,8 @@
 .codeblock-label { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--ink-2); }
 .codeblock pre { margin: 0; padding: 14px 18px; overflow-x: auto; font: 400 13px/1.6 var(--mono); color: var(--text); }
 .codeblock code { background: none; padding: 0; }
-.tag, .cyan-tag { display: inline-block; font: 500 11.5px/1 var(--mono); letter-spacing: .04em; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--line-hi); color: var(--accent); margin: 0; text-transform: none; }
+.docs-nav .tag { font: 500 12px/1.4 var(--mono); color: var(--faint); margin: 0 0 8px; }
+.tag:not(.docs-nav .tag), .cyan-tag { display: inline-block; font: 500 11.5px/1 var(--mono); letter-spacing: .04em; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--line-hi); color: var(--accent); margin: 0; text-transform: none; }
 .legacy-prose > * { min-width: 0; }
 .legacy-prose table { display: block; overflow-x: auto; }
 
@@ -209,7 +210,7 @@
 .xfer-close-btn:hover { border-color: rgb(var(--cy) / .35); color: var(--cyan); }
 .pkg-loading, .pkg-empty, .pkg-error { text-align: center; padding: 48px 24px; color: var(--text-muted); font-size: 0.95rem; }
 .pkg-error { color: var(--red); }
-.serial-note { font-size: 0.80rem; color: var(--text-muted); margin-top: 8px; line-height: 1.5; }
+.serial-note { font-size: 0.80rem; color: var(--text-muted); margin: 12px 0 18px; line-height: 1.5; }
 .local-pkg-section { margin-top: 40px; }
 .drop-zone { border: 1.5px dashed rgb(var(--cy) / .25); border-radius: var(--radius); padding: 32px 24px; text-align: center; transition: border-color 0.15s, background 0.15s; background: rgb(var(--well) / .45); }
 .drop-zone.drag-over { border-color: rgb(var(--cy) / .55); background: rgb(var(--cy) / .05); }
